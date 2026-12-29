@@ -1,0 +1,9 @@
+# Temple Gate, propuesta de rediseño
+
+Propuesta no oficial para templegatemusic.com. Sitio estático, sin compilación: GitHub Pages lo sirve tal cual.
+
+- **Fechas, sets y música:** se editan en `assets/js/datos.js`. Las fechas pasadas bajan solas al historial.
+- **Textos de cada página:** en su archivo `.html`. La versión en inglés está en el atributo `data-en`.
+- **Estilo:** `assets/css/site.css`.
+
+Antes de pasarlo al dominio real: quitar la etiqueta `robots` de cada página y el aviso del pie, y confirmar permiso de las fotos.
