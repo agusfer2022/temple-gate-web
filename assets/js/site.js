@@ -44,4 +44,24 @@ const st=$('stage');
 if(st){const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const f=()=>{const y=scrollY,h=innerHeight;$('top').classList.toggle('on',y>h*(still?.7:1.05)||(innerWidth<=800&&y>h));if(!still){const p=Math.min(1,Math.max(0,y/(h*.95)));st.style.setProperty('--o',.07+.93*p*p*(3-2*p))}};
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);if(still)st.style.setProperty('--o',.3);f()}
+
+// Desenfoque momentaneo: aparece con el scroll rapido y se va solo al frenar.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const DESDE=1.1,TOPE=4.5,FUERZA=innerWidth<800?8:12;  // velocidad en px por milisegundo; fuerza en px
+ const root=document.documentElement,vis=new Set();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else{vis.delete(e.target);e.target.style.filter=''}}));
+ const mirar=()=>document.querySelectorAll('h2,.wide,.trio img,.big,.gig .d,.names,.city,.rel h3').forEach(e=>io.observe(e));
+ let v=.9,meta=0,y0=scrollY,t0=0,quieto=0,andando=false;
+ const paso=now=>{const dt=t0?Math.min(64,Math.max(4,now-t0)):16,y=scrollY;t0=now;quieto=y==y0?quieto+1:0;
+  meta=Math.min(1,Math.max(0,(Math.abs(y-y0)/dt-DESDE)/(TOPE-DESDE)));y0=y;
+  v+=(meta-v)*(1-Math.exp(-dt/(meta>v?70:190)));
+  if(v<.012&&!meta)v=0;
+  root.style.setProperty('--v',v.toFixed(3));
+  vis.forEach(e=>e.style.filter=v&&!e.querySelector('iframe')?`blur(${(v*FUERZA).toFixed(1)}px)`:'');
+  if(v||quieto<12)requestAnimationFrame(paso);else andando=false};
+ const arrancar=()=>{if(!andando){andando=true;t0=quieto=0;requestAnimationFrame(paso)}};
+ addEventListener('scroll',arrancar,{passive:true});
+ document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',mirar));
+ mirar();arrancar();
+}
 }
