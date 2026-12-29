@@ -40,11 +40,11 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,b.datas
 if($('form')){const v=i=>$('f-'+i).value.trim(),txt=()=>[t('Fecha: ','Date: ')+v('fecha'),t('Ciudad: ','City: ')+v('ciudad'),t('Lugar: ','Venue: ')+v('lugar'),t('Capacidad: ','Capacity: ')+v('cap'),'',v('msg')].join('\n').trim();
  $('form').onsubmit=e=>{e.preventDefault();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Booking Temple Gate, '+v('ciudad')+' '+v('fecha'))}&body=${encodeURIComponent(txt())}`};
  $('copyreq').onclick=e=>copy(e.currentTarget,txt())}
-const st=$('stage');
-if(st){const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const f=()=>{const y=scrollY,h=innerHeight;$('top').classList.toggle('on',y>h*(still?.7:1.05)||(innerWidth<=800&&y>h));if(!still){const p=Math.min(1,Math.max(0,y/(h*.95)));st.style.setProperty('--o',.07+.93*p*p*(3-2*p))}};
- addEventListener('scroll',f,{passive:true});addEventListener('resize',f);if(still)st.style.setProperty('--o',.3);f()}
-
+// Menu del celular
+const mb=$('burger'),mn=$('menu'),abrir=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+mb.onclick=()=>abrir(!mn.classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key=='Escape'&&mn.classList.contains('open')){abrir(false);mb.focus()}});
+addEventListener('pageshow',()=>abrir(false));matchMedia('(min-width:801px)').addEventListener('change',()=>abrir(false));
 // Desenfoque momentaneo: aparece con el scroll rapido y se va solo al frenar.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const DESDE=1.1,TOPE=4.5,FUERZA=innerWidth<800?8:12;  // velocidad en px por milisegundo; fuerza en px
