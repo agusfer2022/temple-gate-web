@@ -24,10 +24,10 @@ const draw=()=>{
  document.documentElement.lang=L;
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.es??=e.innerHTML;e.innerHTML=L=='en'?e.dataset.en:e.dataset.es});
  document.querySelectorAll('.lang').forEach(b=>{b.textContent=t('EN','ES');b.setAttribute('aria-label',t('Switch to English','Cambiar a español'))});
- put('next',()=>{if(!prox[0]){$('next').style.display='none';return''}const f=prox[0],x=dm(f.dia);return`<b>${x.a}<br>${x.m}</b><span>${t('Próxima fecha','Next date')}<strong>${f.lugar}</strong>${f.ciudad}</span>`});
- put('gigs',()=>prox.map(f=>{const x=dm(f.dia);return`<div class="gig"><div class="d">${x.a} ${x.m}<small>${x.y}</small></div><h3>${f.lugar}</h3><p>${f.ciudad}<br><span class="s">${con(f.con)}</span></p><div class="act">${f.entradas?`<a class="btn w" href="${f.entradas}">${t('Entradas','Tickets')}</a>`:''}<a class="btn o" download="temple-gate-${f.dia}.ics" href="${ics(f)}">${t('Agendar','Add to calendar')}</a></div></div>`}).join('')||`<p>${t('No hay fechas anunciadas por ahora.','No dates announced right now.')} <a href="booking.html">${t('Llevalos a tu ciudad','Bring them to your city')}</a></p>`);
+ put('next',()=>{if(!prox[0]){$('next').style.display='none';return''}const f=prox[0],x=dm(f.dia);return`<b>${x.a}<br><i>${x.m}</i></b><span>${t('Próxima fecha','Next date')}<strong>${f.lugar}</strong>${f.ciudad}</span>`});
+ put('gigs',()=>prox.map(f=>{const x=dm(f.dia);return`<div class="gig"><div class="d"><b>${x.a}</b> <i>${x.m}</i><small>${x.y}</small></div><h3>${f.lugar}</h3><p>${f.ciudad}<br><span class="s">${con(f.con)}</span></p><div class="act">${f.entradas?`<a class="btn w" href="${f.entradas}">${t('Entradas','Tickets')}</a>`:''}<a class="btn o" download="temple-gate-${f.dia}.ics" href="${ics(f)}">${t('Agendar','Add to calendar')}</a></div></div>`}).join('')||`<p>${t('No hay fechas anunciadas por ahora.','No dates announced right now.')} <a href="booking.html">${t('Llevalos a tu ciudad','Bring them to your city')}</a></p>`);
  const h={...DATOS.historial};DATOS.fechas.filter(f=>f.dia<hoy).forEach(f=>{const y=f.dia.slice(0,4);h[y]=[f.lugar+', '+f.ciudad+(f.con?', con '+f.con:''),...(h[y]||[])]});
- const ys=Object.keys(h).sort().reverse(),yr=a=>a.map(y=>`<div><b>${y}</b><ul>${h[y].map(s=>`<li>${swap(s)}</li>`).join('')}</ul></div>`).join('');put('past',()=>yr(ys.slice(0,2)));put('past2',()=>yr(ys.slice(2)));
+ const ys=Object.keys(h).sort().reverse(),yr=a=>a.map(y=>`<div><b><i>${y.slice(0,2)}</i>${y.slice(2)}</b><ul>${h[y].map(s=>`<li>${swap(s)}</li>`).join('')}</ul></div>`).join('');put('past',()=>yr(ys.slice(0,2)));put('past2',()=>yr(ys.slice(2)));
  put('rels',()=>rows(DATOS.musica.slice(0,+$('rels').dataset.max||99)));put('audio',()=>`<b style="padding:10px 0">${t('Solo audio','Audio only')}</b>`+DATOS.audio.map(a=>`<a href="${a.link}">${a.titulo}, ${t(a.es,a.en)[0].toLowerCase()+t(a.es,a.en).slice(1)}</a>`).join(''));
  put('trio',()=>DATOS.apoyo.map(a=>`<a href="https://www.youtube.com/watch?v=${a.yt}"><img src="${IMG+a.foto}" alt="" loading="lazy"><h3>${a.quien}</h3><p class="s">${t(a.es,a.en)}</p></a>`).join(''));
  if($('list')){$('list').innerHTML=DATOS.sets.slice(0,+$('list').dataset.max||99).map(s=>`<button type="button"><b>${nom(s)}</b><span>${s.dura}</span><span>${sub(s)}</span></button>`).join('');[...$('list').children].forEach((b,i)=>b.onclick=()=>pick(i,playing));if(!playing)pick(sel,false);else [...$('list').children].forEach((x,j)=>x.setAttribute('aria-pressed',sel==j))}
@@ -40,24 +40,52 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,b.datas
 if($('form')){const v=i=>$('f-'+i).value.trim(),txt=()=>[t('Fecha: ','Date: ')+v('fecha'),t('Ciudad: ','City: ')+v('ciudad'),t('Lugar: ','Venue: ')+v('lugar'),t('Capacidad: ','Capacity: ')+v('cap'),'',v('msg')].join('\n').trim();
  $('form').onsubmit=e=>{e.preventDefault();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Booking Temple Gate, '+v('ciudad')+' '+v('fecha'))}&body=${encodeURIComponent(txt())}`};
  $('copyreq').onclick=e=>copy(e.currentTarget,txt())}
-// Menu del celular
-const mb=$('burger'),mn=$('menu'),abrir=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,chico=matchMedia('(max-width:800px)');
+// ---- Juego tipografico: las palabras se abren como un porton, de letra angosta a letra ancha ----
+// En cada titulo se abre la palabra mas larga. data-f marca el sector que se desenfoca con el scroll.
+const abrirLetras=e=>{if(e.children.length)return;const tx=e.textContent,ps=tx.split(' '),w=ps.reduce((a,b)=>b.length>a.length?b:a,''),q=ps.indexOf(w),solo=ps.length==1;
+ const n=Math.min(w.length-1,Math.max(2,Math.round(w.length*.5))),d=Math.floor((w.length-n)/2)+(w.length%2);
+ e.innerHTML=`<span class="sr">${tx}</span>`+ps.map((p,i)=>i==q?`<span class="w" aria-hidden="true">${[...p].map((l,x)=>{const s=x>=d&&x<d+n;return`<i class="${s||!solo?'ab':''}" style="--i:${x}"${s?` data-f="${(.35+.65*Math.sin(Math.PI*(x-d+.5)/n)).toFixed(2)}"`:''}>${l}</i>`}).join('')}</span>`:`<span class="c" aria-hidden="true">${p}</span>`).join(' ')};
+const entra=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;entra.unobserve(x.target);x.target.classList.add('ve');setTimeout(()=>x.target.style.minHeight='',1500)}),{rootMargin:'0px 0px -12% 0px'});
+const titulos=()=>document.querySelectorAll('h2,.ph h1,.city').forEach(e=>{const nuevo=!e.querySelector('.w');abrirLetras(e);if(calmo||!nuevo&&e.classList.contains('ve')){e.classList.add('ve');return}
+ e.classList.add('ve','ya');e.style.minHeight=e.offsetHeight+'px';e.classList.remove('ve');e.offsetWidth;e.classList.remove('ya');entra.observe(e)});
+// El titulo de cada pagina se ensancha donde pasa el cursor
+const h1=document.querySelector('.ph h1');
+if(h1&&!calmo&&matchMedia('(hover:hover)').matches){
+ h1.addEventListener('pointermove',e=>{const R=h1.querySelectorAll('.w i'),s=parseFloat(getComputedStyle(h1).fontSize)*.95;[...R].map(l=>{const b=l.getBoundingClientRect();return Math.exp(-(((e.clientX-b.left-b.width/2)/s)**2))}).forEach((k,i)=>{R[i].style.fontStretch=66+59*k+'%';R[i].style.fontWeight=Math.round(500+300*k);R[i].style.transitionDelay='0s'})});
+ h1.addEventListener('pointerleave',()=>h1.querySelectorAll('.w i').forEach(l=>{l.style.fontStretch=l.style.fontWeight=l.style.transitionDelay=''}))}
+// ---- Menu ----
+const mb=$('burger'),mn=$('menu'),ln=[...mn.querySelectorAll('a')],foco=document.createElement('span');foco.className='foco';mn.prepend(foco);
+const letras=()=>{ln.forEach((a,f)=>{const x=a.textContent;a.setAttribute('aria-label',x);a.style.setProperty('--f',f);a.innerHTML=`<span class="ro" aria-hidden="true">${[...x].map((l,i)=>`<span class="l" style="--i:${i}" data-l="${l==' '?'\u00a0':l}">${l==' '?'\u00a0':l}</span>`).join('')}</span>`});ajustar();iluminar()};
+// En el celular, las cuatro palabras ocupan el mismo ancho: cambia el ancho de la letra, no su tamano
+const ajustar=()=>{if(!chico.matches){ln.forEach(a=>a.style.removeProperty('--w'));return}
+ mn.classList.add('mide');const an=(a,w)=>{a.style.setProperty('--w',w+'%');return a.firstChild.getBoundingClientRect().width};
+ mn.style.setProperty('--s','100px');const W=innerWidth-2*Math.max(innerWidth*.05,16),mx=ln.map(a=>an(a,125)),mi=ln.map(a=>an(a,62));
+ const s=Math.min(100*W/Math.min(...mx),100*W/Math.max(...mi),(innerHeight-62-100)/4/1.06);mn.style.setProperty('--s',s+'px');const T=Math.min(W,Math.min(...mx)*s/100);
+ ln.forEach(a=>{let lo=62,hi=125;for(let i=0;i<8;i++){const m=(lo+hi)/2;an(a,m)>T?hi=m:lo=m}an(a,lo.toFixed(1))});mn.offsetWidth;mn.classList.remove('mide')};
+// En la computadora, una luz roja desenfocada sigue al cursor de enlace en enlace
+const iluminar=a=>{a=a||mn.querySelector('[aria-current]');foco.style.opacity=a?1:0;if(a)foco.style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2}px)`};
+ln.forEach(a=>{a.addEventListener('pointerenter',()=>iluminar(a));a.addEventListener('focus',()=>iluminar(a))});mn.addEventListener('pointerleave',()=>iluminar());
+const abrir=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?t('Cerrar menú','Close menu'):t('Abrir menú','Open menu'));document.body.style.overflow=o?'hidden':'';document.querySelectorAll('main,footer').forEach(e=>e.inert=o)};
 mb.onclick=()=>abrir(!mn.classList.contains('open'));
 addEventListener('keydown',e=>{if(e.key=='Escape'&&mn.classList.contains('open')){abrir(false);mb.focus()}});
-addEventListener('pageshow',()=>abrir(false));matchMedia('(min-width:801px)').addEventListener('change',()=>abrir(false));
+addEventListener('pageshow',()=>abrir(false));chico.addEventListener('change',()=>abrir(false));
+let an0=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an0){an0=innerWidth;ajustar();iluminar()}});
+titulos();letras();document.fonts.ready.then(()=>{ajustar();iluminar()});
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{titulos();letras();mb.setAttribute('aria-label',mn.classList.contains('open')?t('Cerrar menú','Close menu'):t('Abrir menú','Open menu'))}));
 // Desenfoque momentaneo: aparece con el scroll rapido y se va solo al frenar.
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+if(!calmo){
  const DESDE=1.1,TOPE=4.5,FUERZA=innerWidth<800?8:12;  // velocidad en px por milisegundo; fuerza en px
  const root=document.documentElement,vis=new Set();
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else{vis.delete(e.target);e.target.style.filter=''}}));
- const mirar=()=>document.querySelectorAll('h2,.wide,.trio img,.big,.gig .d,.names,.city,.rel h3').forEach(e=>io.observe(e));
+ const mirar=()=>{io.disconnect();vis.clear();document.querySelectorAll('.w i[data-f],.wide,.names span:nth-child(4n+2)').forEach(e=>io.observe(e))};
  let v=.9,meta=0,y0=scrollY,t0=0,quieto=0,andando=false;
  const paso=now=>{const dt=t0?Math.min(64,Math.max(4,now-t0)):16,y=scrollY;t0=now;quieto=y==y0?quieto+1:0;
   meta=Math.min(1,Math.max(0,(Math.abs(y-y0)/dt-DESDE)/(TOPE-DESDE)));y0=y;
   v+=(meta-v)*(1-Math.exp(-dt/(meta>v?70:190)));
   if(v<.012&&!meta)v=0;
   root.style.setProperty('--v',v.toFixed(3));
-  vis.forEach(e=>e.style.filter=v&&!e.querySelector('iframe')?`blur(${(v*FUERZA).toFixed(1)}px)`:'');
+  window.TGv=v;vis.forEach(e=>e.style.filter=v?`blur(${(v*FUERZA*(e.dataset.f||.7)).toFixed(1)}px)`:'');
   if(v||quieto<12)requestAnimationFrame(paso);else andando=false};
  const arrancar=()=>{if(!andando){andando=true;t0=quieto=0;requestAnimationFrame(paso)}};
  addEventListener('scroll',arrancar,{passive:true});

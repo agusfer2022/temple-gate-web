@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 </head><body>
-<header class="top" id="top"><a href="index.html" aria-label="Temple Gate, inicio"><img src="assets/img/logo.png" alt="Temple Gate" width="1150" height="130"></a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span data-en="Menu">Menú</span><i></i></button><nav id="menu" aria-label="Principal"><a href="fechas.html" data-en="Dates">Fechas</a><a href="escuchar.html" data-en="Listen">Escuchar</a><a href="duo.html" data-en="The duo">El dúo</a><a href="booking.html" class="btn" data-en="Booking">Booking</a><button class="lang" type="button">EN</button></nav></header>
+<header class="top" id="top"><a href="index.html" aria-label="Temple Gate, inicio"><img src="assets/img/logo.png" alt="Temple Gate" width="1150" height="130"></a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="bt" aria-hidden="true"><b data-en="Menu">Menú</b><b data-en="Close">Cerrar</b></span><i aria-hidden="true"></i></button><nav id="menu" aria-label="Principal"><canvas class="luces" aria-hidden="true"></canvas><a href="fechas.html" data-en="Dates">Fechas</a><a href="escuchar.html" data-en="Listen">Escuchar</a><a href="duo.html" data-en="The duo">El dúo</a><a href="booking.html" class="btn" data-en="Booking">Booking</a><button class="lang" type="button">EN</button></nav></header>
 <main>
 <div class="hero" id="inicio">
  <img class="foto" src="assets/img/duo-bn.webp" alt="Los dos integrantes de Temple Gate tocando en la cabina">
- <img class="foto g" src="assets/img/estela.webp" alt=""><img class="foto roja" src="assets/img/luz.webp" alt="">
+ <img class="foto g" src="assets/img/estela.webp" alt=""><canvas class="luces" aria-hidden="true"></canvas>
  <div class="fade"></div><div class="grain"></div>
- <div class="copy"><div class="mark"><img class="t" src="assets/img/logo-estela.png" alt=""><img src="assets/img/logo.png" alt="" style="position:relative"></div>
+ <div class="copy"><div class="mark"><img class="t" src="assets/img/logo-estela.png" alt=""><img class="ho i" src="assets/img/logo.png" alt=""><img class="ho d" src="assets/img/logo.png" alt=""></div>
   <div class="low"><div><h1 style="font:inherit;font-size:clamp(17px,1.7vw,21px);max-width:30ch;line-height:1.35"><span class="tag" data-en="DJ and producer duo. Melodic house and techno from Buenos Aires.">Dúo de DJs y productores. House y techno melódico, de Buenos Aires.</span></h1>
    <div class="cta"><a class="btn" href="escuchar.html" data-en="Play a set">Escuchar un set</a></div></div>
    <a class="next" id="next" href="fechas.html"></a></div></div>
@@ -30,7 +30,7 @@
 <section><div class="in"><div class="head"><h2 data-en="Played by others">Suenan en otras cabinas</h2></div><div class="trio" id="trio"></div></div></section>
 <a class="strip" href="duo.html"><img class="wide" src="assets/img/cabina.webp" alt="Temple Gate de espaldas en la cabina, frente a la pista" loading="lazy"><div><h2 data-en="One from New York, one from Buenos Aires">Uno de Nueva York, otro de Buenos Aires</h2><span class="btn" data-en="Meet the duo">Conocer al dúo</span></div></a>
 </main>
-<footer class="foot"><img src="assets/img/sala-roja.webp" alt="" loading="lazy"><img class="b" src="assets/img/luz.webp" alt=""><div class="in bk"><div><h2 data-en="Booking">Booking</h2><a class="mail" href="mailto:fran@estamosfelices.com.ar?subject=Booking%20Temple%20Gate">fran@estamosfelices.com.ar</a></div><a class=btn href=booking.html data-en="Write a request">Armar una consulta</a></div><div class="in"><div><a href="https://www.instagram.com/templegatemusic">Instagram</a><a href="https://soundcloud.com/templegate">SoundCloud</a><a href="https://www.youtube.com/@templegatemusic">YouTube</a><a href="https://open.spotify.com/artist/7je5H8RIDzvzzJrpFsU6Cc">Spotify</a></div>
+<footer class="foot"><img src="assets/img/sala-roja.webp" alt="" loading="lazy"><canvas class="luces" aria-hidden="true"></canvas><div class="in bk"><div><h2 data-en="Booking">Booking</h2><a class="mail" href="mailto:fran@estamosfelices.com.ar?subject=Booking%20Temple%20Gate">fran@estamosfelices.com.ar</a></div><a class=btn href=booking.html data-en="Write a request">Armar una consulta</a></div><div class="in"><div><a href="https://www.instagram.com/templegatemusic">Instagram</a><a href="https://soundcloud.com/templegate">SoundCloud</a><a href="https://www.youtube.com/@templegatemusic">YouTube</a><a href="https://open.spotify.com/artist/7je5H8RIDzvzzJrpFsU6Cc">Spotify</a></div>
 <p class="s" style="width:100%" data-en="Redesign proposal. Not the official site, which is at templegatemusic.com.">Propuesta de rediseño. No es el sitio oficial, que está en templegatemusic.com.</p></div></footer>
-<script src="assets/js/datos.js"></script><script src="assets/js/site.js"></script>
+<script src="assets/js/datos.js"></script><script src="assets/js/site.js"></script><script src="assets/js/luces.js"></script>
 </body></html>
