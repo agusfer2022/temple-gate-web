@@ -18,7 +18,7 @@ const cambiar=async(url,y,yo)=>{
  const lienzos=viejas.flatMap(v=>[...v.querySelectorAll('canvas')]);
  viejas.forEach(v=>v.querySelectorAll('.play,.ecu').forEach(e=>e.anim?.destroy()));
  raiz.classList.add('ya-entro');document.body.className=d.body.className;document.body.style.overflow='';
- viejas.forEach((v,i)=>v.replaceWith(document.adoptNode(nuevas[i])));
+ viejas.forEach((v,i)=>v.replaceWith(document.adoptNode(nuevas[i])));window.TGfotosFijas?.();
  window.TGctx?.revert();window.TGctx=null;lienzos.forEach(c=>c.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext());
  document.title=d.title;const m='meta[name=description]';document.querySelector(m)?.setAttribute('content',d.querySelector(m)?.content||'');
  actual=limpia(url);scrollTo({top:0,behavior:'instant'});
