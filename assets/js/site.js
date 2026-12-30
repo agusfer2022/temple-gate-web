@@ -47,7 +47,7 @@ const partir=e=>{if(e.children.length)return;const tx=e.textContent,ps=tx.split(
  const n=Math.min(w.length-1,Math.max(2,Math.round(w.length*.5))),d=Math.floor((w.length-n)/2)+(w.length%2);
  e.innerHTML=`<span class="sr">${tx}</span>`+ps.map((p,i)=>`<span class="m" aria-hidden="true"><span class="p${i==q?' ab':''}" style="--i:${i}">${i==q?[...p].map((l,x)=>x>=d&&x<d+n?`<i data-f="${(.35+.65*Math.sin(Math.PI*(x-d+.5)/n)).toFixed(2)}">${l}</i>`:l).join(''):p}</span></span>`).join(' ')};
 const listo=e=>{e.classList.add('ve');setTimeout(()=>e.classList.add('fin'),calmo?0:1500)};
-const entra=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){entra.unobserve(x.target);listo(x.target)}}),{rootMargin:'0px 0px -9% 0px'});
+const entra=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){entra.unobserve(x.target);listo(x.target)}}),{rootMargin:'99999px 0px -9% 0px'});
 let primera=true;
 const titulos=()=>{document.querySelectorAll('h2,.ph h1,.city').forEach(e=>{partir(e);if(primera)entra.observe(e)});
  // Filas y bloques: entran en cascada. Al cambiar de idioma aparecen directo.
