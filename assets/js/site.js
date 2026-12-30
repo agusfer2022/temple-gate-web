@@ -73,11 +73,11 @@ const lg=document.querySelector('.lg');
 if(!calmo){lg.parentNode.addEventListener('pointerenter',()=>{lg.classList.remove('juega');lg.getBoundingClientRect();lg.classList.add('juega')});lg.addEventListener('animationend',e=>{if(e.animationName=='salto'&&e.target==lg.lastElementChild)lg.classList.remove('juega')})}
 document.querySelectorAll('.blanca use,.frente use').forEach((u,i)=>u.style.setProperty('--i',i%13));
 // ---- Menu ----
-const mb=$('burger'),mn=$('menu'),ln=[...mn.querySelectorAll('a:not(.red)')],foco=document.createElement('span');foco.className='foco';mn.prepend(foco);
+const mb=$('burger'),mn=$('menu'),ln=[...mn.querySelectorAll('a')],foco=document.createElement('span');foco.className='foco';mn.prepend(foco);
 const letras=()=>{ln.forEach((a,f)=>{const x=a.textContent;a.setAttribute('aria-label',x);a.style.setProperty('--f',f);a.innerHTML=`<span class="ro" aria-hidden="true">${[...x].map((l,i)=>`<span class="l" style="--i:${i}" data-l="${l==' '?'\u00a0':l}">${l==' '?'\u00a0':l}</span>`).join('')}</span>`});ajustar();iluminar()};
 // En el celular el tamano se ajusta a la pantalla
 const ajustar=()=>{if(!chico.matches)return;
- mn.style.setProperty('--s',Math.min(innerWidth*.165,(innerHeight-62-165)/ln.length/1.06)+'px')};
+ mn.style.setProperty('--s',Math.min(innerWidth*.165,(innerHeight-62-110)/ln.length/1.06)+'px')};
 // En la computadora, una luz roja desenfocada sigue al cursor de enlace en enlace
 // Encabezado: un bloque de luz se desliza hasta la opción que mirás; en reposo queda como una línea bajo la página actual
 const celdas=[...mn.querySelectorAll('a,.lang')];
