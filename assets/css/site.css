@@ -50,7 +50,6 @@ details{margin-top:26px}summary{cursor:pointer;min-height:44px;padding:10px 0;fo
 .big{position:relative;display:block;overflow:hidden;background:#000;aspect-ratio:16/10;text-decoration:none}
 .big img{width:100%;height:100%;object-fit:cover;transition:filter .45s,transform .6s}
 .big:hover img{transform:scale(1.03)}
-.big.sw img{filter:blur(22px);transform:scale(1.12) translateX(3%);transition:none}
 .big::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,#000e)}
 .big div{position:absolute;z-index:1;inset:auto 24px 22px;display:flex;justify-content:space-between;align-items:end;gap:16px}
 .play{flex:none;width:68px;height:68px;background:#f3eeec;display:grid;place-items:center}
@@ -63,7 +62,7 @@ details{margin-top:26px}summary{cursor:pointer;min-height:44px;padding:10px 0;fo
 .audio a{padding:10px 0;text-underline-offset:5px;text-decoration-color:#8a7f7c}
 /* los tocan */
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.trio a{text-decoration:none}.trio img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px}
+.trio a{text-decoration:none}.trio .ft{margin-bottom:14px}.trio img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .trio a:hover h3{text-decoration:underline;text-underline-offset:5px}
 /* musica */
 .light{background:#f1ecea;color:#120d0d}.light .s{color:#5d5350}
@@ -102,9 +101,8 @@ footer a{margin-right:22px;display:inline-block;padding:10px 0;text-underline-of
  .top nav a,.top nav a.btn{position:relative;z-index:2;display:block;min-height:0;padding:0;background:none;color:#f3eeec;font-size:var(--s,64px);font-weight:750;line-height:1.06;text-decoration:none}
  .foco{display:none}.ro{display:block;height:auto;overflow:visible;white-space:nowrap;width:max-content;line-height:inherit}.l::after{content:none}
  .ro{clip-path:inset(-.05em -.3em -.1em)}
- .top nav .l{font-stretch:var(--w,100%);transform:translateY(120%) rotate(8deg);transition:transform .25s ease-in}
- .top nav.open .l{transform:none;transition:transform .95s var(--e),opacity .2s,filter .2s;transition-delay:calc(.34s + var(--f)*75ms + var(--i)*28ms)}
- .top nav.mide .l{font-stretch:var(--w);transition:none}
+ .top nav .l{font-stretch:112%;transform:translateY(112%);transition:transform .25s ease-in}
+ .top nav.open .l{transform:none;transition:transform .95s var(--e),opacity .2s,filter .2s;transition-delay:calc(.34s + var(--f)*70ms)}
  .top nav a[aria-current]::before{content:"";position:absolute;z-index:-1;inset:30% 30% 5% -10%;background:#d0151a;filter:blur(34px);opacity:0;transition:opacity .15s}
  .top nav.open a[aria-current]::before{opacity:.7;transition:opacity .8s .7s}
  .top nav.open:has(a:active) a:not(:active) .l{opacity:.35;filter:blur(7px);transition-delay:0s;transition-duration:.15s}
@@ -140,7 +138,7 @@ img{height:auto}
 .strip{position:relative;display:block;text-decoration:none}
 .strip::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0000,#000d)}
 .strip div{position:absolute;z-index:1;inset:auto max(5vw,16px) clamp(22px,4vw,54px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.strip h2{max-width:16ch}.strip:hover .btn{background:#fff}
+.strip h2{max-width:20ch}.strip:hover .btn{background:#fff}
 .foot h2{margin-bottom:0}.foot .mail{margin:14px 0 0}
 .foot .bk{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,80px)}
 footer{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(48px,6vw,90px)}
@@ -169,21 +167,19 @@ textarea{min-height:110px;resize:vertical}
 .ph>.luces,footer>.luces,.con-luz>.luces{z-index:-1}
 footer>.luces{opacity:.75}
 .con-luz{position:relative;isolation:isolate;overflow:hidden}
-/* tipografia: conviven letra ancha y angosta */
+/* titulos */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.m{display:inline-block;white-space:nowrap}.p{display:inline-block;font-stretch:66%;font-weight:500}.p.ab{font-stretch:118%;font-weight:740}
+.m{display:inline-block;white-space:nowrap}.p{display:inline-block}
 .p i{display:inline-block;font-style:normal}
-h2{font-size:clamp(36px,5.2vw,64px)}
+h2{font-size:clamp(30px,4vw,50px);font-stretch:112%;font-weight:680}
 .gig .d b,.gig .d i,.next b,.next i,.years b,.years i{font-style:normal}
-.gig .d b,.next b,.years b{font-stretch:125%;font-weight:760}
-.gig .d i,.next i,.years i{font-stretch:62%;font-weight:500}
-.names span:nth-child(odd){font-stretch:64%;font-weight:500}.names span:nth-child(even){font-stretch:122%;font-weight:720}
+.gig .d b,.next b,.years b{font-stretch:112%;font-weight:700}
+.gig .d i,.next i,.years i{font-stretch:inherit;font-weight:inherit}
 /* ---- movimiento ---- */
 @property --r{syntax:"<length>";inherits:false;initial-value:0px}
 :root{--ln:#3a302e}.light{--ln:#120d0d}
-/* titulos: suben desde una linea invisible */
-.js .m{clip-path:inset(-.14em -.4em -.16em)}.js .fin .m{clip-path:none}
-.js .p{transform:translateY(125%) rotate(5deg);transform-origin:0 100%;transition:transform 1.05s var(--e) calc(var(--i)*85ms)}.js .ve .p{transform:none}
+/* titulos: aparecen suave, palabra por palabra */
+.js .p{opacity:0;transform:translateY(.45em);transition:opacity .8s calc(var(--i)*60ms),transform .9s var(--e) calc(var(--i)*60ms)}.js .ve .p{opacity:1;transform:none}
 /* filas: se dibuja la linea y sube el contenido */
 .gig,.rel,.list button,.years>div{position:relative}
 .js :is(.gig,.rel,.list button,.years>div){border-top-color:#0000}
@@ -195,11 +191,20 @@ h2{font-size:clamp(36px,5.2vw,64px)}
 .js :is(form label,.split h3,.ph p,.audio,.foot .mail).rv{opacity:0;transform:translateY(26px);transition:opacity .8s calc(var(--n)*70ms + .15s),transform 1s var(--e) calc(var(--n)*70ms + .15s)}
 .js :is(form label,.split h3,.ph p,.audio,.foot .mail).rv.ve{opacity:1;transform:none}
 /* fotos: se abren como un porton */
-.marco{overflow:hidden}
+.ft{position:relative;display:block;overflow:hidden}.big .ft{position:absolute;inset:0}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}.viva .fx{opacity:1}
+/* portada: estela roja y luz que pasa sobre ellos */
+.duos{position:absolute;inset:0;transform-origin:50% 90%;animation:vaiven 7s ease-in-out infinite alternate}
+.hero .eco{aspect-ratio:1808/1040;background:#d0151a;-webkit-mask:url(../img/duo-recorte.webp) 0 0/100% 100%;mask:url(../img/duo-recorte.webp) 0 0/100% 100%;filter:blur(7px);animation:eco 5.2s ease-in-out infinite alternate;mix-blend-mode:screen}
+.js .hero .brillo{filter:brightness(1.75) contrast(1.1);animation:prende 1.6s ease-out 1s both;-webkit-mask:radial-gradient(circle 15vmax at calc((var(--x) - 9.7%)*1.28) 34%,#000,#0000);mask:radial-gradient(circle 15vmax at calc((var(--x) - 9.7%)*1.28) 34%,#000,#0000)}
+@keyframes vaiven{from{transform:scale(1) rotate(-.35deg)}to{transform:scale(1.025) rotate(.35deg)}}
+@keyframes eco{0%{translate:-3.2% 0;opacity:.35}50%{opacity:.85}100%{translate:3.2% -.6%;opacity:.35}}
+.ph>img,footer>img{scale:1.02;animation:respira 15s ease-in-out infinite alternate}
+@keyframes respira{to{scale:1.14}}
 .js .gt{clip-path:inset(0 49.5%);transition:clip-path 1.25s cubic-bezier(.75,0,.15,1)}.js .gt.ve{clip-path:inset(0)}.js .gt.fin{clip-path:none}
-.js .trio a>img{transform:none;opacity:1;clip-path:inset(0 49.5%);transition:clip-path 1.2s cubic-bezier(.75,0,.15,1) calc(var(--n)*130ms),filter .5s}.js .trio a.ve>img{clip-path:inset(0)}
+.js .trio a>.ft{transform:none;opacity:1;clip-path:inset(0 49.5%);transition:clip-path 1.2s cubic-bezier(.75,0,.15,1) calc(var(--n)*130ms),filter .5s}.js .trio a.ve>.ft{clip-path:inset(0)}
 .big img{scale:1.18;transition:scale 1.7s var(--e) .1s,filter .45s,transform .9s var(--e)}.ve.big img{scale:1}
-@media(hover:hover){.trio:has(a:hover) a:not(:hover) img{filter:blur(6px) brightness(.55)}}
+@media(hover:hover){.trio:has(a:hover) a:not(:hover) .ft{filter:blur(6px) brightness(.55)}}
 /* luz del cursor */
 .btn{background-image:radial-gradient(circle var(--r) at var(--bx,50%) var(--by,50%),#ff5a50,#ff5a5000);transition:--r .55s var(--e),translate .5s var(--e),scale .25s}
 .btn.o,.light .btn{background-image:radial-gradient(circle var(--r) at var(--bx,50%) var(--by,50%),#d0151a,#d0151a00)}
@@ -209,12 +214,12 @@ h2{font-size:clamp(36px,5.2vw,64px)}
 /* ligado al scroll (donde el navegador lo permite) */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
  .strip,.ph{overflow:hidden}
- .wide{animation:deriva linear both;animation-timeline:view()}.ph>img,footer>img{animation:deriva linear both;animation-timeline:view()}
+ .wide,.wfx{animation:deriva linear both;animation-timeline:view()}.ph>img,footer>img{animation:deriva linear both,respira 15s ease-in-out infinite alternate;animation-timeline:view(),auto}
  .names span{display:inline-block;animation:enciende linear both;animation-timeline:view();animation-range:entry 20% cover 42%}
  .hero .cartel{animation:alejar linear both;animation-timeline:scroll();animation-range:0 95vh}
  .hero .info{animation:irse linear both;animation-timeline:scroll();animation-range:0 45vh}
 }}
-@keyframes deriva{from{transform:scale(1.22) translateY(-8%)}to{transform:scale(1.22) translateY(8%)}}
+@keyframes deriva{from{transform:scale(1.16) translateY(-6%)}to{transform:scale(1.16) translateY(6%)}}
 @keyframes enciende{from{opacity:.14;filter:blur(5px)}to{opacity:1;filter:none}}
 @keyframes alejar{to{transform:translateY(24vh) scale(.9);opacity:.15}}
 @keyframes irse{to{transform:translateY(-40px);opacity:0}}

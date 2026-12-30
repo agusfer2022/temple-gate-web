@@ -16,9 +16,9 @@ const ics=f=>{const d=f.dia.replaceAll('-',''),e=new Date(f.dia+'T12:00');e.setD
 const rows=a=>a.map(r=>`<a class="rel" href="${r.link}"><h3>${r.titulo}</h3><span class="s">${t(r.es,r.en)}</span><u>${r.boton}</u></a>`).join('');
 const pick=(i,go)=>{const s=DATOS.sets[i],b=$('big');sel=i;playing=go;
  b.innerHTML=go?`<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&rel=0" title="${s.lugar}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
- :`<img src="${IMG+s.foto}" alt=""><div><span><h3>${nom(s)}</h3><span class="s">${sub(s)}</span></span><span class="play"></span></div>`;
+ :`<span class="ft"><img src="${IMG+s.foto}" alt=""></span><div><span><h3>${nom(s)}</h3><span class="s">${sub(s)}</span></span><span class="play"></span></div>`;
  b.setAttribute('aria-label',t('Reproducir ','Play ')+nom(s)+', '+sub(s));
- if(!go){b.classList.add('sw');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('sw')))}
+ window.TGfotos?.();
  [...$('list').children].forEach((x,j)=>x.setAttribute('aria-pressed',i==j))};
 const draw=()=>{
  document.documentElement.lang=L;
@@ -29,7 +29,7 @@ const draw=()=>{
  const h={...DATOS.historial};DATOS.fechas.filter(f=>f.dia<hoy).forEach(f=>{const y=f.dia.slice(0,4);h[y]=[f.lugar+', '+f.ciudad+(f.con?', con '+f.con:''),...(h[y]||[])]});
  const ys=Object.keys(h).sort().reverse(),yr=a=>a.map(y=>`<div><b><i>${y.slice(0,2)}</i>${y.slice(2)}</b><ul>${h[y].map(s=>`<li>${swap(s)}</li>`).join('')}</ul></div>`).join('');put('past',()=>yr(ys.slice(0,2)));put('past2',()=>yr(ys.slice(2)));
  put('rels',()=>rows(DATOS.musica.slice(0,+$('rels').dataset.max||99)));put('audio',()=>`<b style="padding:10px 0">${t('Solo audio','Audio only')}</b>`+DATOS.audio.map(a=>`<a href="${a.link}">${a.titulo}, ${t(a.es,a.en)[0].toLowerCase()+t(a.es,a.en).slice(1)}</a>`).join(''));
- put('trio',()=>DATOS.apoyo.map(a=>`<a href="https://www.youtube.com/watch?v=${a.yt}"><img src="${IMG+a.foto}" alt="" loading="lazy"><h3>${a.quien}</h3><p class="s">${t(a.es,a.en)}</p></a>`).join(''));
+ put('trio',()=>DATOS.apoyo.map(a=>`<a href="https://www.youtube.com/watch?v=${a.yt}"><span class="ft"><img src="${IMG+a.foto}" alt=""></span><h3>${a.quien}</h3><p class="s">${t(a.es,a.en)}</p></a>`).join(''));
  if($('list')){$('list').innerHTML=DATOS.sets.slice(0,+$('list').dataset.max||99).map(s=>`<button type="button"><b>${nom(s)}</b><span>${s.dura}</span><span>${sub(s)}</span></button>`).join('');[...$('list').children].forEach((b,i)=>b.onclick=()=>pick(i,playing));if(!playing)pick(sel,false);else [...$('list').children].forEach((x,j)=>x.setAttribute('aria-pressed',sel==j))}
 };
 draw();
@@ -61,12 +61,9 @@ if(matchMedia('(hover:hover)').matches){
 // ---- Menu ----
 const mb=$('burger'),mn=$('menu'),ln=[...mn.querySelectorAll('a')],foco=document.createElement('span');foco.className='foco';mn.prepend(foco);
 const letras=()=>{ln.forEach((a,f)=>{const x=a.textContent;a.setAttribute('aria-label',x);a.style.setProperty('--f',f);a.innerHTML=`<span class="ro" aria-hidden="true">${[...x].map((l,i)=>`<span class="l" style="--i:${i}" data-l="${l==' '?'\u00a0':l}">${l==' '?'\u00a0':l}</span>`).join('')}</span>`});ajustar();iluminar()};
-// En el celular, las cuatro palabras ocupan el mismo ancho: cambia el ancho de la letra, no su tamano
-const ajustar=()=>{if(!chico.matches){ln.forEach(a=>a.style.removeProperty('--w'));return}
- mn.classList.add('mide');const an=(a,w)=>{a.style.setProperty('--w',w+'%');return a.firstChild.getBoundingClientRect().width};
- mn.style.setProperty('--s','100px');const W=innerWidth-2*Math.max(innerWidth*.05,16),mx=ln.map(a=>an(a,125)),mi=ln.map(a=>an(a,62));
- const s=Math.min(100*W/Math.min(...mx),100*W/Math.max(...mi),(innerHeight-62-100)/4/1.06);mn.style.setProperty('--s',s+'px');const T=Math.min(W,Math.min(...mx)*s/100);
- ln.forEach(a=>{let lo=62,hi=125;for(let i=0;i<8;i++){const m=(lo+hi)/2;an(a,m)>T?hi=m:lo=m}an(a,lo.toFixed(1))});mn.offsetWidth;mn.classList.remove('mide')};
+// En el celular el tamano se ajusta a la pantalla
+const ajustar=()=>{if(!chico.matches)return;
+ mn.style.setProperty('--s',Math.min(innerWidth*.165,(innerHeight-62-100)/4/1.12)+'px')};
 // En la computadora, una luz roja desenfocada sigue al cursor de enlace en enlace
 const iluminar=a=>{a=a||mn.querySelector('[aria-current]');foco.style.opacity=a?1:0;if(a)foco.style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2}px)`};
 ln.forEach(a=>{a.addEventListener('pointerenter',()=>iluminar(a));a.addEventListener('focus',()=>iluminar(a))});mn.addEventListener('pointerleave',()=>iluminar());
@@ -76,7 +73,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&mn.classList.contains('open')
 addEventListener('pageshow',()=>abrir(false));chico.addEventListener('change',()=>abrir(false));
 let an0=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an0){an0=innerWidth;ajustar();iluminar()}});
 titulos();letras();document.fonts.ready.then(()=>{ajustar();iluminar()});
-document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{titulos();letras();mb.setAttribute('aria-label',mn.classList.contains('open')?t('Cerrar menú','Close menu'):t('Abrir menú','Open menu'))}));
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{titulos();letras();window.TGfotos?.();mb.setAttribute('aria-label',mn.classList.contains('open')?t('Cerrar menú','Close menu'):t('Abrir menú','Open menu'))}));
 // Portada: una luz roja atraviesa las letras. Sigue al cursor; en el celular pasea sola.
 const ct=$('cartel');
 if(ct&&!calmo){let x=.8,y=.3,tx=x,ty=y,px=0,py=0,raton=0,id=0;const he=ct.parentNode;
@@ -87,10 +84,10 @@ if(ct&&!calmo){let x=.8,y=.3,tx=x,ty=y,px=0,py=0,raton=0,id=0;const he=ct.parent
  new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting)id=requestAnimationFrame(mover)}).observe(he)}
 // Desenfoque momentaneo: aparece con el scroll rapido y se va solo al frenar.
 if(!calmo){
- const DESDE=1.1,TOPE=4.5,FUERZA=innerWidth<800?8:12;  // velocidad en px por milisegundo; fuerza en px
+ const DESDE=1.1,TOPE=4.5,FUERZA=innerWidth<800?3:5;  // velocidad en px por milisegundo; fuerza en px
  const root=document.documentElement,vis=new Set();
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else{vis.delete(e.target);e.target.style.filter=''}}));
- const mirar=()=>{io.disconnect();vis.clear();document.querySelectorAll('.p i[data-f],.wide,.names span:nth-child(4n+2)').forEach(e=>io.observe(e))};
+ const mirar=()=>{io.disconnect();vis.clear();document.querySelectorAll('.p i[data-f]').forEach(e=>io.observe(e))};
  let v=.9,meta=0,y0=scrollY,t0=0,quieto=0,andando=false;
  const paso=now=>{const dt=t0?Math.min(64,Math.max(4,now-t0)):16,y=scrollY;t0=now;quieto=y==y0?quieto+1:0;
   meta=Math.min(1,Math.max(0,(Math.abs(y-y0)/dt-DESDE)/(TOPE-DESDE)));y0=y;
