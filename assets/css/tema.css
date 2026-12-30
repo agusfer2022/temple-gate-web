@@ -17,7 +17,7 @@
 /* ===== modo claro: se invierte todo menos las fotos ===== */
 [data-tema=light] body{color-scheme:light;background:#f2f2f0;color:#0a0a0a;--ln:#0a0a0a}
 [data-tema=light] :focus-visible{outline-color:#0a0a0a}
-[data-tema=light] :is(.ph,.promo,.strip,.sonido,.marco) :focus-visible{outline-color:#fff}
+[data-tema=light] :is(.ph,.promo,.strip,.sonido,.cola,.asa,.marco) :focus-visible{outline-color:#fff}
 [data-tema=light] :is(.dim,.rueda){background:#e4e4e1}
 [data-tema=light] .s{color:#555553}[data-tema=light] :is(.ph,.promo,.strip,.show,.pista) .s{color:inherit}
 [data-tema=light] :is(.ph,.promo,.strip,.marco,.flo){color:#f2f2f0}

@@ -7,9 +7,9 @@ if(window.gsap&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMe
  const TOCA='a,button,summary,label,[role=button],[data-a],[data-s] .tapa',ANCHO=24,ALTO=30;
  let mx=0,my=0,x=0,y=0,w=ANCHO,h=ALTO,giro=0,golpe=0,vivo=false,obj=null,modo='',ultimo=null,arriba=false;
  // Claro u oscuro: se busca el primer fondo solido. Sobre fotos va blanco con borde negro
- const claro=e=>{if(e.closest('.pista'))return false;for(;e&&e!=raiz;e=e.parentElement){if(e.matches('.ft,.tapa,.cara,.ph,.promo,.sonido,.marco,.strip'))return false;const c=getComputedStyle(e).backgroundColor.match(/[\d.]+/g)||[];if(c.length>2&&(c[3]??1)>.5)return +c[0]*.3+c[1]*.59+c[2]*.11>140}return false};
+ const claro=e=>{if(e.closest('.pista'))return false;for(;e&&e!=raiz;e=e.parentElement){if(e.matches('.ft,.tapa,.cara,.ph,.promo,.sonido,.cola,.asa,.marco,.strip'))return false;const c=getComputedStyle(e).backgroundColor.match(/[\d.]+/g)||[];if(c.length>2&&(c[3]??1)>.5)return +c[0]*.3+c[1]*.59+c[2]*.11>140}return false};
  const cartel=e=>{
-  if(e.closest('.pista,.lk'))return'';
+  if(e.closest('.pista,.lk,.cola'))return'';
   const c=e.closest('[data-a]');if(c)return c.matches('.sonando')?t('Pausa','Pause'):t('Escuchar','Play');
   if(e.closest('.set'))return e.closest('.tapa')?t('Ver set','Watch set'):'';
   if(e.closest('.disco'))return e.closest('[data-sp]')?t('Escuchar','Listen'):t('Abrir','Open');
@@ -19,7 +19,7 @@ if(window.gsap&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMe
   vivo=!e.closest('input,textarea,select,iframe,video');todo.forEach(p=>p.classList.toggle('va',vivo));if(!vivo)return;
   const q=e.closest(TOCA),sirve=q&&!q.closest('.suena')&&!q.matches('[data-disabled],:disabled');obj=null;modo='';arriba=false;let s='';
   if(sirve){const r=q.getBoundingClientRect();s=cartel(q);
-   if(!s&&r.width<400&&r.height<110){modo='abraza';obj=q;if(!q.innerText?.trim()&&q.getAttribute('aria-label')){s=q.getAttribute('aria-label');arriba=true}}
+   if(!s&&r.width<400&&r.height<110){modo='abraza';obj=q;if(!q.matches('.c-pl')&&!q.innerText?.trim()&&q.getAttribute('aria-label')){s=q.getAttribute('aria-label');arriba=true}}
    else modo='abre'}
   if(s)txt.textContent=s;rot.classList.toggle('lleno',!!s);luz.classList.toggle('lleno',modo=='abraza');pto.classList.toggle('toca',!!sirve);
   pto.classList.toggle('negro',claro(e));pu.classList.toggle('negro',claro(modo=='abraza'?obj.parentElement:e))};

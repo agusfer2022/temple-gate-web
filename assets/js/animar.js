@@ -15,7 +15,7 @@ if(window.lottie){
  const hacer=(e,datos,loop)=>{e.replaceChildren();return e.anim=lottie.loadAnimation({container:e,renderer:'svg',loop,autoplay:false,animationData:JSON.parse(JSON.stringify(datos))})};
  document.documentElement.classList.add('con-lottie');
  const mirar=()=>{
-  document.querySelectorAll('[data-a] .play,.sonido .ico').forEach(e=>{const v=!!e.closest('.sonando,.sonido.on');e.anim||(hacer(e,icono(),false).goToAndStop(0,true),e.era=false);if(v!=e.era){e.era=v;if(quieto)e.anim.goToAndStop(v?20:0,true);else{e.anim.setDirection(v?1:-1);e.anim.play()}}});
+  document.querySelectorAll('[data-a] .play,.sonido .ico,.cola .ico').forEach(e=>{const v=!!e.closest('.sonando,.sonido.on,.cola.on');e.anim||(hacer(e,icono(),false).goToAndStop(0,true),e.era=false);if(v!=e.era){e.era=v;if(quieto)e.anim.goToAndStop(v?20:0,true);else{e.anim.setDirection(v?1:-1);e.anim.play()}}});
   document.querySelectorAll('.ecu').forEach(e=>{const v=!!e.closest('.sonando,.sonido.on');e.anim||hacer(e,barras(),true).goToAndStop(0,true);v&&!quieto?e.anim.play():e.anim.pause()})};
  addEventListener('tg-sonido',mirar);mirar();
 }
