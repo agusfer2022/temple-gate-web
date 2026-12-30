@@ -45,8 +45,8 @@ const DATOS={
   {titulo:'Mandarine Tent',es:'Con Nicolas Rada y Marcelo Vasami, octubre de 2021',en:'With Nicolas Rada and Marcelo Vasami, October 2021',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-02102021-mandarine-tent-by-the-bow'}
  ],
  musica:[
-  {titulo:'Pure Distance EP',foto:'silla.webp',es:'Warung Recordings, 2025. Con remix de Zankee Gulati',en:'Warung Recordings, 2025. With a Zankee Gulati remix',boton:'Spotify',sp:'artist/7je5H8RIDzvzzJrpFsU6Cc',link:'https://www.beatport.com/release/pure-distance-ep/5095514'},
-  {titulo:'Shimmer EP',foto:'retrato.webp',es:'The Soundgarden',en:'The Soundgarden',boton:'Spotify',sp:'album/0oEjgYQ3pzJQwFyOil9bGB',link:'https://open.spotify.com/album/0oEjgYQ3pzJQwFyOil9bGB'},
+  {titulo:'Pure Distance EP',foto:'t-pure.webp',es:'Warung Recordings, 2025. Con remix de Zankee Gulati',en:'Warung Recordings, 2025. With a Zankee Gulati remix',boton:'Spotify',sp:'artist/7je5H8RIDzvzzJrpFsU6Cc',link:'https://www.beatport.com/release/pure-distance-ep/5095514'},
+  {titulo:'Shimmer EP',foto:'t-shimmer.webp',es:'The Soundgarden',en:'The Soundgarden',boton:'Spotify',sp:'album/0oEjgYQ3pzJQwFyOil9bGB',link:'https://open.spotify.com/album/0oEjgYQ3pzJQwFyOil9bGB'},
   {titulo:'The Greatest',foto:'t-greatest.webp',es:'Billie Eilish, remix no oficial con Maezbi',en:'Billie Eilish, unofficial remix with Maezbi',boton:'SoundCloud',link:'https://on.soundcloud.com/NiUfjh5FE69xZxm15m'},
   {titulo:'No Time To Die',foto:'t-notime.webp',es:'Billie Eilish, remix no oficial',en:'Billie Eilish, unofficial remix',sc:'https://soundcloud.com/templegate/billie-eilish-no-time-to-die-temple-gate-unofficial-remixfree-download',link:'https://hypeddit.com/billieeilish/no-time-to-die-temple-gate-remix'}
  ],
