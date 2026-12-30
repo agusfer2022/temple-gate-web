@@ -15,6 +15,7 @@ Antes de pasarlo al dominio real: quitar la etiqueta `robots` de cada página y 
 - `assets/js/contenido.js` trae lo publicado antes de arrancar el sitio. Por eso los demás scripts llevan `type="tg"`: los carga él, en orden.
 - Si la base no responde, el sitio usa lo último que vio esa persona o, si nunca entró, `assets/js/datos.js`.
 - Los permisos están en la base: cualquiera lee lo publicado y solo el equipo edita. La clave que aparece en el código es pública.
+- Quien tiene rol `fechas` solo puede cambiar y publicar las fechas; la base ignora cualquier otro cambio.
 - Quien tiene rol de administrador crea los links para que cada persona ponga su contraseña.
 - El calendario se arma en vivo con las fechas publicadas (función `calendario`).
 
