@@ -73,6 +73,14 @@ addEventListener('pageshow',()=>abrir(false));chico.addEventListener('change',()
 let an0=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an0){an0=innerWidth;ajustar();iluminar()}});
 titulos();letras();document.fonts.ready.then(()=>{ajustar();iluminar()});
 document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{titulos();letras();mb.setAttribute('aria-label',mn.classList.contains('open')?t('Cerrar menú','Close menu'):t('Abrir menú','Open menu'))}));
+// Portada: una luz roja atraviesa las letras. Sigue al cursor; en el celular pasea sola.
+const ct=$('cartel');
+if(ct&&!calmo){let x=.8,y=.3,tx=x,ty=y,px=0,py=0,raton=0,id=0;const he=ct.parentNode;
+ he.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=ct.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height;raton=performance.now()});
+ const mover=n=>{id=requestAnimationFrame(mover);if(!raton||n-raton>4000){tx=.5+.5*Math.sin(n*.00042+1);ty=chico.matches?.33+.3*Math.sin(n*.00061):.5+.4*Math.sin(n*.00057)}
+  x+=(tx-x)*.07;y+=(ty-y)*.07;px+=((.5-x)*2-px)*.1;py+=((.5-y)*2-py)*.1;
+  he.style.setProperty('--x',(x*100).toFixed(1)+'%');he.style.setProperty('--y',(y*100).toFixed(1)+'%');he.style.setProperty('--px',px.toFixed(3));he.style.setProperty('--py',py.toFixed(3))};
+ new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting)id=requestAnimationFrame(mover)}).observe(he)}
 // Desenfoque momentaneo: aparece con el scroll rapido y se va solo al frenar.
 if(!calmo){
  const DESDE=1.1,TOPE=4.5,FUERZA=innerWidth<800?8:12;  // velocidad en px por milisegundo; fuerza en px
