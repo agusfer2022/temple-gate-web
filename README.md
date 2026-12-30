@@ -27,3 +27,7 @@ Está hecho con React y vive en `formulario/formulario.jsx`. El sitio usa el arc
 ## Página de links
 
 `links.html` reemplaza al Linktree. El orden se cambia en `links`, dentro de `assets/js/datos.js`; los títulos, fotos y links salen de las mismas listas del sitio, así se cargan una sola vez.
+
+## Calendario
+
+`calendario/` tiene un archivo por fecha y `todas.ics`, al que la gente se suscribe. Después de cambiar las fechas en `datos.js`, correr `node calendario/armar.mjs` y subir los cambios.

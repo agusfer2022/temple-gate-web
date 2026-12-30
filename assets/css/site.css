@@ -496,7 +496,7 @@ h2{font-size:clamp(30px,10vw,54px);line-height:.88;font-weight:860;font-stretch:
 .ft{--z:1;--tx:0px;--ty:0px}.set .ft,.trio .ft img,.trio .ft .fx{scale:var(--z);translate:var(--tx) var(--ty)}.cara::before{scale:var(--z,1);translate:var(--tx,0px) var(--ty,0px);transition:none!important}
 .cabezas{translate:0 var(--sy,0px)}
 [data-a],.set{cursor:pointer}.con-lottie [data-a] .play::before{display:none}.play svg,.ico svg,.ecu svg{display:block}[data-a] .play{padding:0;border:0;cursor:pointer}[data-a] .play svg{width:30px!important;height:30px!important}
-.pista{position:relative;overflow:hidden;isolation:isolate;--f:0;--p:0;transition:color .35s}.pista::before{content:"";position:absolute;z-index:-1;inset:0;background:#2b2b2b;clip-path:inset(0 calc(100% - var(--f)*100%) 0 0)}
+.pista{position:relative;overflow:hidden;isolation:isolate;--f:0;--p:0;transition:color .35s}.pista::before{content:"";position:absolute;z-index:-1;inset:0;background:#2b2b2b;clip-path:inset(0 100% 0 0);transition:clip-path .55s var(--e)}@media(hover:hover){.pista:hover::before{clip-path:inset(0)}}
 .pista::after,.son::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#0a0a0a;transform:scaleX(var(--p,0));transform-origin:0 0;pointer-events:none}.pista>div{flex:1;min-width:0;padding:12px 0}.pista .s{transition:color .35s}
 @media(hover:hover){.pista:hover{color:#fff}.pista:hover .s{color:#c8c8c6}.pista:hover::after{background:#fff}}
 .sonando.pista{color:#fff;background-color:#2b2b2b}.sonando.pista .s{color:#c8c8c6}.sonando.pista::after{background:#fff}.son{position:relative}
@@ -535,13 +535,14 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}input[type=date]::
 .js .trio a.ve>:is(h3,p){opacity:1;transform:none}.js .trio a.fin>:is(h3,p){transition:none}
 html,body{overflow-x:clip}main>section,.foot{overflow-x:clip}
 /* ===== cursor: la puerta ===== */
-.puerta,.rotulo{position:fixed;left:0;top:0;z-index:9999;pointer-events:none}.puerta{mix-blend-mode:difference;opacity:0;transition:opacity .25s}.puerta.va{opacity:1}
-.puerta i,.puerta b{position:absolute;left:0;top:0;will-change:transform}.puerta i{width:8px;border:solid #fff;border-width:2px 0 0 2px}.puerta b{width:5px;height:5px;background:#fff;transition:scale .3s}
-.rotulo{z-index:9998;visibility:hidden;transition:visibility 0s .16s}.rotulo.va{visibility:visible;transition:none}.puerta.sin b{scale:0}
-.rotulo span{display:block;padding:0 20px;line-height:44px;white-space:nowrap;background:#f2f2f0;color:#0a0a0a;font:800 15px/44px Archivo,Arial,sans-serif;font-stretch:112%;text-transform:uppercase}
+.puerta,.rotulo,.punto,.p-luz{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .15s}:is(.puerta,.punto,.rotulo.lleno,.p-luz.lleno).va{opacity:1}
+.puerta{--c:#fff;--o:#000}.puerta.negro{--c:#0a0a0a;--o:#fff}.puerta i{position:absolute;left:0;top:0;width:11px;border:solid var(--c);border-width:3px 0 0 3px;filter:drop-shadow(0 0 1px var(--o)) drop-shadow(0 0 1px var(--o));will-change:transform}
+.punto{width:0;height:0}.punto::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:#fff;box-shadow:0 0 0 2px #0a0a0a;transition:scale .2s,background .2s,box-shadow .2s}.punto.negro::before{background:#0a0a0a;box-shadow:0 0 0 2px #fff}
+.punto::after{content:"";position:absolute;left:-20px;top:-20px;width:40px;height:40px;border:3px solid #fff;outline:1px solid #0a0a0a;opacity:0}.punto.late::after{animation:p-golpe .42s ease-out}@keyframes p-golpe{from{opacity:1;scale:.2}to{opacity:0;scale:1.3}}
+.p-luz{z-index:2147482998;background:#fff;mix-blend-mode:difference}.p-luz.lleno.va{opacity:.16}
+.rotulo span{display:block;padding:0 14px;white-space:nowrap;background:#f2f2f0;color:#0a0a0a;box-shadow:0 0 0 1px #0a0a0a;font:750 14px/32px Archivo,Arial,sans-serif;font-stretch:106%}
 @media(hover:hover) and (pointer:fine){.con-puerta,.con-puerta *{cursor:none!important}.con-puerta :is(input,textarea,select){cursor:text!important}.con-puerta iframe{cursor:auto!important}}
 /* ===== formulario (React) ===== */
-.puerta,.rotulo{z-index:2147483000}.rotulo{z-index:2147482999}
 #reserva{min-height:600px}#reserva form{gap:26px 18px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#reserva .ancho{grid-column:1/-1}
 .campo{display:flex;flex-direction:column;min-width:0}.campo>label,.campo>.rot,.campo>.react-aria-Label{font-weight:600;font-size:15px;margin-bottom:9px}
 .campo input,.campo textarea,.f-abre{margin:0;width:100%;min-height:58px;padding:0 18px;font:500 17px/1.35 Archivo,Arial,sans-serif;color:#fff;background:#161616;border:1px solid #ffffff2b;border-radius:0;transition:border-color .35s,background .35s}.campo textarea{padding:17px 18px;resize:none;overflow:hidden}
@@ -565,3 +566,8 @@ html,body{overflow-x:clip}main>section,.foot{overflow-x:clip}
 @media(max-width:800px){.llamado{height:calc(75vw + 330px)}.aro{top:96px}.centro{top:calc(96px + 75vw);translate:-50% -50%}}
 /* ===== pasar de pagina sin recargar ===== */
 main,.foot{transition:opacity .35s}.pasando :is(main,.foot){opacity:0;transition:opacity .22s}main:focus{outline:none}.ya-entro .top .lg g{animation:none}
+/* ===== agendar ===== */
+.agenda{position:absolute;z-index:50;background:#161616;border:1px solid #ffffff40;box-shadow:0 20px 60px #000a;animation:agenda .3s var(--e)}.agenda[hidden]{display:none}@keyframes agenda{from{opacity:0;translate:0 8px}}
+.agenda a{display:flex;align-items:center;min-height:50px;padding:0 18px;color:#f2f2f0;font-weight:600;font-size:16px;text-decoration:none}.agenda a+a{border-top:1px solid #ffffff1f}.agenda a:is(:hover,:focus-visible){background:#2b2b2b}
+.gig .act>*{flex:1}.seguir:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:26px}.seguir p{font-size:17px;max-width:46ch}.seguir .btn{gap:10px}
+.seguir .btn.o{background:#0a0a0a;border-color:#0a0a0a;color:#f2f2f0}

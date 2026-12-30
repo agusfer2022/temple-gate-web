@@ -14,7 +14,7 @@ const cambiar=async(url,y,yo)=>{
  const d=new DOMParser().parseFromString(html,'text/html'),partes=['.top','main','.foot'],nuevas=partes.map(q=>d.querySelector(q)),viejas=partes.map(q=>document.querySelector(q));
  if([...nuevas,...viejas].some(x=>!x))throw Error('pagina distinta');
  // Se apaga lo de la pagina anterior: oyentes, animaciones, formulario y lienzos
- window.TGvida?.abort();window.TGvida=null;window.TGdesmontar?.();window.TGdesmontar=null;
+ document.querySelector('.agenda')?.remove();window.TGvida?.abort();window.TGvida=null;window.TGdesmontar?.();window.TGdesmontar=null;
  const lienzos=viejas.flatMap(v=>[...v.querySelectorAll('canvas')]);
  viejas.forEach(v=>v.querySelectorAll('.play,.ecu').forEach(e=>e.anim?.destroy()));
  raiz.classList.add('ya-entro');document.body.className=d.body.className;document.body.style.overflow='';
