@@ -534,3 +534,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}input[type=date]::
 @media(hover:hover){.sonando.pista .s,.pista:hover .s{color:#c8c8c6}}
 .js .trio a.ve>:is(h3,p){opacity:1;transform:none}.js .trio a.fin>:is(h3,p){transition:none}
 html,body{overflow-x:clip}main>section,.foot{overflow-x:clip}
+/* ===== cursor: la puerta ===== */
+.puerta,.rotulo{position:fixed;left:0;top:0;z-index:9999;pointer-events:none}.puerta{mix-blend-mode:difference;opacity:0;transition:opacity .25s}.puerta.va{opacity:1}
+.puerta i,.puerta b{position:absolute;left:0;top:0;will-change:transform}.puerta i{width:8px;border:solid #fff;border-width:2px 0 0 2px}.puerta b{width:5px;height:5px;background:#fff;transition:scale .3s}
+.rotulo{z-index:9998;visibility:hidden;transition:visibility 0s .16s}.rotulo.va{visibility:visible;transition:none}.puerta.sin b{scale:0}
+.rotulo span{display:block;padding:0 20px;line-height:44px;white-space:nowrap;background:#f2f2f0;color:#0a0a0a;font:800 15px/44px Archivo,Arial,sans-serif;font-stretch:112%;text-transform:uppercase}
+@media(hover:hover) and (pointer:fine){.con-puerta,.con-puerta *{cursor:none!important}.con-puerta :is(input,textarea,select){cursor:text!important}.con-puerta iframe{cursor:auto!important}}
