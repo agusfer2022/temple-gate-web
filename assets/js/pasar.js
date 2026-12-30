@@ -1,7 +1,7 @@
 // Pasar de pagina sin recargar: se cambia el contenido y el reproductor flotante queda intacto, asi la musica no se corta.
 // Si algo falla, el enlace funciona como siempre. Los scripts de FIJOS corren una sola vez; los demas, en cada pagina.
 {
-const FIJOS=/(gsap|ScrollTrigger|lottie_light)\.min\.js|(datos|sonido|cursor|pasar|tema)\.js/,raiz=document.documentElement;
+const FIJOS=/(gsap|ScrollTrigger|lottie_light)\.min\.js|(datos|sonido|cursor|pasar|tema|contenido)\.js/,raiz=document.documentElement;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,espera=ms=>new Promise(r=>setTimeout(r,ms));
 const limpia=u=>{u=new URL(u,location.href);return u.origin+u.pathname.replace(/index\.html$/,'')};
 const guardadas=new Map(),traer=u=>{const k=limpia(u);if(!guardadas.has(k)){const p=fetch(k).then(r=>{if(!r.ok)throw Error(r.status);return r.text()});p.catch(()=>guardadas.delete(k));guardadas.set(k,p)}return guardadas.get(k)};
@@ -32,7 +32,7 @@ const ir=(url,y=0)=>{const yo=++turno;clearTimeout(reloj);cola=cola.then(()=>yo=
 const enlace=e=>{const a=e.target.closest?.('a[href]');if(!a||a.target||a.hasAttribute('download')||a.dataset.sp||a.origin!=location.origin||!/(\/|\.html)$/.test(a.pathname))return null;return a};
 if(location.protocol.startsWith('http')){
  history.scrollRestoration='manual';
- if(history.state?.y)addEventListener('load',()=>scrollTo({top:history.state.y,behavior:'instant'}));
+ if(history.state?.y){const y=history.state.y,v=()=>scrollTo({top:y,behavior:'instant'});document.readyState=='complete'?requestAnimationFrame(v):addEventListener('load',v)}
  addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=enlace(e);if(!a)return;
   const misma=limpia(a.href)==actual;if(misma&&a.hash)return;e.preventDefault();
   if(misma){turno++;raiz.classList.remove('pasando');document.querySelector('#menu.open')&&document.getElementById('burger').click();scrollTo({top:0,behavior:quieto?'instant':'smooth'});return}

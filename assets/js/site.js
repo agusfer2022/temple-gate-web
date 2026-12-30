@@ -16,7 +16,7 @@ const put=(id,h)=>{if($(id))$(id).innerHTML=h()};
 const nom=s=>s.con?t('Con ','With ')+s.con:s.lugar;
 // ---- Agendar: iPhone abre su calendario, Android abre Google Calendar, y en la computadora se elige ----
 const ua=navigator.userAgent,iphone=/iPad|iPhone|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
-const dia2=d=>{const e=new Date(d+'T12:00Z');e.setUTCDate(e.getUTCDate()+1);return e.toISOString().slice(0,10)},url=(b,o)=>b+'?'+new URLSearchParams(o),ical=n=>new URL('calendario/'+n+'.ics',location.href).href;
+const dia2=d=>{const e=new Date(d+'T12:00Z');e.setUTCDate(e.getUTCDate()+1);return e.toISOString().slice(0,10)},url=(b,o)=>b+'?'+new URLSearchParams(o),ical=n=>DATOS.vivo?TGbase.url+'/functions/v1/calendario/'+n+'.ics':new URL('calendario/'+n+'.ics',location.href).href;
 const google=f=>url('https://calendar.google.com/calendar/render',{action:'TEMPLATE',text:'Temple Gate, '+f.lugar,dates:(f.dia+'/'+dia2(f.dia)).replaceAll('-',''),location:f.ciudad,details:[f.con&&'Con '+f.con,f.entradas].filter(Boolean).join('\n')});
 const outlook=f=>url('https://outlook.live.com/calendar/0/action/compose',{rru:'addevent',subject:'Temple Gate, '+f.lugar,startdt:f.dia,enddt:dia2(f.dia),allday:'true',location:f.ciudad,body:f.con?'Con '+f.con:''});
 const webcal=()=>ical('todas').replace(/^https?/,'webcal');
@@ -31,7 +31,7 @@ oye(document,'click',e=>{const b=e.target.closest?.('[data-ag]');if(!b||b==deQui
 oye(document,'keydown',e=>{if(!deQuien)return;if(e.key=='Escape')cerrarAg(true);const a=[...lista.children],n=a.indexOf(document.activeElement);if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();a[(n+(e.key=='ArrowDown'?1:-1)+a.length)%a.length].focus()}});
 // "06/2023" se muestra como "jun 2023"
 const cuando=s=>s.cuando.replace(/^(\d\d)\//,(_,m)=>MES[L][m-1]+' ');
-const tapa=s=>`<button class="tapa" type="button" aria-label="${t('Reproducir ','Play ')+nom(s)}, ${s.lugar}, ${cuando(s)}"><span class="ft"><img src="${IMG+s.foto}" alt=""></span><span class="play"></span><span class="dura">${s.dura}</span></button>`;
+const tapa=s=>`<button class="tapa" type="button" aria-label="${t('Reproducir ','Play ')+nom(s)}, ${s.lugar}, ${cuando(s)}"><span class="ft"><img ${TGimg(s.foto)} alt=""></span><span class="play"></span>${s.dura?`<span class="dura">${s.dura}</span>`:''}</button>`;
 const texto=s=>`<h3>${nom(s)}</h3><p class="s"><b>${cuando(s)}</b>${s.con?s.lugar:''}</p>`;
 let suena=null;
 const setDe=c=>DATOS.sets[c.dataset.s],tarjeta=(s,i)=>`<article class="set" data-s="${i}">${tapa(s)}<div class="tx">${texto(s)}</div></article>`;
@@ -59,7 +59,7 @@ const draw=()=>{
  put('audio',()=>DATOS.audio.map(pista).join(''));
  put('promo',()=>{for(const p of DATOS.promo){const f=p.fecha&&prox.find(f=>f.dia==p.fecha);if(p.fecha?!f:!p.titulo||p.hasta&&p.hasta<hoy)continue;const x=f&&dm(f.dia);
   return`<a class="promo" href="${f?f.entradas||'fechas.html':p.link}"><span class="in"><span>${f?`<span class="falta">${falta(f)}</span>`:''}<h2>${f?f.lugar:p.titulo}</h2><p>${f?`<b>${x.a} ${x.m}</b> ${f.ciudad}${f.con?'<br>'+con(f.con):''}`:t(p.es,p.en)}</p></span><span class="btn">${f?f.entradas?t('Entradas','Tickets'):t('Ver la fecha','See the gig'):t(p.boton,p.botonEn)}</span></span></a>`}return''});
- put('trio',()=>DATOS.apoyo.map(a=>`<a href="https://www.youtube.com/watch?v=${a.yt}"><span class="ft"><img src="${IMG+a.foto}" alt=""></span><h3>${a.quien}</h3><p class="s">${t(a.es,a.en)}</p></a>`).join(''));
+ put('trio',()=>DATOS.apoyo.map(a=>`<a href="https://www.youtube.com/watch?v=${a.yt}"><span class="ft"><img ${TGimg(a.foto)} alt=""></span><h3>${a.quien}</h3><p class="s">${t(a.es,a.en)}</p></a>`).join(''));
  // Si hay un video en marcha no se rehace la grilla: solo se traducen los textos
  for(const id of['sets','ultimo'])if($(id)){if(suena){document.querySelectorAll('#'+id+' .set[data-s]').forEach(c=>c.lastChild.innerHTML=texto(setDe(c)));continue}
   $(id).innerHTML=id=='sets'?DATOS.sets.map(tarjeta).join(''):DATOS.ultimo.map((u,i)=>{if(u.set!=null)return tarjeta(DATOS.sets[u.set],u.set);const a=DATOS.audio[u.audio];return`<article class="set son" data-a="${u.audio}"><button class="tapa cara c${(i+1)%4}" type="button" aria-label="${oir(a)}"><span class="play"></span><span class="dura">${t('Solo audio','Audio only')}</span></button><div class="tx"><h3>${a.titulo}</h3><p class="s">${t(a.es,a.en)}</p></div></article>`}).join('')}
@@ -98,7 +98,7 @@ mn.querySelectorAll('.marcos,.m-extra,.tema').forEach(e=>e.remove());
 mn.insertAdjacentHTML('afterbegin','<span class="marcos" aria-hidden="true"><b></b>'+[0,1,2,3].map(k=>`<i style="--k:${k}"></i>`).join('')+'</span>');
 const idi=mn.querySelector('.idi'),extra=document.createElement('div');extra.className='m-extra';idi.before(extra);idi.insertAdjacentHTML('beforeend','<button class="tema" type="button"><i aria-hidden="true"></i><span></span></button>');
 const llenar=()=>{const f=prox[0],[,m,d]=f?f.dia.split('-'):[];extra.innerHTML=(f?`<a class="m-gig" href="fechas.html"><b>${+d}<small>${new Intl.DateTimeFormat(document.documentElement.lang,{month:'short',timeZone:'UTC'}).format(new Date(f.dia)).replace('.','')}</small></b><span>${t('Próxima fecha','Next date')}<strong>${f.lugar}</strong></span></a>`:'')
- +'<div class="m-red">'+[['Instagram','https://www.instagram.com/templegatemusic'],['SoundCloud','https://soundcloud.com/templegate'],['Spotify','https://open.spotify.com/artist/7je5H8RIDzvzzJrpFsU6Cc'],['YouTube','https://www.youtube.com/@templegatemusic']].map(([n,u])=>`<a href="${u}" aria-label="${n}"><svg width="24" height="24" aria-hidden="true"><use href="${IMG}iconos.svg#${n.toLowerCase()}"/></svg></a>`).join('')+'</div>';
+ +'<div class="m-red">'+['Instagram','SoundCloud','Spotify','YouTube'].map(n=>[n,DATOS.redes[n.toLowerCase()]]).filter(x=>x[1]).map(([n,u])=>`<a href="${u}" aria-label="${n}"><svg width="24" height="24" aria-hidden="true"><use href="${IMG}iconos.svg#${n.toLowerCase()}"/></svg></a>`).join('')+'</div>';
  window.TGtema?.(idi.querySelector('.tema'))};
 const letras=()=>{ln.forEach((a,f)=>{const x=a.textContent;a.setAttribute('aria-label',x);a.style.setProperty('--f',f);a.innerHTML=`<span class="ro" aria-hidden="true">${[...x].map((l,i)=>`<span class="l" style="--i:${i}" data-l="${l==' '?'\u00a0':l}">${l==' '?'\u00a0':l}</span>`).join('')}</span>`});llenar();ajustar();iluminar()};
 // En el celular el tamano se ajusta a la pantalla
@@ -130,7 +130,7 @@ if(ct&&!calmo){let x=.8,y=.3,tx=x,ty=y,px=0,py=0,raton=0,id=0;const he=ct.parent
 const tramo=document.querySelector('.tramo');
 document.querySelector('.halo')?.append(...[...document.querySelectorAll('.blanca svg')].map(e=>e.cloneNode(true)));
 // Tarjetas que flotan alrededor del cuadro
-if(tramo&&!calmo)tramo.firstElementChild.insertAdjacentHTML('beforeend',[0,2,5].map((n,i)=>{const s=DATOS.sets[n];return s?`<a class="flo f${i}" href="escuchar.html"><img src="${IMG+s.foto}" alt=""><span>${s.con||s.lugar}</span></a>`:''}).join(''));
+if(tramo&&!calmo)tramo.firstElementChild.insertAdjacentHTML('beforeend',[0,2,5].map((n,i)=>{const s=DATOS.sets[n];return s?`<a class="flo f${i}" href="escuchar.html"><img ${TGimg(s.foto)} alt=""><span>${s.con||s.lugar}</span></a>`:''}).join(''));
 if(tramo&&!calmo){const he=tramo.firstElementChild;let q=-1;
  const f=()=>{const n=Math.min(1,Math.max(0,scrollY/(innerHeight*1.05)));if(n==q)return;q=n;he.style.setProperty('--q',(n*n*(3-2*n)).toFixed(4));he.classList.toggle('cuadro',n>.35)};
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}

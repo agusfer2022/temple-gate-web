@@ -13,8 +13,8 @@ const icono=u=>{const d=donde(u);return u.includes('hypeddit')?baja:d?`<svg widt
 const dato=x=>{
  if(x.set!=null){const s=D.sets[x.set];return{foto:s.foto,titulo:s.con?t('Con ','With ')+s.con:s.lugar,sub:s.lugar+', '+s.cuando.split('/').pop(),link:'https://www.youtube.com/watch?v='+s.yt}}
  if(x.audio!=null){const a=D.audio[x.audio];return{foto:a.foto,titulo:a.titulo,sub:t(a.es,a.en),a:D.pistas.indexOf(a)}}
- const m=x.musica!=null?D.musica[x.musica]:x;return{foto:m.foto,titulo:m.titulo,sub:t(m.es,m.en)+(x.gratis?t('. Descarga gratis','. Free download'):''),link:m.sp&&!m.sp.startsWith('artist')?'https://open.spotify.com/'+m.sp:m.link}};
-const fila=(x,i)=>{const d=dato(x),dentro=`<span class="f"><img src="${IMG+(d.foto||'icon.png')}" alt="" loading="lazy" width="72" height="72"></span><span class="x"><b>${d.titulo}</b><small>${d.sub}</small></span>`;
+ const m=x.musica!=null?D.musica[x.musica]:x;return{foto:m.foto,titulo:m.titulo,sub:(t(m.es,m.en)||'')+(x.gratis?t('. Descarga gratis','. Free download'):''),link:m.sp&&!m.sp.startsWith('artist')?'https://open.spotify.com/'+m.sp:m.link}};
+const fila=(x,i)=>{const d=dato(x),dentro=`<span class="f"><img ${TGimg(d.foto)} alt="" loading="lazy" width="72" height="72"></span><span class="x"><b>${d.titulo}</b><small>${d.sub}</small></span>`;
  return d.a!=null?`<div class="lk" data-a="${d.a}" style="--i:${i}"><button type="button">${dentro}<span class="tr" aria-hidden="true"></span></button></div>`:`<a class="lk" href="${d.link}" style="--i:${i}">${dentro}<span class="ir">${icono(d.link)}</span></a>`};
 const armar=()=>{document.documentElement.lang=L;
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.es??=e.innerHTML;e.innerHTML=L=='en'?e.dataset.en:e.dataset.es});
@@ -24,5 +24,5 @@ const armar=()=>{document.documentElement.lang=L;
 armar();
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('tg-lang',L)}catch{}armar();dispatchEvent(new Event('tg-pagina'))});
 // El cursor de la puerta solo hace falta con mouse
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const s=u=>new Promise(r=>{const e=document.createElement('script');e.src='assets/js/'+u;e.onload=r;document.body.append(e)});addEventListener('load',()=>s('gsap.min.js').then(()=>s('cursor.js')))}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const s=u=>new Promise(r=>{const e=document.createElement('script');e.src='assets/js/'+u;e.onload=r;document.body.append(e)});s('gsap.min.js').then(()=>s('cursor.js'))}
 }

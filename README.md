@@ -2,11 +2,23 @@
 
 Propuesta no oficial para templegatemusic.com. Sitio estático, sin compilación: GitHub Pages lo sirve tal cual.
 
-- **Fechas, sets y música:** se editan en `assets/js/datos.js`. Las fechas pasadas bajan solas al historial.
+- **Fechas, música, links y redes:** se editan desde `panel.html`, con usuario y contraseña. Las fechas pasadas bajan solas al historial.
 - **Textos de cada página:** en su archivo `.html`. La versión en inglés está en el atributo `data-en`.
 - **Estilo:** `assets/css/site.css`.
 
 Antes de pasarlo al dominio real: quitar la etiqueta `robots` de cada página y el aviso del pie, y confirmar permiso de las fotos.
+
+## Panel
+
+`panel.html` guarda un borrador en la base de datos (Supabase, proyecto `temple-gate`) y recién lo muestra al tocar "Publicar". Cada publicación queda como versión y se puede volver atrás.
+
+- `assets/js/contenido.js` trae lo publicado antes de arrancar el sitio. Por eso los demás scripts llevan `type="tg"`: los carga él, en orden.
+- Si la base no responde, el sitio usa lo último que vio esa persona o, si nunca entró, `assets/js/datos.js`.
+- Los permisos están en la base: cualquiera lee lo publicado y solo el equipo edita. La clave que aparece en el código es pública.
+- Quien tiene rol de administrador crea los links para que cada persona ponga su contraseña.
+- El calendario se arma en vivo con las fechas publicadas (función `calendario`).
+
+Lo que sigue describe `datos.js`, que ahora es el respaldo y conserva la misma estructura.
 
 ## Banner de promo y "Lo último"
 Se cambian en `assets/js/datos.js`: `promo` (se ve el primero de la lista que siga vigente) y `ultimo` (qué set o audio mostrar, y en qué orden).

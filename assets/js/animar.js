@@ -33,7 +33,7 @@ if(window.gsap&&window.ScrollTrigger&&!quieto){
   const f=c.querySelector('.ft,.cara');if(f)tl.fromTo(f,{'--z':1.35},{'--z':1,duration:1.5,ease:'expo.out'},0);
   const t=dentro(c);if(t.length)tl.from(t,{y:26,opacity:0,duration:.8,ease:'power3.out',stagger:.07},.22);
   const p=c.querySelector('.play');if(p)tl.from(p.closest('.tapa')?p:p.firstElementChild||p,{scale:0,duration:.7,ease:'back.out(2.2)',clearProps:'transform'},.45)})});
- addEventListener('load',()=>ScrollTrigger.refresh());document.fonts?.ready.then(()=>ScrollTrigger.refresh());
+ document.readyState=='complete'?setTimeout(()=>ScrollTrigger.refresh(),400):addEventListener('load',()=>ScrollTrigger.refresh());document.fonts?.ready.then(()=>ScrollTrigger.refresh());
  // Las cabezas del afiche bajan mas lento que las tarjetas
  document.querySelectorAll('.cabezas').forEach(e=>gsap.fromTo(e,{'--sy':'-24px'},{'--sy':'54px',ease:'none',scrollTrigger:{trigger:e.parentNode,start:'top bottom',end:'bottom top',scrub:.8}}));
  // Contacto: el vinilo gira solo y se acelera con el scroll

@@ -1,5 +1,6 @@
-// CONTENIDO DEL SITIO. Para sumar una fecha, un set o un disco, copiá una línea y cambiá los datos.
+// CONTENIDO DE RESPALDO. Lo que se ve en el sitio se edita en panel.html; esto se usa solo si la base no responde.
 const DATOS={
+ redes:{instagram:'https://www.instagram.com/templegatemusic',soundcloud:'https://soundcloud.com/templegate',spotify:'https://open.spotify.com/artist/7je5H8RIDzvzzJrpFsU6Cc',youtube:'https://www.youtube.com/@templegatemusic'},
  // Las fechas pasadas bajan solas al historial. Formato: año-mes-día. "entradas": link de venta; si queda vacío, no se muestra el botón.
  fechas:[
   {dia:'2026-12-31',lugar:'New Years Eve',ciudad:'Ezeiza, Buenos Aires',con:'Øostil, Bob Tosh',entradas:''},
