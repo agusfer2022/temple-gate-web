@@ -145,7 +145,7 @@ if($('rueda')&&$('past')){const ru=$('rueda');ru.innerHTML='<span><i>'+[0,1,2,3,
 if(!calmo&&matchMedia('(hover:hover) and (pointer:fine)').matches){let meta=0,y=0,id=0,t0=0,ult=-1;
  const paso=n=>{const dt=Math.min(50,n-t0||16);t0=n;if(ult>=0&&Math.abs(scrollY-ult)>2){id=0;ult=-1;return}
   y+=(meta-y)*(1-Math.exp(-dt/115));const fin=Math.abs(meta-y)<.6;scrollTo({top:fin?meta:y,behavior:'instant'});ult=scrollY;if(fin){id=0;ult=-1}else id=requestAnimationFrame(paso)};
- addEventListener('wheel',e=>{if(e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest?.('textarea,select')||document.documentElement.classList.contains('entrar')||document.body.style.overflow=='hidden')return;
+ addEventListener('wheel',e=>{if(e.defaultPrevented||e.target.closest?.('.cola')||e.ctrlKey||e.shiftKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest?.('textarea,select')||document.documentElement.classList.contains('entrar')||document.body.style.overflow=='hidden')return;
   e.preventDefault();if(!id){y=meta=scrollY;ult=-1}meta=Math.min(document.documentElement.scrollHeight-innerHeight,Math.max(0,meta+e.deltaY*(e.deltaMode==1?32:e.deltaMode==2?innerHeight*.9:1)));if(!id){t0=performance.now();id=requestAnimationFrame(paso)}},{passive:false})}
 // Desenfoque momentaneo: aparece con el scroll rapido y se va solo al frenar.
 if(!calmo){
