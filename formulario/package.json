@@ -1,0 +1,13 @@
+{
+  "name": "temple-gate-formulario",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node armar.mjs" },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "react": "19.3.1",
+    "react-aria-components": "1.23.0",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

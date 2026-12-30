@@ -22,7 +22,7 @@ if(window.gsap&&window.ScrollTrigger&&!quieto){
  gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(300,120);
  const TODAS='.gig,.set,.disco,.pista,.trio a',FOTO='.ft,.cara:not(.tapa)',dentro=c=>c.querySelectorAll('.tx>*,.q>*,.act,.pista>div>*,.d>*,.disco>.s,.disco>u,.trio a>h3,.trio a>p');
  const lista=gsap.utils.toArray(TODAS);
- lista.forEach(c=>{c.classList.add('ve','fin');c.lista=false});gsap.set(lista,{autoAlpha:0});
+ lista.forEach(c=>{c.classList.add('ve','fin');c.lista=false});if(lista.length)gsap.set(lista,{autoAlpha:0});
  // Entrada: la tarjeta se levanta, la foto se asienta y los textos suben uno por uno
  ScrollTrigger.batch(lista,{start:'top 90%',once:true,onEnter:cs=>cs.forEach((c,i)=>{
   const tl=gsap.timeline({delay:i*.1,onComplete:()=>{gsap.set([c,...dentro(c)],{clearProps:'transform,opacity,visibility'});c.lista=true}});
@@ -48,16 +48,16 @@ if(window.gsap&&window.ScrollTrigger&&!quieto){
  if(matchMedia('(hover:hover)').matches){
   let c=null,mover=null;const vecinas=x=>[...x.parentNode.children].filter(e=>e!=x&&e.lista!==false&&e.matches(TODAS));
   const partes=x=>({f:x.querySelector('.ft,.cara'),h:x.querySelector('h3'),p:x.querySelector('.play'),n:x.querySelector('.d b')});
-  const sale=x=>{const{f,h,p,n}=partes(x);gsap.to(x,{rotationX:0,rotationY:0,y:0,'--f':0,duration:.9,ease:'elastic.out(1,.6)',overwrite:'auto'});if(f)gsap.to(f,{'--z':1,'--tx':'0px','--ty':'0px',duration:.8,ease:'power3.out',overwrite:'auto'});if(h)gsap.to(h,{x:0,duration:.6,ease:'power3.out',overwrite:'auto'});if(p)gsap.to(p,{scale:1,duration:.5,ease:'power3.out',overwrite:'auto'});if(n)gsap.to(n,{scale:1,duration:.6,ease:'power3.out',overwrite:'auto'});gsap.to(vecinas(x),{opacity:1,duration:.5,overwrite:'auto'})};
-  const entra=x=>{const{f,h,p,n}=partes(x),fino=x.matches('.pista');gsap.set(x,{transformPerspective:900,transformOrigin:'50% 50%'});gsap.to(x,{y:fino?0:-8,'--f':1,duration:.6,ease:'power3.out',overwrite:'auto'});
-   if(f)gsap.to(f,{'--z':1.09,duration:.9,ease:'power3.out'});if(h)gsap.to(h,{x:6,duration:.6,ease:'power3.out',overwrite:'auto'});if(p)gsap.to(p,{scale:fino?1:1.18,transformOrigin:'0% 100%',duration:.6,ease:'back.out(3)',overwrite:'auto'});if(n)gsap.to(n,{scale:1.1,transformOrigin:'0% 100%',duration:.6,ease:'back.out(3)',overwrite:'auto'});
-   gsap.to(vecinas(x),{opacity:.72,duration:.5,overwrite:'auto'});
-   const k=fino?2.5:7,rx=gsap.quickTo(x,'rotationX',{duration:.6,ease:'power3'}),ry=gsap.quickTo(x,'rotationY',{duration:.6,ease:'power3'});
-   mover=e=>{const r=x.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;ry(a*k);rx(-b*k);if(f)gsap.to(f,{'--tx':-a*18+'px','--ty':-b*14+'px',duration:.7,ease:'power3.out',overwrite:'auto'})}};
+  const sale=x=>{const{f,h,p,n}=partes(x);gsap.to(x,{rotationX:0,rotationY:0,y:0,'--f':0,duration:.9,ease:'sine.out',overwrite:'auto'});if(f)gsap.to(f,{'--z':1,'--tx':'0px','--ty':'0px',duration:1.1,ease:'sine.inOut',overwrite:'auto'});if(h)gsap.to(h,{x:0,duration:.6,ease:'power3.out',overwrite:'auto'});if(p)gsap.to(p,{scale:1,duration:.5,ease:'power3.out',overwrite:'auto'});if(n)gsap.to(n,{scale:1,duration:.6,ease:'power3.out',overwrite:'auto'});gsap.to(vecinas(x),{opacity:1,duration:.8,overwrite:'auto'})};
+  const entra=x=>{const{f,h,p,n}=partes(x),fino=x.matches('.pista');gsap.set(x,{transformPerspective:900,transformOrigin:'50% 50%'});gsap.to(x,{y:fino?0:-3,'--f':1,duration:.8,ease:'sine.inOut',overwrite:'auto'});
+   if(f)gsap.to(f,{'--z':1.03,duration:1.4,ease:'sine.inOut',overwrite:'auto'});if(h)gsap.to(h,{x:3,duration:.8,ease:'sine.inOut',overwrite:'auto'});if(p)gsap.to(p,{scale:fino?1:1.05,transformOrigin:'0% 100%',duration:.8,ease:'sine.inOut',overwrite:'auto'});if(n)gsap.to(n,{scale:1.03,transformOrigin:'0% 100%',duration:.8,ease:'sine.inOut',overwrite:'auto'});
+   gsap.to(vecinas(x),{opacity:.86,duration:.8,overwrite:'auto'});
+   const k=fino?1:2,rx=gsap.quickTo(x,'rotationX',{duration:1.2,ease:'power2'}),ry=gsap.quickTo(x,'rotationY',{duration:1.2,ease:'power2'});
+   mover=e=>{const r=x.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;ry(a*k);rx(-b*k);if(f)gsap.to(f,{'--tx':-a*6+'px','--ty':-b*5+'px',duration:1.3,ease:'power2.out',overwrite:'auto'})}};
   document.addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;let x=e.target.closest?.(TODAS)||null;if(x?.lista===false)x=null;if(x==c)return;if(c)sale(c);c=x;mover=null;if(x&&!x.classList.contains('suena'))entra(x)});
   document.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')mover?.(e)},{passive:true});
  }
  // Al tocar: la tarjeta acusa el golpe
- document.addEventListener('pointerdown',e=>{const x=e.target.closest?.('.pista,.set:not(.suena),.disco');if(x&&x.lista!==false)gsap.fromTo(x,{scale:.975},{scale:1,duration:.7,ease:'elastic.out(1,.45)'})});
+ document.addEventListener('pointerdown',e=>{const x=e.target.closest?.('.pista,.set:not(.suena),.disco');if(x&&x.lista!==false)gsap.fromTo(x,{scale:.99},{scale:1,duration:.5,ease:'sine.out'})});
 }
 }

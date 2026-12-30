@@ -4,7 +4,7 @@ if(window.gsap&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMe
  const crear=(c,h)=>{const e=document.createElement('div');e.className=c;e.setAttribute('aria-hidden','true');e.innerHTML=h;document.body.append(e);return e};
  const rot=crear('rotulo','<span></span>'),pu=crear('puerta','<i></i><i></i><b></b>'),[iz,de,pto]=pu.children,txt=rot.firstChild;
  const t=(es,en)=>document.documentElement.lang=='en'?en:es;
- const TOCA='a,button,summary,[data-a],[data-s] .tapa',R={w:20,h:26};
+ const TOCA='a,button,summary,label,[role=button],[data-a],[data-s] .tapa',R={w:20,h:26};
  let mx=0,my=0,x=0,y=0,w=0,h=R.h,giro=0,vivo=false,obj=null,modo='',apretado=false;
  const cartel=e=>{
   if(e.closest('.pista'))return'';

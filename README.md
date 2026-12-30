@@ -15,3 +15,7 @@ Se cambian en `assets/js/datos.js`: `promo` (se ve el primero de la lista que si
 
 El reproductor flotante y los audios suenan desde SoundCloud. La lista es `audio` en `assets/js/datos.js`: `sc` lleva el link completo del set (el que empieza con soundcloud.com/templegate). El primero de la lista es el que aparece en el reproductor.
 
+
+## Formulario de booking
+
+Está hecho con React y vive en `formulario/formulario.jsx`. El sitio usa el archivo ya armado, `assets/js/formulario.js`. Si cambiás el formulario: `cd formulario && npm install && npm run build`.

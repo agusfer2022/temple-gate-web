@@ -1,5 +1,5 @@
 {
-const $=i=>document.getElementById(i),IMG='assets/img/',MAIL='fran@estamosfelices.com.ar';
+const $=i=>document.getElementById(i),IMG='assets/img/';
 const MES={es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],en:['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']};
 DATOS.pistas=[...DATOS.audio,...DATOS.musica.filter(m=>m.sc)];
 let L='es';const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -53,9 +53,6 @@ for(const id of['sets','ultimo'])if($(id))$(id).onclick=e=>{const c=e.target.clo
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('tg-lang',L)}catch{}draw()});
 const copy=async(b,s)=>{try{await navigator.clipboard.writeText(s);b.textContent=t('Copiado','Copied')}catch{b.textContent=t('No se pudo copiar','Could not copy')}setTimeout(()=>b.textContent=t(b.dataset.es,b.dataset.en),1800)};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,b.dataset.copy[0]=='#'?$(b.dataset.copy.slice(1)).textContent:b.dataset.copy));
-if($('form')){const v=i=>$('f-'+i).value.trim(),txt=()=>[t('Fecha: ','Date: ')+v('fecha'),t('Ciudad: ','City: ')+v('ciudad'),t('Lugar: ','Venue: ')+v('lugar'),t('Capacidad: ','Capacity: ')+v('cap'),'',v('msg')].join('\n').trim();
- $('form').onsubmit=e=>{e.preventDefault();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Booking Temple Gate, '+v('ciudad')+' '+v('fecha'))}&body=${encodeURIComponent(txt())}`};
- $('copyreq').onclick=e=>copy(e.currentTarget,txt())}
 const chico=matchMedia('(max-width:800px)');
 // ---- Titulos: cada palabra sube desde una linea invisible ----
 // La palabra mas larga va en letra ancha y las demas en angosta. data-f marca las letras que se desenfocan con el scroll.
@@ -67,12 +64,12 @@ const entra=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ent
 let primera=true;
 const titulos=()=>{document.querySelectorAll('h2,.ph h1,.city').forEach(e=>{partir(e);if(primera)entra.observe(e)});
  // Filas y bloques: entran en cascada. Al cambiar de idioma aparecen directo.
- document.querySelectorAll((window.gsap&&!calmo?'':'.gig,.set,.disco,.pista,.trio a,')+'.anio h3,.show,.promo,.kit>div,form label,.split h3,.ph p,.foot .mail,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.strip,.marco'))e.classList.add('gt');
+ document.querySelectorAll((window.gsap&&!calmo?'':'.gig,.set,.disco,.pista,.trio a,')+'.anio h3,.show,.promo,.kit>div,.split h3,.ph p,.foot .mail,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.strip,.marco'))e.classList.add('gt');
   e.style.setProperty('--n',Math.min(6,[...e.parentNode.children].indexOf(e)));primera?entra.observe(e):e.classList.add('ve','fin')});primera=false};
 // Luz que sigue al cursor en botones y filas; los botones ademas se acercan un poco
 if(matchMedia('(hover:hover)').matches){
  document.addEventListener('pointermove',e=>{const b=e.target.closest?.('.btn,.gig,.pista');if(!b)return;const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--bx',x+'px');b.style.setProperty('--by',y+'px');
-  if(!calmo&&b.classList.contains('btn')&&!b.closest('nav'))b.style.translate=`${((x-r.width/2)*.16).toFixed(1)}px ${((y-r.height/2)*.3).toFixed(1)}px`},{passive:true});
+  if(!calmo&&e.pointerType=='mouse'&&b.classList.contains('btn')&&!b.closest('nav'))b.style.translate=`${((x-r.width/2)*.16).toFixed(1)}px ${((y-r.height/2)*.3).toFixed(1)}px`},{passive:true});
  document.addEventListener('pointerout',e=>{const b=e.target.closest?.('.btn');if(b&&!b.contains(e.relatedTarget))b.style.translate=''})}
 // ---- Logo: al pasar el cursor, las letras salen y vuelven a entrar ----
 const lg=document.querySelector('.lg');

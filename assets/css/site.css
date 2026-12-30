@@ -70,7 +70,7 @@ details{margin-top:26px}summary{cursor:pointer;min-height:44px;padding:10px 0;fo
 .cara::after{background:linear-gradient(90deg,#0000 46%,#f2f2f0b0 50%,#0000 54%);filter:blur(12px);rotate:var(--k);animation-duration:15s;animation-direction:alternate-reverse}
 .c0{--g:24deg;--k:-38deg}.c1{--g:-62deg;--k:12deg}.c2{--g:82deg;--k:48deg}.c3{--g:-18deg;--k:-74deg}
 @keyframes gira{from{transform:rotate(-13deg) translateX(-7%)}to{transform:rotate(13deg) translateX(7%)}}
-@media(hover:hover){.disco:hover .cara::before{rotate:calc(var(--g) + 40deg);scale:1.25}.disco:hover .cara::after{rotate:calc(var(--k) - 40deg)}.disco:hover u{text-decoration-thickness:3px}}
+@media(hover:hover){}
 @media(max-width:800px){.sets,.discos{grid-template-columns:1fr 1fr;gap:12px}.set:first-child,.suena{grid-column:1/-1}.pistas{grid-template-columns:1fr;gap:12px}
  .tx{padding:12px 12px 16px}.set:not(:first-child) h3{font-size:17px}.set:first-child .tx{padding:16px}.set:not(:first-child):not(.suena) .play{width:46px;height:46px}.cara{padding:14px}.disco{margin-bottom:12px}.disco .s{font-size:14px;line-height:1.35}}
 /* los tocan */
@@ -540,3 +540,26 @@ html,body{overflow-x:clip}main>section,.foot{overflow-x:clip}
 .rotulo{z-index:9998;visibility:hidden;transition:visibility 0s .16s}.rotulo.va{visibility:visible;transition:none}.puerta.sin b{scale:0}
 .rotulo span{display:block;padding:0 20px;line-height:44px;white-space:nowrap;background:#f2f2f0;color:#0a0a0a;font:800 15px/44px Archivo,Arial,sans-serif;font-stretch:112%;text-transform:uppercase}
 @media(hover:hover) and (pointer:fine){.con-puerta,.con-puerta *{cursor:none!important}.con-puerta :is(input,textarea,select){cursor:text!important}.con-puerta iframe{cursor:auto!important}}
+/* ===== formulario (React) ===== */
+.puerta,.rotulo{z-index:2147483000}.rotulo{z-index:2147482999}
+#reserva{min-height:600px}#reserva form{gap:26px 18px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#reserva .ancho{grid-column:1/-1}
+.campo{display:flex;flex-direction:column;min-width:0}.campo>label,.campo>.rot,.campo>.react-aria-Label{font-weight:600;font-size:15px;margin-bottom:9px}
+.campo input,.campo textarea,.f-abre{margin:0;width:100%;min-height:58px;padding:0 18px;font:500 17px/1.35 Archivo,Arial,sans-serif;color:#fff;background:#161616;border:1px solid #ffffff2b;border-radius:0;transition:border-color .35s,background .35s}.campo textarea{padding:17px 18px;resize:none;overflow:hidden}
+.campo :is(input,textarea)::placeholder{color:#8b8b88}.campo :is(input,textarea):hover,.f-abre:hover{border-color:#ffffff66}.campo :is(input,textarea):focus,.f-abre[data-pressed],.f-abre[aria-expanded=true]{outline:none;border-color:#fff;background:#1f1f1f}
+.f-abre{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer}.f-abre.vacio{color:#8b8b88}.f-abre span::first-letter{text-transform:uppercase}.f-abre svg,.f-cal svg{width:22px;height:22px;flex:none;fill:none;stroke:#f2f2f0;stroke-width:1.8}
+:is(.f-abre,.f-cal button,.aforo .react-aria-Radio,.f-cal td>div)[data-focus-visible]{outline:2px solid #fff;outline-offset:3px}
+.campo[data-invalid] :is(input,textarea),.mal .f-abre{border-color:#ff8f86}.error,.react-aria-FieldError{color:#ffa39b;font-size:15px;margin-top:8px}.aviso{color:#c8c8c6;font-size:15px;margin-top:8px}
+.aforo>div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.aforo .react-aria-Radio{display:grid;place-items:center;min-height:58px;padding:8px;text-align:center;font-size:16px;font-weight:600;border:1px solid #ffffff2b;background:#161616;cursor:pointer;transition:background .35s,color .35s,border-color .35s}.aforo .react-aria-Radio[data-hovered]{border-color:#ffffff66}.aforo .react-aria-Radio[data-selected]{background:#f2f2f0;color:#0a0a0a;border-color:#f2f2f0}
+#reserva .estado{min-height:24px;margin:0;color:#c8c8c6}
+.globo{background:#161616;color:#f2f2f0;border:1px solid #ffffff2b;box-shadow:0 24px 70px #000c;transition:opacity .25s,translate .35s var(--e)}.globo:is([data-entering],[data-exiting]){opacity:0;translate:0 8px}
+.velo{position:fixed;inset:0;z-index:100000;background:#000a;display:flex;align-items:flex-end;transition:opacity .3s}.velo:is([data-entering],[data-exiting]){opacity:0}.cajon{width:100%;background:#161616;color:#f2f2f0;border-top:1px solid #ffffff2b;padding-bottom:env(safe-area-inset-bottom);transition:translate .45s var(--e)}.cajon:is([data-entering],[data-exiting]){translate:0 100%}
+.f-cal{outline:none;padding:18px}.f-cal header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.f-cal h2,.f-cal .react-aria-Heading{margin:0;font-size:19px;font-weight:800;font-stretch:112%;letter-spacing:0;line-height:1.2;text-transform:none}.f-cal .react-aria-Heading::first-letter{text-transform:uppercase}
+.f-cal header button{width:46px;height:46px;display:grid;place-items:center;background:none;border:0;cursor:pointer}.f-cal header button[data-disabled]{opacity:.25}
+.f-cal table{border-collapse:collapse;width:100%}.f-cal th{font-size:13px;font-weight:600;color:#a5a5a2;height:32px;text-align:center}.f-cal td{padding:1px;text-align:center}
+.f-cal td>div{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:auto;font-size:16px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}.f-cal td>div[data-hovered]{background:#ffffff1f}.f-cal td>div[data-disabled]{opacity:.28}.f-cal td>div[data-outside-month]{visibility:hidden}.f-cal td>div[data-selected]{background:#f2f2f0;color:#0a0a0a}
+.tocan::after,.nota i{content:"";width:6px;height:6px;background:currentColor}.tocan::after{position:absolute;bottom:7px;left:calc(50% - 3px)}.nota{display:flex;align-items:center;gap:10px;margin:14px 6px 2px;font-size:14px;color:#c8c8c6}
+@media(max-width:800px){#reserva{min-height:760px}.aforo>div{grid-template-columns:1fr 1fr}.f-cal td>div{width:100%;height:48px}}
+@media(prefers-reduced-motion:reduce){.globo,.velo,.cajon{transition:none}}
+/* contacto: aro mas bajo y texto centrado adentro */
+.llamado{height:min(70vw,980px)}.aro{top:clamp(70px,8vw,130px)}.centro{top:clamp(300px,32vw,480px)}.llamado .centro .btn{margin:0}
+@media(max-width:800px){.llamado{height:calc(75vw + 330px)}.aro{top:96px}.centro{top:calc(96px + 75vw);translate:-50% -50%}}
