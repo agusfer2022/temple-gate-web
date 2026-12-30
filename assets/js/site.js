@@ -17,28 +17,32 @@ const ics=f=>{const d=f.dia.replaceAll('-',''),e=new Date(f.dia+'T12:00');e.setD
 const cuando=s=>s.cuando.replace(/^(\d\d)\//,(_,m)=>MES[L][m-1]+' ');
 const tapa=s=>`<button class="tapa" type="button" aria-label="${t('Reproducir ','Play ')+nom(s)}, ${s.lugar}, ${cuando(s)}"><span class="ft"><img src="${IMG+s.foto}" alt=""></span><span class="play"></span><span class="dura">${s.dura}</span></button>`;
 const texto=s=>`<h3>${nom(s)}</h3><p class="s">${s.con?s.lugar+', ':''}${cuando(s)}</p>`;
-let suena=-1;
+let suena=null;
+const setDe=c=>DATOS.sets[c.dataset.s],tarjeta=(s,i)=>`<article class="set" data-s="${i}">${tapa(s)}<div class="tx">${texto(s)}</div></article>`;
+const pista=a=>`<a class="pista" href="${a.link}"><span class="play"></span><span><h3>${a.titulo}</h3><span class="s">${t(a.es,a.en)}</span></span></a>`;
 // Cada set se reproduce en su propia tarjeta; al tocar otro, el anterior se cierra
-const tocar=i=>{const cs=[...$('sets').children];if(suena>=0){cs[suena].classList.remove('suena');cs[suena].firstChild.outerHTML=tapa(DATOS.sets[suena])}
- suena=i;const s=DATOS.sets[i],c=cs[i];c.classList.add('suena');c.firstChild.outerHTML=`<div class="tapa"><iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&rel=0" title="${nom(s)}, ${s.lugar}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+const tocar=c=>{if(suena){suena.classList.remove('suena');suena.firstChild.outerHTML=tapa(setDe(suena))}
+ suena=c;const s=setDe(c);c.classList.add('suena');c.firstChild.outerHTML=`<div class="tapa"><iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&rel=0" title="${nom(s)}, ${s.lugar}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
  window.TGfotos?.();c.scrollIntoView({block:'nearest',behavior:calmo?'auto':'smooth'})};
 const draw=()=>{
  document.documentElement.lang=L;
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.es??=e.innerHTML;e.innerHTML=L=='en'?e.dataset.en:e.dataset.es});
- document.querySelectorAll('.lang').forEach(b=>{b.textContent=t('EN','ES');b.setAttribute('aria-label',t('Switch to English','Cambiar a español'))});
+ document.querySelectorAll('.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
  put('next',()=>{if(!prox[0]){$('next').style.display='none';return''}const f=prox[0],x=dm(f.dia);return`<b>${x.a}<br><i>${x.m}</i></b><span>${t('Próxima fecha','Next date')}<strong>${f.lugar}</strong>${f.ciudad}</span>`});
  put('gigs',()=>prox.map(f=>{const x=dm(f.dia),n=Math.round((new Date(f.dia+'T12:00')-new Date(hoy+'T12:00'))/864e5);return`<article class="gig"><div class="d"><b>${x.a}</b><i>${x.m}</i><small>${x.y}</small></div><div class="q"><span class="falta">${n==0?t('Es hoy','Today'):n==1?t('Es mañana','Tomorrow'):t('Faltan '+n+' días','In '+n+' days')}</span><h3>${f.lugar}</h3><p>${f.ciudad}</p>${f.con?`<p class="s">${con(f.con)}</p>`:''}</div><div class="act">${f.entradas?`<a class="btn w" href="${f.entradas}">${t('Entradas','Tickets')}</a>`:''}<a class="btn o" download="temple-gate-${f.dia}.ics" href="${ics(f)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3v5M15.5 3v5M12 12.8v5M9.5 15.3h5"/></svg>${t('Agendar','Add to calendar')}</a></div></article>`}).join('')||`<p>${t('No hay fechas anunciadas por ahora.','No dates announced right now.')} <a href="booking.html">${t('Llevalos a tu ciudad','Bring them to your city')}</a></p>`);
  const h={...DATOS.historial};DATOS.fechas.filter(f=>f.dia<hoy).forEach(f=>{const y=f.dia.slice(0,4);h[y]=[f.lugar+', '+f.ciudad+(f.con?', con '+f.con:''),...(h[y]||[])]});
- const ys=Object.keys(h).sort().reverse(),yr=a=>a.map(y=>`<div><b><i>${y.slice(0,2)}</i>${y.slice(2)}</b><ul>${h[y].map(s=>`<li>${swap(s)}</li>`).join('')}</ul></div>`).join('');put('past',()=>yr(ys.slice(0,2)));put('past2',()=>yr(ys.slice(2)));
+ const ys=Object.keys(h).sort().reverse(),yr=a=>a.map(y=>`<div class="anio"><h3>${y}</h3><div class="shows" tabindex="0" role="group" aria-label="${y}">${h[y].map(s=>{const[a,c]=s.split(/, con /),[l,...z]=a.split(', ');return`<article class="show"><h4>${l}</h4>${z.length?`<p>${swap(z.join(', '))}</p>`:''}${c?`<p class="s">${con(c)}</p>`:''}</article>`}).join('')}</div></div>`).join('');put('past',()=>yr(ys.slice(0,2)));put('past2',()=>yr(ys.slice(2)));
  put('rels',()=>DATOS.musica.map((r,i)=>`<a class="disco" href="${r.link}"><span class="cara c${i%4}"><h3>${r.titulo}</h3></span><span class="s">${t(r.es,r.en)}</span><u>${t('Escuchar en ','Listen on ')+r.boton}</u></a>`).join(''));
- put('audio',()=>DATOS.audio.map(a=>`<a class="pista" href="${a.link}"><span class="play"></span><span><h3>${a.titulo}</h3><span class="s">${t(a.es,a.en)}</span></span></a>`).join(''));
+ put('audio',()=>DATOS.audio.map(pista).join(''));
+ put('promo',()=>{const p=DATOS.promo;return p&&p.titulo&&(!p.hasta||p.hasta>=hoy)?`<a class="promo cara c0" href="${p.link}"><span class="in"><span><h2>${p.titulo}</h2><p>${t(p.es,p.en)}</p></span><span class="btn">${t(p.boton,p.botonEn)}</span></span></a>`:''});
  put('trio',()=>DATOS.apoyo.map(a=>`<a href="https://www.youtube.com/watch?v=${a.yt}"><span class="ft"><img src="${IMG+a.foto}" alt=""></span><h3>${a.quien}</h3><p class="s">${t(a.es,a.en)}</p></a>`).join(''));
- if($('sets')){const b=$('sets'),l=DATOS.sets.slice(0,+b.dataset.max||99);
-  if(suena<0)b.innerHTML=l.map(s=>`<article class="set">${tapa(s)}<div class="tx">${texto(s)}</div></article>`).join('');else l.forEach((s,i)=>b.children[i].lastChild.innerHTML=texto(s))}
+ // Si hay un video en marcha no se rehace la grilla: solo se traducen los textos
+ for(const id of['sets','ultimo'])if($(id)){if(suena){document.querySelectorAll('#'+id+' .set').forEach(c=>c.lastChild.innerHTML=texto(setDe(c)));continue}
+  $(id).innerHTML=id=='sets'?DATOS.sets.map(tarjeta).join(''):DATOS.ultimo.map((u,i)=>{if(u.set!=null)return tarjeta(DATOS.sets[u.set],u.set);const a=DATOS.audio[u.audio];return`<a class="set son" href="${a.link}"><span class="tapa cara c${(i+1)%4}"><span class="play"></span><span class="dura">${t('Solo audio','Audio only')}</span></span><span class="tx"><h3>${a.titulo}</h3><p class="s">${t(a.es,a.en)}</p></span></a>`}).join('')}
 };
 draw();
-if($('sets'))$('sets').onclick=e=>{const c=e.target.closest('.set');if(c&&!c.classList.contains('suena'))tocar([...$('sets').children].indexOf(c))};
-document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{L=t('en','es');try{localStorage.setItem('tg-lang',L)}catch{}draw()});
+for(const id of['sets','ultimo'])if($(id))$(id).onclick=e=>{const c=e.target.closest('.set[data-s]');if(c&&!c.classList.contains('suena'))tocar(c)};
+document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('tg-lang',L)}catch{}draw()});
 const copy=async(b,s)=>{try{await navigator.clipboard.writeText(s);b.textContent=t('Copiado','Copied')}catch{b.textContent=t('No se pudo copiar','Could not copy')}setTimeout(()=>b.textContent=t(b.dataset.es,b.dataset.en),1800)};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,b.dataset.copy[0]=='#'?$(b.dataset.copy.slice(1)).textContent:b.dataset.copy));
 if($('form')){const v=i=>$('f-'+i).value.trim(),txt=()=>[t('Fecha: ','Date: ')+v('fecha'),t('Ciudad: ','City: ')+v('ciudad'),t('Lugar: ','Venue: ')+v('lugar'),t('Capacidad: ','Capacity: ')+v('cap'),'',v('msg')].join('\n').trim();
@@ -55,15 +59,19 @@ const entra=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ent
 let primera=true;
 const titulos=()=>{document.querySelectorAll('h2,.ph h1,.city').forEach(e=>{partir(e);if(primera)entra.observe(e)});
  // Filas y bloques: entran en cascada. Al cambiar de idioma aparecen directo.
- document.querySelectorAll('.gig,.set,.disco,.pista,.years>div,.trio a,.kit>div,form label,.split h3,.ph p,.foot .mail,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.strip,.marco'))e.classList.add('gt');
+ document.querySelectorAll('.gig,.set,.disco,.pista,.anio h3,.show,.promo,.trio a,.kit>div,form label,.split h3,.ph p,.foot .mail,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.strip,.marco'))e.classList.add('gt');
   e.style.setProperty('--n',Math.min(6,[...e.parentNode.children].indexOf(e)));primera?entra.observe(e):e.classList.add('ve','fin')});primera=false};
 // Luz que sigue al cursor en botones y filas; los botones ademas se acercan un poco
 if(matchMedia('(hover:hover)').matches){
  document.addEventListener('pointermove',e=>{const b=e.target.closest?.('.btn,.gig,.pista');if(!b)return;const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--bx',x+'px');b.style.setProperty('--by',y+'px');
   if(!calmo&&b.classList.contains('btn')&&!b.closest('nav'))b.style.translate=`${((x-r.width/2)*.16).toFixed(1)}px ${((y-r.height/2)*.3).toFixed(1)}px`},{passive:true});
  document.addEventListener('pointerout',e=>{const b=e.target.closest?.('.btn');if(b&&!b.contains(e.relatedTarget))b.style.translate=''})}
+// ---- Logo: al pasar el cursor, las letras salen y vuelven a entrar ----
+const lg=document.querySelector('.lg');
+if(!calmo){lg.parentNode.addEventListener('pointerenter',()=>{lg.classList.remove('juega');lg.getBoundingClientRect();lg.classList.add('juega')});lg.addEventListener('animationend',e=>{if(e.animationName=='salto'&&e.target==lg.lastElementChild)lg.classList.remove('juega')})}
+document.querySelectorAll('.blanca use,.frente use').forEach((u,i)=>u.style.setProperty('--i',i%13));
 // ---- Menu ----
-const mb=$('burger'),mn=$('menu'),ln=[...mn.querySelectorAll('a')],foco=document.createElement('span');foco.className='foco';mn.prepend(foco);
+const mb=$('burger'),mn=$('menu'),ln=[...mn.querySelectorAll('a:not(.red)')],foco=document.createElement('span');foco.className='foco';mn.prepend(foco);
 const letras=()=>{ln.forEach((a,f)=>{const x=a.textContent;a.setAttribute('aria-label',x);a.style.setProperty('--f',f);a.innerHTML=`<span class="ro" aria-hidden="true">${[...x].map((l,i)=>`<span class="l" style="--i:${i}" data-l="${l==' '?'\u00a0':l}">${l==' '?'\u00a0':l}</span>`).join('')}</span>`});ajustar();iluminar()};
 // En el celular el tamano se ajusta a la pantalla
 const ajustar=()=>{if(!chico.matches)return;

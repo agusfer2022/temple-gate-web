@@ -15,7 +15,7 @@ void main(){vec2 u=gl_FragCoord.xy/r;u.y=1.-u.y;float c=r.x/r.y;vec2 o=u;
  float y=dot(k,vec3(.299,.587,.114));y=clamp((y-.5)*1.06+.5,0.,1.);
  float x=fract(t*.085+s*.37)*2.6-.8,b=exp(-pow((o.x*1.+(o.y-.5)*.45-x)*4.2,2.)),b2=exp(-pow((o.x-(o.y-.5)*.6-(1.-x)*1.)*7.,2.));
  float f=exp(-l*l*5.)*h;
- vec3 q=vec3(y)+(y*vec3(1.5,.16,.14)+vec3(.10,0.,.005))*(b+f*.9)*${LUZ.toFixed(2)}+y*b2*.45*${LUZ.toFixed(2)};
+ vec3 q=vec3(y)+(y*vec3(.62,.34,.33)+vec3(.02,0.,0.))*(b+f*.9)*${LUZ.toFixed(2)}+y*b2*.45*${LUZ.toFixed(2)};
  gl_FragColor=vec4(q,1);}`;
 class Foto{
  constructor(){const c=this.c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');const g=this.g=c.getContext('webgl',{alpha:false,antialias:false});if(!g)return;

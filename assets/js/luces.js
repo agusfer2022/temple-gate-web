@@ -11,8 +11,8 @@ for(int i=0;i<9;i++){float f=float(i);if(f>=k)break;
  float x=((f+.5)/k-.5)*a*1.05,g=.62*sin(t*(.21+.045*f)+f*1.9);
  vec2 d=q-vec2(x,-.10);float l=d.x*sin(g)+d.y*cos(g),o=abs(d.x*cos(g)-d.y*sin(g)),w=.008+.055*l;
  float b=smoothstep(w,w*.45,o)*exp(-l*1.25)*step(0.,l)*(.5+.5*sin(t*.8+f*2.4));
- c+=(mod(f,3.)==1.?vec3(.52,.49,.48):vec3(.95,.06,.08))*b;}
-c=c*humo*1.35+vec3(.085,.006,.009)*humo;
+ c+=(mod(f,4.)==0.?vec3(.62,.06,.07):vec3(.46,.44,.43))*b;}
+c=c*humo*1.35+vec3(.032,.024,.024)*humo;
 c+=(h(gl_FragCoord.xy+fract(t))-.5)*.03;
 gl_FragColor=vec4(c,1);}`;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
