@@ -41,14 +41,14 @@ const DATOS={
   {titulo:'Autódromo de Rosario',foto:'t-autodromo.webp',es:'Con ARTBAT, enero de 2026',en:'With ARTBAT, January 2026',sc:'https://soundcloud.com/templegate/temple-gate-live-autodromo-rosario-lado-b-w-artbat'},
   {titulo:'Resistance, Ultra Buenos Aires',foto:'t-resistance.webp',es:'Abril de 2025',en:'April 2025',sc:'https://soundcloud.com/templegate/ultra-music-festival'},
   {titulo:'Morro de São Paulo',foto:'t-morro.webp',es:'Con Hernán Cattaneo, enero de 2023',en:'With Hernán Cattaneo, January 2023',sc:'https://soundcloud.com/templegate/temple-gate-warm-hernan-cattaneo-brazil'},
-  {titulo:'Primitive 24, Mendoza',es:'Con Giorgia Angiuli, noviembre de 2023',en:'With Giorgia Angiuli, November 2023',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-101123-mendoza-w-giorgia-angiuli'},
-  {titulo:'Primitive 22, RUNA',es:'Buenos Aires, abril de 2023',en:'Buenos Aires, April 2023',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-22-live-runa'},
-  {titulo:'Mandarine Tent',es:'Con Nicolas Rada y Marcelo Vasami, octubre de 2021',en:'With Nicolas Rada and Marcelo Vasami, October 2021',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-02102021-mandarine-tent-by-the-bow'}
+  {titulo:'Primitive 24, Mendoza',foto:'t-primitive.webp',es:'Con Giorgia Angiuli, noviembre de 2023',en:'With Giorgia Angiuli, November 2023',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-101123-mendoza-w-giorgia-angiuli'},
+  {titulo:'Primitive 22, RUNA',foto:'t-runa.webp',es:'Buenos Aires, abril de 2023',en:'Buenos Aires, April 2023',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-22-live-runa'},
+  {titulo:'Mandarine Tent',foto:'t-mandarine.webp',es:'Con Nicolas Rada y Marcelo Vasami, octubre de 2021',en:'With Nicolas Rada and Marcelo Vasami, October 2021',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-02102021-mandarine-tent-by-the-bow'}
  ],
  musica:[
   {titulo:'Pure Distance EP',foto:'t-pure.webp',es:'Warung Recordings, 2025. Con remix de Zankee Gulati',en:'Warung Recordings, 2025. With a Zankee Gulati remix',boton:'Spotify',sp:'artist/7je5H8RIDzvzzJrpFsU6Cc',link:'https://www.beatport.com/release/pure-distance-ep/5095514'},
   {titulo:'Shimmer EP',foto:'t-shimmer.webp',es:'The Soundgarden',en:'The Soundgarden',boton:'Spotify',sp:'album/0oEjgYQ3pzJQwFyOil9bGB',link:'https://open.spotify.com/album/0oEjgYQ3pzJQwFyOil9bGB'},
-  {titulo:'The Greatest',foto:'t-greatest.webp',es:'Billie Eilish, remix no oficial con Maezbi',en:'Billie Eilish, unofficial remix with Maezbi',boton:'SoundCloud',link:'https://on.soundcloud.com/NiUfjh5FE69xZxm15m'},
+  {titulo:'The Greatest',foto:'t-greatest.webp',es:'Billie Eilish, remix no oficial con Maezbi',en:'Billie Eilish, unofficial remix with Maezbi',boton:'SoundCloud',sc:'https://soundcloud.com/maezbi/billie-eilish-the-greatest',link:'https://on.soundcloud.com/NiUfjh5FE69xZxm15m'},
   {titulo:'No Time To Die',foto:'t-notime.webp',es:'Billie Eilish, remix no oficial',en:'Billie Eilish, unofficial remix',sc:'https://soundcloud.com/templegate/billie-eilish-no-time-to-die-temple-gate-unofficial-remixfree-download',link:'https://hypeddit.com/billieeilish/no-time-to-die-temple-gate-remix'}
  ],
  apoyo:[

@@ -14,7 +14,7 @@ section{padding:clamp(56px,8vw,120px) max(5vw,16px)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:650 16px Archivo,Arial,sans-serif;text-decoration:none;border:0;cursor:pointer;background:#f2f2f0;color:#0a0a0a}
 .btn:hover{background:#fff}
-.btn.w{background:#f2f2f0;color:#0a0a0a}.btn.w:hover{background:#fff}
+.btn.w{background:#f2f2f0;color:#0a0a0a}@media(hover:hover){.btn.w:hover{background:#fff}}
 .btn.o,.btn.o:hover{background:#0000;color:#fff;box-shadow:inset 0 0 0 1.5px currentColor}
 /* menu */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px);height:68px;background:#080808}
@@ -143,7 +143,7 @@ img{height:auto}
 .strip{position:relative;display:block;text-decoration:none}
 .strip::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0000,#000d)}
 .strip div{position:absolute;z-index:1;inset:auto max(5vw,16px) clamp(22px,4vw,54px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.strip h2{max-width:20ch}.strip:hover .btn{background:#fff}
+.strip h2{max-width:20ch}@media(hover:hover){.strip:hover .btn{background:#fff}}
 .foot h2{margin-bottom:0}.foot .mail{margin:14px 0 0}
 .foot .bk{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,80px)}
 footer{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(48px,6vw,90px)}
@@ -433,7 +433,7 @@ h2{font-size:clamp(30px,10vw,54px);line-height:.88;font-weight:860;font-stretch:
 .aire #promo .promo{padding-top:0;padding-bottom:clamp(30px,4vw,56px)}
 /* las cabezas flotan apenas y bajan mas lento que las tarjetas */
 @media(prefers-reduced-motion:no-preference){.cabezas{animation:flota 9s ease-in-out infinite alternate}@keyframes flota{from{transform:translateY(-6px) rotate(-1.2deg)}to{transform:translateY(8px) rotate(1.2deg)}}}
-.promo .in{margin-top:auto;margin-bottom:0}.tapa.c3::before{background-size:64%;background-position:60% 6%}.tapa.c3 .dura{background:#0a0a0a;color:#fff}
+.promo .in{margin-top:auto;margin-bottom:0}.tapa.c3::before{background-size:64%;background-position:60% 6%}
 @media(min-width:801px){.promo::after{background:linear-gradient(90deg,#080808 7%,#0000 34%,#0000 90%,#080808),linear-gradient(#0000 42%,#080808b0 74%,#080808)}}
 
 /* ===== encabezado bajo y sin lineas ===== */
@@ -511,8 +511,8 @@ input[type=date]{display:flex;align-items:center;height:56px;line-height:1.2;tex
 input[type=date]::-webkit-date-and-time-value{text-align:left}input[type=date]::-webkit-calendar-picker-indicator{opacity:0;width:28px;height:28px;cursor:pointer}
 @media(max-width:800px){form{grid-template-columns:minmax(0,1fr)!important}.cta .btn{flex:1 1 100%}}
 /* ===== reproductores embebidos ===== */
-.embeds{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,34px);margin-top:clamp(44px,6vw,90px)}.embeds>div{min-width:0}.embeds .sub{margin:0 0 16px}#spotify{background:#121212;border-radius:12px}.late{animation:late 1s var(--e)}@keyframes late{30%{scale:1.02}}@media(max-width:800px){.embeds{grid-template-columns:minmax(0,1fr)}.sc{height:420px}}
-.disco[data-a]{cursor:pointer}.disco .cara .play{position:absolute;right:0;top:0;width:58px;height:58px;background:#f2f2f0;display:grid;place-items:center}.disco .cara .play svg *{fill:#0a0a0a}
+.embeds{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,34px);margin-top:clamp(44px,6vw,90px)}.embeds>div{min-width:0}.embeds .sub{margin:0 0 16px}#spotify{background:#121212}.late{animation:late 1s var(--e)}@keyframes late{30%{scale:1.02}}@media(max-width:800px){.embeds{grid-template-columns:minmax(0,1fr)}.sc{height:420px}}
+.disco[data-a]{cursor:pointer}.disco .oi{margin-top:auto;min-height:44px;display:flex;align-items:center;gap:12px}.disco .oi u{margin:0}.disco .play{width:44px;height:44px}.disco .play svg *{fill:#0a0a0a}
 .top::before{background:#0a0a0ae0}
 /* ===== contacto: vinilo que gira ===== */
 .llamado{position:relative;overflow:hidden;background:#f2f2f0;color:#0a0a0a;padding:0!important;height:min(62vw,880px);min-height:560px}
@@ -573,3 +573,13 @@ main,.foot{transition:opacity .35s}.pasando :is(main,.foot){opacity:0;transition
 .gig .act>*{flex:1}.seguir:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:26px}.seguir p{font-size:17px;max-width:46ch}.seguir .btn{gap:10px}
 .seguir .btn.o{background:#0a0a0a;border-color:#0a0a0a;color:#f2f2f0}
 @media(max-width:800px){.centro h2{max-width:7.9em}}
+
+/* ===== mismas medidas en cada grupo de tarjetas ===== */
+.pistas,.linea .shows{grid-auto-rows:1fr}.pistas{gap:12px}
+.pista{min-height:112px;gap:0;padding-right:0}.pista .play{width:112px;min-height:112px;background:#0a0a0a center/cover;filter:grayscale(1);box-shadow:inset 0 0 0 99px #0a0a0a73}
+.pista>div{padding:12px 16px}.pista .s{display:block;line-height:1.35}.pista .ecu{position:absolute;right:12px;bottom:12px;margin:0}.pista:not(.sonando) .ecu{opacity:0!important}
+.set .play::before{border-width:8.5px 0 8.5px 14px;margin-left:3px}.disco .play::before{border-width:8.5px 0 8.5px 14px;margin-left:3px}
+.cara.propia{background:#0a0a0a;color:#fff;align-items:end}.cara.propia::before{display:none}.cara.propia::after{z-index:-1;background:linear-gradient(#0000 45%,#0a0a0ae0);-webkit-mask:none;mask:none}.cara.propia>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+@media(max-width:800px){#gigs{grid-auto-rows:1fr;gap:12px}.linea .shows{gap:12px}.linea .show{min-height:136px}.linea .show h4{font-size:clamp(13px,3.75vw,16.5px)}
+ .ph h1{font-size:clamp(40px,13vw,84px)}.pie{padding-inline:max(5vw,16px)}.cabezas{margin-top:10px}}
+@media(max-width:800px){.discos{grid-auto-rows:1fr}.disco h3{font-size:clamp(18px,6vw,24px)}.firma{width:calc(100% - 2*max(5vw,16px))}.legal{padding-inline:max(5vw,16px)}}

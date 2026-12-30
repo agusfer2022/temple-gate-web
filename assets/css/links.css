@@ -30,3 +30,6 @@
 @media(max-width:999px){.tapa-l{height:clamp(212px,60vw,300px)}.tapa-l h1{inset:44px 0 auto;width:min(60%,300px);margin:auto;gap:6px}.duo-l{bottom:auto;top:clamp(84px,24.5vw,130px);width:min(58%,300px)}.lema{margin-top:4px}.redes-l{margin:16px 0}}
 @media(min-width:1000px){.hoja-l{width:min(100% - 80px,1040px);grid-template-columns:380px 1fr;gap:72px}.tapa-l{height:520px;top:9vh;margin-top:9vh}.tapa-l h1{inset:44px 0 auto}.duo-l{width:100%;bottom:auto;top:158px}.idioma{top:-8px}.hoja-l main{padding-top:calc(9vh + 36px)}}
 @media(max-width:999px){.idioma{top:0}.tapa-l{height:clamp(222px,62vw,310px)}.tapa-l h1{top:54px}.duo-l{top:clamp(94px,27vw,140px)}}
+
+/* todas las filas de la misma altura */
+#l-sets,#l-musica{display:grid;grid-auto-rows:1fr;gap:8px}.lk{margin:0}.lk .f{width:88px;min-height:88px}

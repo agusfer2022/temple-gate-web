@@ -28,8 +28,8 @@
 [data-tema=light] .js .borde,[data-tema=light].js .borde{box-shadow:inset 0 0 clamp(40px,6vw,90px) clamp(16px,2.4vw,36px) #f2f2f0}
 [data-tema=light] .halo{opacity:.3}
 [data-tema=light] .top::before{background:#f2f2f0e0}[data-tema=light] .lg{fill:#0a0a0a}[data-tema=light] .burger{color:#0a0a0a}
-[data-tema=light] .set,[data-tema=light] .pista:not(.sonando,:hover){background-color:#fff}
-[data-tema=light] .dura{background:#fff}[data-tema=light] .tapa.c3 .dura{background:#0a0a0a}
+[data-tema=light] .set,[data-tema=light] .pista:not(.sonando){background-color:#fff}
+[data-tema=light] .dura{background:#fff}
 [data-tema=light] .btn:not(.o){background-color:#0a0a0a;color:#f2f2f0;background-image:radial-gradient(circle var(--r) at var(--bx,50%) var(--by,50%),#4a4a4a,#4a4a4a00)}
 [data-tema=light] :is(.ph,.promo,.strip) .btn:not(.o){background-color:#f2f2f0;color:#0a0a0a;background-image:radial-gradient(circle var(--r) at var(--bx,50%) var(--by,50%),#bcbcba,#bcbcba00)}
 [data-tema=light] .btn.o{color:#0a0a0a}[data-tema=light] :is(.gig,.seguir) .btn.o{color:#f2f2f0}
@@ -88,3 +88,4 @@
 [data-tema=light] .cartel .frente{fill:#f2f2f0;mix-blend-mode:difference}
 [data-tema=light] .cartel{z-index:auto}
 @media(max-width:800px),(max-aspect-ratio:1/1){[data-tema=light] .duo:not(.brillo){-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}[data-tema=light] .fade{top:70%}}
+[data-tema=light] .disco .play{background:#0a0a0a}[data-tema=light] .disco .play::before{border-left-color:#fff}[data-tema=light] .disco .play svg *{fill:#fff}

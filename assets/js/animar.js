@@ -23,7 +23,7 @@ if(window.lottie){
 if(window.gsap&&window.ScrollTrigger&&!quieto){
  gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(300,120);
  window.TGctx=gsap.context(()=>{
- const TODAS='.gig,.set,.disco,.pista,.trio a',FOTO='.ft,.cara:not(.tapa)',dentro=c=>c.querySelectorAll('.tx>*,.q>*,.act,.pista>div>*,.d>*,.disco>.s,.disco>u,.trio a>h3,.trio a>p');
+ const TODAS='.gig,.set,.disco,.pista,.trio a',FOTO='.ft,.cara:not(.tapa)',dentro=c=>c.querySelectorAll('.tx>*,.q>*,.act,.pista>div>*,.d>*,.disco>.s,.disco>.oi,.trio a>h3,.trio a>p');
  const lista=gsap.utils.toArray(TODAS);
  lista.forEach(c=>{c.classList.add('ve','fin');c.lista=false});if(lista.length)gsap.set(lista,{autoAlpha:0});
  // Entrada: la tarjeta se levanta, la foto se asienta y los textos suben uno por uno
