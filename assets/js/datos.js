@@ -11,8 +11,13 @@ const DATOS={
   2024:['Metropolitano, Rosario, con Miss Monique','Metropolitano, Rosario, con Mathame','Garden Rituals, Posadas','JET Sunset, Buenos Aires, con Yulia Niko','Go for More, Córdoba, con 8Kays','La Biblioteca, Buenos Aires','Basia, Bariloche','Mandarine Park, con Miss Monique','Das Leben, Rosario','Mode, Miami','The Hall, Miami','The Bow, con Einmusik','Koi Club, Mendoza, con Mahmut Orhan','Bower, OldSkull Park'],
   2023:['The Bow, Año Nuevo, con Guy Mantzur','Be Alive, Punta del Este','The Bow, con Agents of Time']
  },
- // BANNER DE PROMO en el inicio. "hasta": último día que se muestra (año-mes-día); vacío = siempre. Para sacarlo, dejá titulo:''
- promo:{titulo:'Pure Distance EP',es:'Editado por Warung Recordings, con remix de Zankee Gulati.',en:'Out on Warung Recordings, with a Zankee Gulati remix.',boton:'Escuchar en Beatport',botonEn:'Listen on Beatport',link:'https://www.beatport.com/release/pure-distance-ep/5095514',hasta:''},
+ // BANNER DE PROMO en el inicio: se muestra el primero de la lista que siga vigente.
+ // fecha: el día de un show de la lista de arriba; toma sus datos solo y se va cuando pasa.
+ // Para otra cosa (disco, set): titulo, texto, botón y link. "hasta": último día que se muestra; vacío = siempre.
+ promo:[
+  {fecha:'2026-12-31'},
+  {titulo:'Pure Distance EP',es:'Editado por Warung Recordings, con remix de Zankee Gulati.',en:'Out on Warung Recordings, with a Zankee Gulati remix.',boton:'Escuchar en Beatport',botonEn:'Listen on Beatport',link:'https://www.beatport.com/release/pure-distance-ep/5095514',hasta:''}
+ ],
  // LO ÚLTIMO en el inicio, del más nuevo al más viejo. set:N o audio:N es la posición en las listas de abajo (la primera es 0)
  ultimo:[{audio:0},{set:0},{audio:1}],
  // "yt": lo que va después de v= en el link de YouTube. "foto": archivo en assets/img

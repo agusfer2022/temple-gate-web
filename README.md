@@ -9,4 +9,4 @@ Propuesta no oficial para templegatemusic.com. Sitio estático, sin compilación
 Antes de pasarlo al dominio real: quitar la etiqueta `robots` de cada página y el aviso del pie, y confirmar permiso de las fotos.
 
 ## Banner de promo y "Lo último"
-Se cambian en `assets/js/datos.js`: `promo` (con fecha de vencimiento opcional en `hasta`) y `ultimo` (qué set o audio mostrar, y en qué orden).
+Se cambian en `assets/js/datos.js`: `promo` (se ve el primero de la lista que siga vigente) y `ultimo` (qué set o audio mostrar, y en qué orden).
