@@ -16,7 +16,7 @@ const ics=f=>{const d=f.dia.replaceAll('-',''),e=new Date(f.dia+'T12:00');e.setD
 // "06/2023" se muestra como "jun 2023"
 const cuando=s=>s.cuando.replace(/^(\d\d)\//,(_,m)=>MES[L][m-1]+' ');
 const tapa=s=>`<button class="tapa" type="button" aria-label="${t('Reproducir ','Play ')+nom(s)}, ${s.lugar}, ${cuando(s)}"><span class="ft"><img src="${IMG+s.foto}" alt=""></span><span class="play"></span><span class="dura">${s.dura}</span></button>`;
-const texto=s=>`<h3>${nom(s)}</h3><p class="s">${s.con?s.lugar+', ':''}${cuando(s)}</p>`;
+const texto=s=>`<h3>${nom(s)}</h3><p class="s"><b>${cuando(s)}</b>${s.con?s.lugar:''}</p>`;
 let suena=null;
 const setDe=c=>DATOS.sets[c.dataset.s],tarjeta=(s,i)=>`<article class="set" data-s="${i}">${tapa(s)}<div class="tx">${texto(s)}</div></article>`;
 const pista=a=>`<a class="pista" href="${a.link}"><span class="play"></span><span><h3>${a.titulo}</h3><span class="s">${t(a.es,a.en)}</span></span></a>`;
@@ -36,7 +36,7 @@ const draw=()=>{
  put('rels',()=>DATOS.musica.map((r,i)=>`<a class="disco" href="${r.link}"><span class="cara c${i%4}"><h3>${r.titulo}</h3></span><span class="s">${t(r.es,r.en)}</span><u>${t('Escuchar en ','Listen on ')+r.boton}</u></a>`).join(''));
  put('audio',()=>DATOS.audio.map(pista).join(''));
  put('promo',()=>{for(const p of DATOS.promo){const f=p.fecha&&prox.find(f=>f.dia==p.fecha);if(p.fecha?!f:!p.titulo||p.hasta&&p.hasta<hoy)continue;const x=f&&dm(f.dia);
-  return`<a class="promo cara c0" href="${f?f.entradas||'fechas.html':p.link}"><span class="in"><span>${f?`<span class="falta">${falta(f)}</span>`:''}<h2>${f?f.lugar:p.titulo}</h2><p>${f?`${x.a} ${x.m}, ${f.ciudad}${f.con?', '+con(f.con):''}`:t(p.es,p.en)}</p></span><span class="btn">${f?f.entradas?t('Entradas','Tickets'):t('Ver la fecha','See the gig'):t(p.boton,p.botonEn)}</span></span></a>`}return''});
+  return`<a class="promo" href="${f?f.entradas||'fechas.html':p.link}"><span class="in"><span>${f?`<span class="falta">${falta(f)}</span>`:''}<h2>${f?f.lugar:p.titulo}</h2><p>${f?`<b>${x.a} ${x.m}</b> ${f.ciudad}${f.con?'<br>'+con(f.con):''}`:t(p.es,p.en)}</p></span><span class="btn">${f?f.entradas?t('Entradas','Tickets'):t('Ver la fecha','See the gig'):t(p.boton,p.botonEn)}</span></span></a>`}return''});
  put('trio',()=>DATOS.apoyo.map(a=>`<a href="https://www.youtube.com/watch?v=${a.yt}"><span class="ft"><img src="${IMG+a.foto}" alt=""></span><h3>${a.quien}</h3><p class="s">${t(a.es,a.en)}</p></a>`).join(''));
  // Si hay un video en marcha no se rehace la grilla: solo se traducen los textos
  for(const id of['sets','ultimo'])if($(id)){if(suena){document.querySelectorAll('#'+id+' .set').forEach(c=>c.lastChild.innerHTML=texto(setDe(c)));continue}

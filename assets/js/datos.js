@@ -6,9 +6,9 @@ const DATOS={
   {dia:'2027-01-15',lugar:'Open Park',ciudad:'Punta del Este',con:'Argy, Javier Misa',entradas:''}
  ],
  historial:{
-  2026:['Autódromo de Rosario, con ARTBAT','The Bow, con Henri Bergmann','Ultra Buenos Aires'],
+  2026:['Après Catedral, Bariloche','Elena Projects, Tandil','El Mangrullo, Paraná','The Bow, Buenos Aires, con Henri Bergmann','La Galería, Villa Mercedes','Metropolitano, Rosario, con Øostil','Vision, Neuquén, con Konstantin Sibold','Autódromo de Rosario, con ARTBAT','Ultra Buenos Aires'],
   2025:['Metropolitano, Rosario, con Agents of Time','The Bow, All Night Long','Ultra Buenos Aires, Resistance'],
-  2024:['Metropolitano, Rosario, con Miss Monique','Metropolitano, Rosario, con Mathame','Garden Rituals, Posadas','JET Sunset, Buenos Aires, con Yulia Niko','Go for More, Córdoba, con 8Kays','La Biblioteca, Buenos Aires','Basia, Bariloche','Mandarine Park, con Miss Monique','Das Leben, Rosario','Mode, Miami','The Hall, Miami','The Bow, con Einmusik','Koi Club, Mendoza, con Mahmut Orhan','Bower, OldSkull Park'],
+  2024:['Metropolitano, Rosario, con Miss Monique','La Costa Festival, Quilmes','JET x Be Alive, Buenos Aires','Teatrino, Salta, con WhoMadeWho','Almas, Paraná','Metropolitano, Rosario, con Mathame','Garden Rituals, Posadas','JET Sunset, Buenos Aires, con Yulia Niko','Go for More, Córdoba, con 8Kays','La Biblioteca, Buenos Aires','Basia, Bariloche','Mandarine Park, con Miss Monique','Das Leben, Rosario','Mode, Miami','The Hall, Miami','The Bow, con Einmusik','Koi Club, Mendoza, con Mahmut Orhan','Bower, OldSkull Park'],
   2023:['The Bow, Año Nuevo, con Guy Mantzur','Be Alive, Punta del Este','The Bow, con Agents of Time']
  },
  // MÚSICA DEL SITIO: subí un MP3 de 1 o 2 minutos a assets/audio y poné acá su nombre, por ejemplo 'set.mp3'.
