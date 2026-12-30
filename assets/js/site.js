@@ -1,6 +1,7 @@
 {
 const $=i=>document.getElementById(i),IMG='assets/img/',MAIL='fran@estamosfelices.com.ar';
 const MES={es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],en:['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']};
+DATOS.pistas=[...DATOS.audio,...DATOS.musica.filter(m=>m.sc)];
 let L='es';const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 try{L=localStorage.getItem('tg-lang')||'es'}catch{}
 const t=(es,en)=>L=='en'?en:es,con=s=>s?t('con ','with ')+s:'';
@@ -19,11 +20,16 @@ const tapa=s=>`<button class="tapa" type="button" aria-label="${t('Reproducir ',
 const texto=s=>`<h3>${nom(s)}</h3><p class="s"><b>${cuando(s)}</b>${s.con?s.lugar:''}</p>`;
 let suena=null;
 const setDe=c=>DATOS.sets[c.dataset.s],tarjeta=(s,i)=>`<article class="set" data-s="${i}">${tapa(s)}<div class="tx">${texto(s)}</div></article>`;
-const pista=a=>`<a class="pista" href="${a.link}"><span class="play"></span><span><h3>${a.titulo}</h3><span class="s">${t(a.es,a.en)}</span></span></a>`;
+// Los audios suenan en el reproductor flotante (sonido.js)
+const oir=a=>`${t('Reproducir ','Play ')+a.titulo}`;
+const pista=(a,i)=>`<article class="pista" data-a="${i}"><button class="play" type="button" aria-label="${oir(a)}"></button><div><h3>${a.titulo}</h3><span class="s">${t(a.es,a.en)}</span></div><span class="ecu" aria-hidden="true"></span></article>`;
 // Cada set se reproduce en su propia tarjeta; al tocar otro, el anterior se cierra
 const tocar=c=>{window.TGsonido?.pausa();if(suena){suena.classList.remove('suena');suena.firstChild.outerHTML=tapa(setDe(suena))}
  suena=c;const s=setDe(c);c.classList.add('suena');c.firstChild.outerHTML=`<div class="tapa"><iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&rel=0" title="${nom(s)}, ${s.lugar}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
  window.TGfotos?.();c.scrollIntoView({block:'nearest',behavior:calmo?'auto':'smooth'})};
+// Los discos de Spotify se abren en el reproductor de Spotify de la misma pagina
+document.addEventListener('click',e=>{const a=e.target.closest?.('[data-sp]'),f=$('spotify');if(!a||!f||e.metaKey||e.ctrlKey)return;e.preventDefault();window.TGsonido?.pausa();const u='https://open.spotify.com/embed/'+a.dataset.sp+'?theme=0';if(f.src!=u)f.src=u;f.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'});f.classList.remove('late');f.offsetWidth;f.classList.add('late')});
+window.TGcerrar=()=>{if(!suena)return;suena.classList.remove('suena');suena.firstChild.outerHTML=tapa(setDe(suena));suena=null;window.TGfotos?.()};
 const draw=()=>{
  document.documentElement.lang=L;
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.es??=e.innerHTML;e.innerHTML=L=='en'?e.dataset.en:e.dataset.es});
@@ -33,14 +39,14 @@ const draw=()=>{
  put('gigs',()=>prox.map(f=>{const x=dm(f.dia);return`<article class="gig"><div class="d"><b>${x.a}</b><i>${x.m}</i><small>${x.y}</small></div><div class="q"><span class="falta">${falta(f)}</span><h3>${f.lugar}</h3><p>${f.ciudad}</p>${f.con?`<p class="s">${con(f.con)}</p>`:''}</div><div class="act">${f.entradas?`<a class="btn w" href="${f.entradas}">${t('Entradas','Tickets')}</a>`:''}<a class="btn o" download="temple-gate-${f.dia}.ics" href="${ics(f)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3v5M15.5 3v5M12 12.8v5M9.5 15.3h5"/></svg>${t('Agendar','Add to calendar')}</a></div></article>`}).join('')||`<p>${t('No hay fechas anunciadas por ahora.','No dates announced right now.')} <a href="booking.html">${t('Llevalos a tu ciudad','Bring them to your city')}</a></p>`);
  const h={...DATOS.historial};DATOS.fechas.filter(f=>f.dia<hoy).forEach(f=>{const y=f.dia.slice(0,4);h[y]=[f.lugar+', '+f.ciudad+(f.con?', con '+f.con:''),...(h[y]||[])]});
  const ys=Object.keys(h).sort().reverse(),yr=a=>a.map(y=>`<div class="anio"><h3>${y}</h3><div class="shows" tabindex="0" role="group" aria-label="${y}">${h[y].map(s=>{const[a,c]=s.split(/, con /),[l,...z]=a.split(', ');return`<article class="show"><h4>${l}</h4>${z.length?`<p>${swap(z.join(', '))}</p>`:''}${c?`<p class="s">${con(c)}</p>`:''}</article>`}).join('')}</div></div>`).join('');put('past',()=>yr(ys));
- put('rels',()=>DATOS.musica.map((r,i)=>`<a class="disco" href="${r.link}"><span class="cara c${i%4}"><h3>${r.titulo}</h3></span><span class="s">${t(r.es,r.en)}</span><u>${t('Escuchar en ','Listen on ')+r.boton}</u></a>`).join(''));
+ put('rels',()=>DATOS.musica.map((r,i)=>r.sc?`<article class="disco" data-a="${DATOS.pistas.indexOf(r)}"><div class="cara c${i%4}"><h3>${r.titulo}</h3><button class="play" type="button" aria-label="${oir(r)}"></button></div><span class="s">${t(r.es,r.en)}</span><u>${t('Escuchar acá','Listen here')}</u></article>`:`<a class="disco" href="${r.link}"${r.sp?` data-sp="${r.sp}"`:''}><span class="cara c${i%4}"><h3>${r.titulo}</h3></span><span class="s">${t(r.es,r.en)}</span><u>${r.sp?t('Escuchar acá','Listen here'):t('Escuchar en ','Listen on ')+r.boton}</u></a>`).join(''));
  put('audio',()=>DATOS.audio.map(pista).join(''));
  put('promo',()=>{for(const p of DATOS.promo){const f=p.fecha&&prox.find(f=>f.dia==p.fecha);if(p.fecha?!f:!p.titulo||p.hasta&&p.hasta<hoy)continue;const x=f&&dm(f.dia);
   return`<a class="promo" href="${f?f.entradas||'fechas.html':p.link}"><span class="in"><span>${f?`<span class="falta">${falta(f)}</span>`:''}<h2>${f?f.lugar:p.titulo}</h2><p>${f?`<b>${x.a} ${x.m}</b> ${f.ciudad}${f.con?'<br>'+con(f.con):''}`:t(p.es,p.en)}</p></span><span class="btn">${f?f.entradas?t('Entradas','Tickets'):t('Ver la fecha','See the gig'):t(p.boton,p.botonEn)}</span></span></a>`}return''});
  put('trio',()=>DATOS.apoyo.map(a=>`<a href="https://www.youtube.com/watch?v=${a.yt}"><span class="ft"><img src="${IMG+a.foto}" alt=""></span><h3>${a.quien}</h3><p class="s">${t(a.es,a.en)}</p></a>`).join(''));
  // Si hay un video en marcha no se rehace la grilla: solo se traducen los textos
- for(const id of['sets','ultimo'])if($(id)){if(suena){document.querySelectorAll('#'+id+' .set').forEach(c=>c.lastChild.innerHTML=texto(setDe(c)));continue}
-  $(id).innerHTML=id=='sets'?DATOS.sets.map(tarjeta).join(''):DATOS.ultimo.map((u,i)=>{if(u.set!=null)return tarjeta(DATOS.sets[u.set],u.set);const a=DATOS.audio[u.audio];return`<a class="set son" href="${a.link}"><span class="tapa cara c${(i+1)%4}"><span class="play"></span><span class="dura">${t('Solo audio','Audio only')}</span></span><span class="tx"><h3>${a.titulo}</h3><p class="s">${t(a.es,a.en)}</p></span></a>`}).join('')}
+ for(const id of['sets','ultimo'])if($(id)){if(suena){document.querySelectorAll('#'+id+' .set[data-s]').forEach(c=>c.lastChild.innerHTML=texto(setDe(c)));continue}
+  $(id).innerHTML=id=='sets'?DATOS.sets.map(tarjeta).join(''):DATOS.ultimo.map((u,i)=>{if(u.set!=null)return tarjeta(DATOS.sets[u.set],u.set);const a=DATOS.audio[u.audio];return`<article class="set son" data-a="${u.audio}"><button class="tapa cara c${(i+1)%4}" type="button" aria-label="${oir(a)}"><span class="play"></span><span class="dura">${t('Solo audio','Audio only')}</span></button><div class="tx"><h3>${a.titulo}</h3><p class="s">${t(a.es,a.en)}</p></div></article>`}).join('')}
 };
 draw();
 for(const id of['sets','ultimo'])if($(id))$(id).onclick=e=>{const c=e.target.closest('.set[data-s]');if(c&&!c.classList.contains('suena'))tocar(c)};
@@ -61,7 +67,7 @@ const entra=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ent
 let primera=true;
 const titulos=()=>{document.querySelectorAll('h2,.ph h1,.city').forEach(e=>{partir(e);if(primera)entra.observe(e)});
  // Filas y bloques: entran en cascada. Al cambiar de idioma aparecen directo.
- document.querySelectorAll('.gig,.set,.disco,.pista,.anio h3,.show,.promo,.trio a,.kit>div,form label,.split h3,.ph p,.foot .mail,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.strip,.marco'))e.classList.add('gt');
+ document.querySelectorAll((window.gsap&&!calmo?'':'.gig,.set,.disco,.pista,.trio a,')+'.anio h3,.show,.promo,.kit>div,form label,.split h3,.ph p,.foot .mail,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.strip,.marco'))e.classList.add('gt');
   e.style.setProperty('--n',Math.min(6,[...e.parentNode.children].indexOf(e)));primera?entra.observe(e):e.classList.add('ve','fin')});primera=false};
 // Luz que sigue al cursor en botones y filas; los botones ademas se acercan un poco
 if(matchMedia('(hover:hover)').matches){
@@ -102,6 +108,9 @@ if(ct&&!calmo){let x=.8,y=.3,tx=x,ty=y,px=0,py=0,raton=0,id=0;const he=ct.parent
  new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting)id=requestAnimationFrame(mover)}).observe(he)}
 // Portada: al bajar, la foto se achica hasta quedar como un cuadro y el nombre entra por los costados
 const tramo=document.querySelector('.tramo');
+document.querySelector('.halo')?.append(...[...document.querySelectorAll('.blanca svg')].map(e=>e.cloneNode(true)));
+// Tarjetas que flotan alrededor del cuadro
+if(tramo&&!calmo)tramo.firstElementChild.insertAdjacentHTML('beforeend',[0,2,5].map((n,i)=>{const s=DATOS.sets[n];return s?`<a class="flo f${i}" href="escuchar.html"><img src="${IMG+s.foto}" alt=""><span>${s.con||s.lugar}</span></a>`:''}).join(''));
 if(tramo&&!calmo){const he=tramo.firstElementChild;let q=-1;
  const f=()=>{const n=Math.min(1,Math.max(0,scrollY/(innerHeight*1.05)));if(n==q)return;q=n;he.style.setProperty('--q',(n*n*(3-2*n)).toFixed(4));he.classList.toggle('cuadro',n>.35)};
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}

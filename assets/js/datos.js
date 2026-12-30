@@ -13,7 +13,7 @@ const DATOS={
  },
  // MÚSICA DEL SITIO: subí un MP3 de 1 o 2 minutos a assets/audio y poné acá su nombre, por ejemplo 'set.mp3'.
  // Vacío = sin botón de música y sin la pregunta al entrar.
- sonido:{archivo:''},
+ 
  // BANNER DE PROMO en el inicio: se muestra el primero de la lista que siga vigente.
  // fecha: el día de un show de la lista de arriba; toma sus datos solo y se va cuando pasa.
  // Para otra cosa (disco, set): titulo, texto, botón y link. "hasta": último día que se muestra; vacío = siempre.
@@ -34,15 +34,18 @@ const DATOS={
   {yt:'9DcWqotpsj0',foto:'molosh.webp',lugar:'The Bow, Buenos Aires',con:'Dmitry Molosh',cuando:'2022',dura:'3 h 30'}
  ],
  audio:[
-  {titulo:'Autódromo de Rosario',es:'Con ARTBAT, enero de 2026',en:'With ARTBAT, January 2026',boton:'SoundCloud',link:'https://on.soundcloud.com/vq2IxEyctXirxkhwj1'},
-  {titulo:'Resistance, Ultra Buenos Aires',es:'Abril de 2025',en:'April 2025',boton:'SoundCloud',link:'https://on.soundcloud.com/mNiYLfN9WxoUFnydIz'},
-  {titulo:'Morro de São Paulo',es:'Con Hernán Cattaneo, Brasil',en:'With Hernán Cattaneo, Brazil',boton:'SoundCloud',link:'https://soundcloud.com/templegate/temple-gate-warm-hernan-cattaneo-brasil'}
+  {titulo:'Autódromo de Rosario',es:'Con ARTBAT, enero de 2026',en:'With ARTBAT, January 2026',sc:'https://soundcloud.com/templegate/temple-gate-live-autodromo-rosario-lado-b-w-artbat'},
+  {titulo:'Resistance, Ultra Buenos Aires',es:'Abril de 2025',en:'April 2025',sc:'https://soundcloud.com/templegate/ultra-music-festival'},
+  {titulo:'Morro de São Paulo',es:'Con Hernán Cattaneo, enero de 2023',en:'With Hernán Cattaneo, January 2023',sc:'https://soundcloud.com/templegate/temple-gate-warm-hernan-cattaneo-brazil'},
+  {titulo:'Primitive 24, Mendoza',es:'Con Giorgia Angiuli, noviembre de 2023',en:'With Giorgia Angiuli, November 2023',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-101123-mendoza-w-giorgia-angiuli'},
+  {titulo:'Primitive 22, RUNA',es:'Buenos Aires, abril de 2023',en:'Buenos Aires, April 2023',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-22-live-runa'},
+  {titulo:'Mandarine Tent',es:'Con Nicolas Rada y Marcelo Vasami, octubre de 2021',en:'With Nicolas Rada and Marcelo Vasami, October 2021',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-02102021-mandarine-tent-by-the-bow'}
  ],
  musica:[
-  {titulo:'Pure Distance EP',es:'Warung Recordings, 2025. Con remix de Zankee Gulati',en:'Warung Recordings, 2025. With a Zankee Gulati remix',boton:'Beatport',link:'https://www.beatport.com/release/pure-distance-ep/5095514'},
-  {titulo:'Shimmer EP',es:'The Soundgarden',en:'The Soundgarden',boton:'Spotify',link:'https://open.spotify.com/album/0oEjgYQ3pzJQwFyOil9bGB'},
+  {titulo:'Pure Distance EP',es:'Warung Recordings, 2025. Con remix de Zankee Gulati',en:'Warung Recordings, 2025. With a Zankee Gulati remix',boton:'Spotify',sp:'artist/7je5H8RIDzvzzJrpFsU6Cc',link:'https://www.beatport.com/release/pure-distance-ep/5095514'},
+  {titulo:'Shimmer EP',es:'The Soundgarden',en:'The Soundgarden',boton:'Spotify',sp:'album/0oEjgYQ3pzJQwFyOil9bGB',link:'https://open.spotify.com/album/0oEjgYQ3pzJQwFyOil9bGB'},
   {titulo:'The Greatest',es:'Billie Eilish, remix no oficial con Maezbi',en:'Billie Eilish, unofficial remix with Maezbi',boton:'SoundCloud',link:'https://on.soundcloud.com/NiUfjh5FE69xZxm15m'},
-  {titulo:'No Time To Die',es:'Billie Eilish, remix no oficial',en:'Billie Eilish, unofficial remix',boton:'Hypeddit',link:'https://hypeddit.com/billieeilish/no-time-to-die-temple-gate-remix'}
+  {titulo:'No Time To Die',es:'Billie Eilish, remix no oficial',en:'Billie Eilish, unofficial remix',sc:'https://soundcloud.com/templegate/billie-eilish-no-time-to-die-temple-gate-unofficial-remixfree-download',link:'https://hypeddit.com/billieeilish/no-time-to-die-temple-gate-remix'}
  ],
  apoyo:[
   {yt:'1FTJx7epcig',foto:'cattaneo.webp',quien:'Hernán Cattaneo',es:'Tocando su remix de "The Greatest", en Buenos Aires',en:'Playing their "The Greatest" remix in Buenos Aires'},
