@@ -76,4 +76,5 @@ function Formulario(){
   <p className="ancho estado" role="status">{estado=='mail'?t('Tendría que abrirse tu mail con todo escrito. Si no se abre, copiá la consulta.','Your email should open with everything written. If it does not, copy the request.'):estado=='copia'?t('Copiado. Pegalo en un mail a ','Copied. Paste it in an email to ')+MAIL:estado=='nocopia'?t('No se pudo copiar. Escribiles a ','Could not copy. Write to ')+MAIL:''}</p>
  </form></I18nProvider>;
 }
-createRoot(document.getElementById('reserva')).render(<Formulario/>);
+const raiz=createRoot(document.getElementById('reserva'));raiz.render(<Formulario/>);
+window.TGdesmontar=()=>raiz.unmount();

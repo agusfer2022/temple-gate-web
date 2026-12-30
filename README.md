@@ -19,3 +19,7 @@ El reproductor flotante y los audios suenan desde SoundCloud. La lista es `audio
 ## Formulario de booking
 
 Está hecho con React y vive en `formulario/formulario.jsx`. El sitio usa el archivo ya armado, `assets/js/formulario.js`. Si cambiás el formulario: `cd formulario && npm install && npm run build`.
+
+## Música sin cortes
+
+`assets/js/pasar.js` cambia el contenido sin recargar la página, así el reproductor sigue sonando. En `site.js` y `animar.js` los oyentes globales se agregan con `oye(...)`, que los suelta solos al cambiar de página.

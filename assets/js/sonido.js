@@ -25,7 +25,7 @@ if(lista.length){
   marco.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(lista[n].sc)+'&auto_play=false&hide_related=true&show_comments=false&color=%230a0a0a';document.body.append(marco);
   const corta=setTimeout(mal,12000),s=document.createElement('script');s.src='https://w.soundcloud.com/player/api.js';s.onerror=mal;s.onload=()=>{w=SC.Widget(marco);w.bind('ready',()=>{clearTimeout(corta);ok()});
    w.bind('play',()=>{if(quiere)return arte();if(marco.classList.contains('ver'))quiere=true;else w.pause()});
-   w.bind('error',()=>{if(!quiere)return;quiere=false;avisar?.(false);fallo=true;estado(false)});w.bind('pause',()=>{if(on)estado(false)});w.bind('finish',()=>elegir(n+1));
+   w.bind('error',()=>{if(!quiere)return;quiere=false;avisar?.(false);fallo=true;estado(false)});w.bind('pause',()=>{if(on){volver=document.hidden&&quiere;estado(false)}});w.bind('finish',()=>elegir(n+1));
    w.bind('playProgress',e=>{if(!quiere||cargado!=n)return;if(saltar){const x=saltar;saltar=0;return w.seekTo(x*1e3)}
     if(!on){estado(true);mem('tg-musica','1');mem('tg-idx',n);marco.classList.remove('ver')}avisar?.(true);avance(e.relativePosition);const t=performance.now();if(t-ult>900){ult=t;mem('tg-seg',e.currentPosition/1e3)}})};
   document.head.append(s)}).catch(e=>{listo=null;cargado=-1;marco.remove();throw e});
@@ -41,11 +41,12 @@ if(lista.length){
  const tema=i=>{const x=lista.indexOf(DATOS.pistas[i]);if(x<0)return;x==n&&(on||carga)?apagar():x==n?prender():elegir(x)};
  pl.onclick=()=>on||carga?apagar():prender();sig.onclick=()=>elegir(n+1);
  document.addEventListener('click',e=>{const c=e.target.closest?.('[data-a]');if(c){window.TGcerrar?.();tema(+c.dataset.a)}});
- pintar();document.fonts?.ready.then(pintar);document.querySelectorAll('.lang').forEach(x=>x.addEventListener('click',()=>setTimeout(pintar)));
+ pintar();document.fonts?.ready.then(pintar);new MutationObserver(pintar).observe(raiz,{attributes:true,attributeFilter:['lang']});addEventListener('tg-pagina',pintar);
  // Un video o el SoundCloud de la pagina tienen prioridad: el reproductor se calla
  window.TGsonido={pausa:apagar};
  addEventListener('blur',()=>setTimeout(()=>document.activeElement?.matches('.sc')&&apagar()));
- let volver=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){volver=on;apagar(false)}else if(volver){volver=false;prender(true)}});
+ // En otra pestaña sigue sonando. Si el telefono la frena solo, al volver retoma
+ let volver=false;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&volver){volver=false;prender(true)}});
  // En el celular se achica al bajar y vuelve al subir
  let y0=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-y0)<12)return;b.classList.toggle('mini',y>y0&&y>innerHeight*.6);y0=y},{passive:true});
  // Al pasar de pagina sigue donde estaba; si el navegador no la deja sonar sola, arranca con el primer toque

@@ -1,5 +1,7 @@
 // Tarjetas con GSAP (entrada y hover) e iconos con Lottie (play, pausa y ecualizador).
 {
+// Oyentes de esta pagina: se sueltan solos al pasar a otra (pasar.js)
+const oye=(q,n,f,o)=>q.addEventListener(n,f,{...o,signal:(window.TGvida??=new AbortController).signal}),addEventListener=(n,f,o)=>oye(window,n,f,o);
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- Lottie: el triangulo se parte en dos barras; el ecualizador sube y baja ----
 if(window.lottie){
@@ -20,6 +22,7 @@ if(window.lottie){
 // ---- GSAP ----
 if(window.gsap&&window.ScrollTrigger&&!quieto){
  gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(300,120);
+ window.TGctx=gsap.context(()=>{
  const TODAS='.gig,.set,.disco,.pista,.trio a',FOTO='.ft,.cara:not(.tapa)',dentro=c=>c.querySelectorAll('.tx>*,.q>*,.act,.pista>div>*,.d>*,.disco>.s,.disco>u,.trio a>h3,.trio a>p');
  const lista=gsap.utils.toArray(TODAS);
  lista.forEach(c=>{c.classList.add('ve','fin');c.lista=false});if(lista.length)gsap.set(lista,{autoAlpha:0});
@@ -54,10 +57,11 @@ if(window.gsap&&window.ScrollTrigger&&!quieto){
    gsap.to(vecinas(x),{opacity:.86,duration:.8,overwrite:'auto'});
    const k=fino?1:2,rx=gsap.quickTo(x,'rotationX',{duration:1.2,ease:'power2'}),ry=gsap.quickTo(x,'rotationY',{duration:1.2,ease:'power2'});
    mover=e=>{const r=x.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;ry(a*k);rx(-b*k);if(f)gsap.to(f,{'--tx':-a*6+'px','--ty':-b*5+'px',duration:1.3,ease:'power2.out',overwrite:'auto'})}};
-  document.addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;let x=e.target.closest?.(TODAS)||null;if(x?.lista===false)x=null;if(x==c)return;if(c)sale(c);c=x;mover=null;if(x&&!x.classList.contains('suena'))entra(x)});
-  document.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')mover?.(e)},{passive:true});
+  oye(document,'pointerover',e=>{if(e.pointerType!='mouse')return;let x=e.target.closest?.(TODAS)||null;if(x?.lista===false)x=null;if(x==c)return;if(c)sale(c);c=x;mover=null;if(x&&!x.classList.contains('suena'))entra(x)});
+  oye(document,'pointermove',e=>{if(e.pointerType=='mouse')mover?.(e)},{passive:true});
  }
  // Al tocar: la tarjeta acusa el golpe
- document.addEventListener('pointerdown',e=>{const x=e.target.closest?.('.pista,.set:not(.suena),.disco');if(x&&x.lista!==false)gsap.fromTo(x,{scale:.99},{scale:1,duration:.5,ease:'sine.out'})});
+ oye(document,'pointerdown',e=>{const x=e.target.closest?.('.pista,.set:not(.suena),.disco');if(x&&x.lista!==false)gsap.fromTo(x,{scale:.99},{scale:1,duration:.5,ease:'sine.out'})});
+ });
 }
 }

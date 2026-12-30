@@ -1,4 +1,6 @@
 {
+// Oyentes de esta pagina: se sueltan solos al pasar a otra (pasar.js)
+const oye=(q,n,f,o)=>q.addEventListener(n,f,{...o,signal:(window.TGvida??=new AbortController).signal}),addEventListener=(n,f,o)=>oye(window,n,f,o);
 const $=i=>document.getElementById(i),IMG='assets/img/';
 const MES={es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],en:['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']};
 DATOS.pistas=[...DATOS.audio,...DATOS.musica.filter(m=>m.sc)];
@@ -28,7 +30,7 @@ const tocar=c=>{window.TGsonido?.pausa();if(suena){suena.classList.remove('suena
  suena=c;const s=setDe(c);c.classList.add('suena');c.firstChild.outerHTML=`<div class="tapa"><iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&rel=0" title="${nom(s)}, ${s.lugar}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
  window.TGfotos?.();c.scrollIntoView({block:'nearest',behavior:calmo?'auto':'smooth'})};
 // Los discos de Spotify se abren en el reproductor de Spotify de la misma pagina
-document.addEventListener('click',e=>{const a=e.target.closest?.('[data-sp]'),f=$('spotify');if(!a||!f||e.metaKey||e.ctrlKey)return;e.preventDefault();window.TGsonido?.pausa();const u='https://open.spotify.com/embed/'+a.dataset.sp+'?theme=0';if(f.src!=u)f.src=u;f.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'});f.classList.remove('late');f.offsetWidth;f.classList.add('late')});
+oye(document,'click',e=>{const a=e.target.closest?.('[data-sp]'),f=$('spotify');if(!a||!f||e.metaKey||e.ctrlKey)return;e.preventDefault();window.TGsonido?.pausa();const u='https://open.spotify.com/embed/'+a.dataset.sp+'?theme=0';if(f.src!=u)f.src=u;f.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'});f.classList.remove('late');f.offsetWidth;f.classList.add('late')});
 window.TGcerrar=()=>{if(!suena)return;suena.classList.remove('suena');suena.firstChild.outerHTML=tapa(setDe(suena));suena=null;window.TGfotos?.()};
 const draw=()=>{
  document.documentElement.lang=L;
@@ -64,13 +66,13 @@ const entra=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ent
 let primera=true;
 const titulos=()=>{document.querySelectorAll('h2,.ph h1,.city').forEach(e=>{partir(e);if(primera)entra.observe(e)});
  // Filas y bloques: entran en cascada. Al cambiar de idioma aparecen directo.
- document.querySelectorAll((window.gsap&&!calmo?'':'.gig,.set,.disco,.pista,.trio a,')+'.anio h3,.show,.promo,.kit>div,.split h3,.ph p,.foot .mail,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.strip,.marco'))e.classList.add('gt');
+ document.querySelectorAll((window.gsap&&!calmo&&primera?'':'.gig,.set,.disco,.pista,.trio a,')+'.anio h3,.show,.promo,.kit>div,.split h3,.ph p,.foot .mail,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.strip,.marco'))e.classList.add('gt');
   e.style.setProperty('--n',Math.min(6,[...e.parentNode.children].indexOf(e)));primera?entra.observe(e):e.classList.add('ve','fin')});primera=false};
 // Luz que sigue al cursor en botones y filas; los botones ademas se acercan un poco
 if(matchMedia('(hover:hover)').matches){
- document.addEventListener('pointermove',e=>{const b=e.target.closest?.('.btn,.gig,.pista');if(!b)return;const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--bx',x+'px');b.style.setProperty('--by',y+'px');
+ oye(document,'pointermove',e=>{const b=e.target.closest?.('.btn,.gig,.pista');if(!b)return;const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--bx',x+'px');b.style.setProperty('--by',y+'px');
   if(!calmo&&e.pointerType=='mouse'&&b.classList.contains('btn')&&!b.closest('nav'))b.style.translate=`${((x-r.width/2)*.16).toFixed(1)}px ${((y-r.height/2)*.3).toFixed(1)}px`},{passive:true});
- document.addEventListener('pointerout',e=>{const b=e.target.closest?.('.btn');if(b&&!b.contains(e.relatedTarget))b.style.translate=''})}
+ oye(document,'pointerout',e=>{const b=e.target.closest?.('.btn');if(b&&!b.contains(e.relatedTarget))b.style.translate=''})}
 // ---- Logo: al pasar el cursor, las letras salen y vuelven a entrar ----
 const lg=document.querySelector('.lg');
 if(!calmo){lg.parentNode.addEventListener('pointerenter',()=>{lg.classList.remove('juega');lg.getBoundingClientRect();lg.classList.add('juega')});lg.addEventListener('animationend',e=>{if(e.animationName=='salto'&&e.target==lg.lastElementChild)lg.classList.remove('juega')})}
@@ -91,7 +93,7 @@ celdas.forEach(a=>{a.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&
 const abrir=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?t('Cerrar menú','Close menu'):t('Abrir menú','Open menu'));document.body.style.overflow=o?'hidden':'';document.querySelectorAll('main,footer').forEach(e=>e.inert=o)};
 mb.onclick=()=>abrir(!mn.classList.contains('open'));
 addEventListener('keydown',e=>{if(e.key=='Escape'&&mn.classList.contains('open')){abrir(false);mb.focus()}});
-addEventListener('pageshow',()=>abrir(false));chico.addEventListener('change',()=>abrir(false));
+addEventListener('pageshow',()=>abrir(false));oye(chico,'change',()=>abrir(false));
 let an0=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an0){an0=innerWidth;ajustar();iluminar()}});
 titulos();letras();document.fonts.ready.then(()=>{ajustar();iluminar()});
 document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{titulos();letras();window.TGfotos?.();mb.setAttribute('aria-label',mn.classList.contains('open')?t('Cerrar menú','Close menu'):t('Abrir menú','Open menu'))}));

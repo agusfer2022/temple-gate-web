@@ -563,3 +563,5 @@ html,body{overflow-x:clip}main>section,.foot{overflow-x:clip}
 /* contacto: aro mas bajo y texto centrado adentro */
 .llamado{height:min(70vw,980px)}.aro{top:clamp(70px,8vw,130px)}.centro{top:clamp(300px,32vw,480px)}.llamado .centro .btn{margin:0}
 @media(max-width:800px){.llamado{height:calc(75vw + 330px)}.aro{top:96px}.centro{top:calc(96px + 75vw);translate:-50% -50%}}
+/* ===== pasar de pagina sin recargar ===== */
+main,.foot{transition:opacity .35s}.pasando :is(main,.foot){opacity:0;transition:opacity .22s}main:focus{outline:none}.ya-entro .top .lg g{animation:none}
