@@ -41,19 +41,23 @@ if($('form')){const v=i=>$('f-'+i).value.trim(),txt=()=>[t('Fecha: ','Date: ')+v
  $('form').onsubmit=e=>{e.preventDefault();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Booking Temple Gate, '+v('ciudad')+' '+v('fecha'))}&body=${encodeURIComponent(txt())}`};
  $('copyreq').onclick=e=>copy(e.currentTarget,txt())}
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,chico=matchMedia('(max-width:800px)');
-// ---- Juego tipografico: las palabras se abren como un porton, de letra angosta a letra ancha ----
-// En cada titulo se abre la palabra mas larga. data-f marca el sector que se desenfoca con el scroll.
-const abrirLetras=e=>{if(e.children.length)return;const tx=e.textContent,ps=tx.split(' '),w=ps.reduce((a,b)=>b.length>a.length?b:a,''),q=ps.indexOf(w),solo=ps.length==1;
+// ---- Titulos: cada palabra sube desde una linea invisible ----
+// La palabra mas larga va en letra ancha y las demas en angosta. data-f marca las letras que se desenfocan con el scroll.
+const partir=e=>{if(e.children.length)return;const tx=e.textContent,ps=tx.split(' '),w=ps.reduce((a,b)=>b.length>a.length?b:a,''),q=ps.indexOf(w);
  const n=Math.min(w.length-1,Math.max(2,Math.round(w.length*.5))),d=Math.floor((w.length-n)/2)+(w.length%2);
- e.innerHTML=`<span class="sr">${tx}</span>`+ps.map((p,i)=>i==q?`<span class="w" aria-hidden="true">${[...p].map((l,x)=>{const s=x>=d&&x<d+n;return`<i class="${s||!solo?'ab':''}" style="--i:${x}"${s?` data-f="${(.35+.65*Math.sin(Math.PI*(x-d+.5)/n)).toFixed(2)}"`:''}>${l}</i>`}).join('')}</span>`:`<span class="c" aria-hidden="true">${p}</span>`).join(' ')};
-const entra=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;entra.unobserve(x.target);x.target.classList.add('ve');setTimeout(()=>x.target.style.minHeight='',1500)}),{rootMargin:'0px 0px -12% 0px'});
-const titulos=()=>document.querySelectorAll('h2,.ph h1,.city').forEach(e=>{const nuevo=!e.querySelector('.w');abrirLetras(e);if(calmo||!nuevo&&e.classList.contains('ve')){e.classList.add('ve');return}
- e.classList.add('ve','ya');e.style.minHeight=e.offsetHeight+'px';e.classList.remove('ve');e.offsetWidth;e.classList.remove('ya');entra.observe(e)});
-// El titulo de cada pagina se ensancha donde pasa el cursor
-const h1=document.querySelector('.ph h1');
-if(h1&&!calmo&&matchMedia('(hover:hover)').matches){
- h1.addEventListener('pointermove',e=>{const R=h1.querySelectorAll('.w i'),s=parseFloat(getComputedStyle(h1).fontSize)*.95;[...R].map(l=>{const b=l.getBoundingClientRect();return Math.exp(-(((e.clientX-b.left-b.width/2)/s)**2))}).forEach((k,i)=>{R[i].style.fontStretch=66+59*k+'%';R[i].style.fontWeight=Math.round(500+300*k);R[i].style.transitionDelay='0s'})});
- h1.addEventListener('pointerleave',()=>h1.querySelectorAll('.w i').forEach(l=>{l.style.fontStretch=l.style.fontWeight=l.style.transitionDelay=''}))}
+ e.innerHTML=`<span class="sr">${tx}</span>`+ps.map((p,i)=>`<span class="m" aria-hidden="true"><span class="p${i==q?' ab':''}" style="--i:${i}">${i==q?[...p].map((l,x)=>x>=d&&x<d+n?`<i data-f="${(.35+.65*Math.sin(Math.PI*(x-d+.5)/n)).toFixed(2)}">${l}</i>`:l).join(''):p}</span></span>`).join(' ')};
+const listo=e=>{e.classList.add('ve');setTimeout(()=>e.classList.add('fin'),calmo?0:1500)};
+const entra=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){entra.unobserve(x.target);listo(x.target)}}),{rootMargin:'0px 0px -9% 0px'});
+let primera=true;
+const titulos=()=>{document.querySelectorAll('h2,.ph h1,.city').forEach(e=>{partir(e);if(primera)entra.observe(e)});
+ // Filas y bloques: entran en cascada. Al cambiar de idioma aparecen directo.
+ document.querySelectorAll('.gig,.rel,.list button,.years>div,.trio a,.kit>div,form label,.split h3,.ph p,.audio,.foot .mail,.big,.strip,.marco').forEach(e=>{if(e.classList.contains('rv'))return;e.classList.add('rv');if(e.matches('.big,.strip,.marco'))e.classList.add('gt');
+  e.style.setProperty('--n',Math.min(6,[...e.parentNode.children].indexOf(e)));primera?entra.observe(e):e.classList.add('ve','fin')});primera=false};
+// Luz que sigue al cursor en botones y filas; los botones ademas se acercan un poco
+if(matchMedia('(hover:hover)').matches){
+ document.addEventListener('pointermove',e=>{const b=e.target.closest?.('.btn,.gig,.list button,.rel');if(!b)return;const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--bx',x+'px');b.style.setProperty('--by',y+'px');
+  if(!calmo&&b.classList.contains('btn')&&!b.closest('nav'))b.style.translate=`${((x-r.width/2)*.16).toFixed(1)}px ${((y-r.height/2)*.3).toFixed(1)}px`},{passive:true});
+ document.addEventListener('pointerout',e=>{const b=e.target.closest?.('.btn');if(b&&!b.contains(e.relatedTarget))b.style.translate=''})}
 // ---- Menu ----
 const mb=$('burger'),mn=$('menu'),ln=[...mn.querySelectorAll('a')],foco=document.createElement('span');foco.className='foco';mn.prepend(foco);
 const letras=()=>{ln.forEach((a,f)=>{const x=a.textContent;a.setAttribute('aria-label',x);a.style.setProperty('--f',f);a.innerHTML=`<span class="ro" aria-hidden="true">${[...x].map((l,i)=>`<span class="l" style="--i:${i}" data-l="${l==' '?'\u00a0':l}">${l==' '?'\u00a0':l}</span>`).join('')}</span>`});ajustar();iluminar()};
@@ -86,7 +90,7 @@ if(!calmo){
  const DESDE=1.1,TOPE=4.5,FUERZA=innerWidth<800?8:12;  // velocidad en px por milisegundo; fuerza en px
  const root=document.documentElement,vis=new Set();
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else{vis.delete(e.target);e.target.style.filter=''}}));
- const mirar=()=>{io.disconnect();vis.clear();document.querySelectorAll('.w i[data-f],.wide,.names span:nth-child(4n+2)').forEach(e=>io.observe(e))};
+ const mirar=()=>{io.disconnect();vis.clear();document.querySelectorAll('.p i[data-f],.wide,.names span:nth-child(4n+2)').forEach(e=>io.observe(e))};
  let v=.9,meta=0,y0=scrollY,t0=0,quieto=0,andando=false;
  const paso=now=>{const dt=t0?Math.min(64,Math.max(4,now-t0)):16,y=scrollY;t0=now;quieto=y==y0?quieto+1:0;
   meta=Math.min(1,Math.max(0,(Math.abs(y-y0)/dt-DESDE)/(TOPE-DESDE)));y0=y;
