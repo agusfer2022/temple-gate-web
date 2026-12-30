@@ -93,10 +93,17 @@ if(!calmo){lg.parentNode.addEventListener('pointerenter',()=>{lg.classList.remov
 document.querySelectorAll('.blanca use,.frente use').forEach((u,i)=>u.style.setProperty('--i',i%13));
 // ---- Menu ----
 const mb=$('burger'),mn=$('menu'),ln=[...mn.querySelectorAll('a')],foco=document.createElement('span');foco.className='foco';mn.prepend(foco);
-const letras=()=>{ln.forEach((a,f)=>{const x=a.textContent;a.setAttribute('aria-label',x);a.style.setProperty('--f',f);a.innerHTML=`<span class="ro" aria-hidden="true">${[...x].map((l,i)=>`<span class="l" style="--i:${i}" data-l="${l==' '?'\u00a0':l}">${l==' '?'\u00a0':l}</span>`).join('')}</span>`});ajustar();iluminar()};
+// En el celular: marcos de la puerta, proxima fecha y redes. En todos lados: boton de modo claro u oscuro
+mn.querySelectorAll('.marcos,.m-extra,.tema').forEach(e=>e.remove());
+mn.insertAdjacentHTML('afterbegin','<span class="marcos" aria-hidden="true"><b></b>'+[0,1,2,3].map(k=>`<i style="--k:${k}"></i>`).join('')+'</span>');
+const idi=mn.querySelector('.idi'),extra=document.createElement('div');extra.className='m-extra';idi.before(extra);idi.insertAdjacentHTML('beforeend','<button class="tema" type="button"><i aria-hidden="true"></i><span></span></button>');
+const llenar=()=>{const f=prox[0],[,m,d]=f?f.dia.split('-'):[];extra.innerHTML=(f?`<a class="m-gig" href="fechas.html"><b>${+d}<small>${new Intl.DateTimeFormat(document.documentElement.lang,{month:'short',timeZone:'UTC'}).format(new Date(f.dia)).replace('.','')}</small></b><span>${t('Próxima fecha','Next date')}<strong>${f.lugar}</strong></span></a>`:'')
+ +'<div class="m-red">'+[['Instagram','https://www.instagram.com/templegatemusic'],['SoundCloud','https://soundcloud.com/templegate'],['Spotify','https://open.spotify.com/artist/7je5H8RIDzvzzJrpFsU6Cc'],['YouTube','https://www.youtube.com/@templegatemusic']].map(([n,u])=>`<a href="${u}" aria-label="${n}"><svg width="24" height="24" aria-hidden="true"><use href="${IMG}iconos.svg#${n.toLowerCase()}"/></svg></a>`).join('')+'</div>';
+ window.TGtema?.(idi.querySelector('.tema'))};
+const letras=()=>{ln.forEach((a,f)=>{const x=a.textContent;a.setAttribute('aria-label',x);a.style.setProperty('--f',f);a.innerHTML=`<span class="ro" aria-hidden="true">${[...x].map((l,i)=>`<span class="l" style="--i:${i}" data-l="${l==' '?'\u00a0':l}">${l==' '?'\u00a0':l}</span>`).join('')}</span>`});llenar();ajustar();iluminar()};
 // En el celular el tamano se ajusta a la pantalla
 const ajustar=()=>{if(!chico.matches)return;
- mn.style.setProperty('--s',Math.min(innerWidth*.165,(innerHeight-62-110)/ln.length/1.06)+'px')};
+ mn.style.setProperty('--s',Math.min(innerWidth*.125,64,(innerHeight-(innerHeight<481?190:400))/(ln.length-1)/1.2)+'px')};
 // En la computadora, una luz roja desenfocada sigue al cursor de enlace en enlace
 // Encabezado: un bloque de luz se desliza hasta la opción que mirás; en reposo queda como una línea bajo la página actual
 const celdas=[...mn.querySelectorAll('a,.lang')];

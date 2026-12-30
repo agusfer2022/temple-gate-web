@@ -40,7 +40,7 @@ if(window.gsap&&window.ScrollTrigger&&!quieto){
  const gira=document.querySelector('.aro .gira');
  if(gira){const sec=gira.closest('.llamado'),vuelta=gsap.to(gira,{rotation:360,svgOrigin:'500 500',duration:38,ease:'none',repeat:-1,paused:true}),vel=gsap.quickTo(vuelta,'timeScale',{duration:.9,ease:'power2.out'});
   ScrollTrigger.create({trigger:sec,start:'top bottom',end:'bottom top',onToggle:s=>vuelta.paused(!s.isActive),onUpdate:s=>{const v=s.getVelocity()/260;vel(Math.max(-9,Math.min(9,v))||1);clearTimeout(gira.t);gira.t=setTimeout(()=>vel(1),130)}});
-  gsap.fromTo('.aro svg',{scale:.72,rotation:-50},{scale:1,rotation:0,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'top 10%',scrub:.6}});
+  gsap.fromTo('.aro svg',{scale:.94,rotation:-50},{scale:1,rotation:0,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'top 10%',scrub:.6}});
   gsap.from('.centro>*',{y:60,opacity:0,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:sec,start:'top 45%'}})}
  // Firma: las letras del logo suben desde abajo, y saltan al pasar el cursor
  const fl=gsap.utils.toArray('.firma g');

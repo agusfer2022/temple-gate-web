@@ -18,7 +18,7 @@ const fila=(x,i)=>{const d=dato(x),dentro=`<span class="f"><img src="${IMG+(d.fo
  return d.a!=null?`<div class="lk" data-a="${d.a}" style="--i:${i}"><button type="button">${dentro}<span class="tr" aria-hidden="true"></span></button></div>`:`<a class="lk" href="${d.link}" style="--i:${i}">${dentro}<span class="ir">${icono(d.link)}</span></a>`};
 const armar=()=>{document.documentElement.lang=L;
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.es??=e.innerHTML;e.innerHTML=L=='en'?e.dataset.en:e.dataset.es});
- document.querySelectorAll('.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
+ document.querySelectorAll('.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));document.querySelectorAll('.tema').forEach(TGtema);
  if(prox){const[y,m,d]=prox.dia.split('-');$('fecha-l').innerHTML=`<a class="fecha-l" href="${prox.entradas||'fechas.html'}"><span class="d"><b>${+d}</b><i>${MES[L][m-1]}</i></span><span class="x"><small>${t('Próxima fecha','Next date')}</small><b>${prox.lugar}</b><small>${prox.ciudad}</small></span><span class="ir">${prox.entradas?t('Entradas','Tickets'):va}</span></a>`}
  for(const k of['sets','musica'])$('l-'+k).innerHTML=D.links[k].map(fila).join('')};
 armar();

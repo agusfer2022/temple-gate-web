@@ -1,0 +1,90 @@
+/* ===== boton de modo: medio disco, como el del booking ===== */
+.tema{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;padding:0;border:0;background:none;color:inherit;font:600 15px Archivo,Arial,sans-serif;cursor:pointer}
+.tema i{flex:none;width:18px;height:18px;border:2px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,#0000 50%);transition:rotate .7s var(--e)}
+[data-tema=light] .tema i{rotate:180deg}
+@media(min-width:801px){.top .tema{min-width:32px;width:32px;min-height:52px;color:#f2f2f0b8}.top .tema:hover{color:#fff}.top .tema span{display:none}.top .tema i{width:16px;height:16px}.marcos,.m-extra{display:none}}
+
+/* ===== modo oscuro: tambien las secciones que eran claras ===== */
+[data-tema=dark] :is(.afiche,.claro,.light,.origen,.llamado){background:#131313;color:#f2f2f0;--ln:#343434}
+[data-tema=dark] .afiche::before{background-image:radial-gradient(circle,#f2f2f026 1.5px,#0000 2px)}
+[data-tema=dark] .afiche::after{background:radial-gradient(60% 70% at 78% 24%,#2b2b2b,#0000),radial-gradient(50% 60% at 12% 88%,#050505,#0000)}
+[data-tema=dark] :is(.afiche,.claro,.light)>.in>.s,[data-tema=dark] :is(.trio,.discos,.kit) .s{color:#b9b9b6}
+[data-tema=dark] :is(.afiche,.claro,.light,.llamado) :focus-visible{outline-color:#fff}
+[data-tema=dark] :is(.light .btn,.light .btn.w,.llamado .btn,.seguir .btn.o){background-color:#f2f2f0;color:#0a0a0a;box-shadow:none;background-image:radial-gradient(circle var(--r) at var(--bx,50%) var(--by,50%),#bcbcba,#bcbcba00)}
+[data-tema=dark] .surcos{stroke:#f2f2f0;opacity:.2}[data-tema=dark] .aro text{fill:#f2f2f0}
+[data-tema=dark] .kit>div{border-color:#f2f2f060}[data-tema=dark] .silla{mix-blend-mode:normal}
+
+/* ===== modo claro: se invierte todo menos las fotos ===== */
+[data-tema=light] body{color-scheme:light;background:#f2f2f0;color:#0a0a0a;--ln:#0a0a0a}
+[data-tema=light] :focus-visible{outline-color:#0a0a0a}
+[data-tema=light] :is(.ph,.promo,.strip,.sonido,.marco) :focus-visible{outline-color:#fff}
+[data-tema=light] :is(.dim,.rueda){background:#e4e4e1}
+[data-tema=light] .s{color:#555553}[data-tema=light] :is(.ph,.promo,.strip,.show,.pista) .s{color:inherit}
+[data-tema=light] :is(.ph,.promo,.strip,.marco,.flo){color:#f2f2f0}
+[data-tema=light] :is(.hero,.lienzo,.foot){background:#f2f2f0}
+[data-tema=light] :is(.cartel svg,.lado,.firma){fill:#0a0a0a}
+[data-tema=light] :is(.lienzo,.con-luz,.foot,.top nav,body.links)>.luces{filter:grayscale(1) invert(1);mix-blend-mode:multiply}
+[data-tema=light] .fade{background:linear-gradient(#f2f2f000,#f2f2f0e0 70%,#f2f2f0)}
+[data-tema=light] .js .borde,[data-tema=light].js .borde{box-shadow:inset 0 0 clamp(40px,6vw,90px) clamp(16px,2.4vw,36px) #f2f2f0}
+[data-tema=light] .halo{opacity:.3}
+[data-tema=light] .top::before{background:#f2f2f0e0}[data-tema=light] .lg{fill:#0a0a0a}[data-tema=light] .burger{color:#0a0a0a}
+[data-tema=light] .set,[data-tema=light] .pista:not(.sonando,:hover){background-color:#fff}
+[data-tema=light] .dura{background:#fff}[data-tema=light] .tapa.c3 .dura{background:#0a0a0a}
+[data-tema=light] .btn:not(.o){background-color:#0a0a0a;color:#f2f2f0;background-image:radial-gradient(circle var(--r) at var(--bx,50%) var(--by,50%),#4a4a4a,#4a4a4a00)}
+[data-tema=light] :is(.ph,.promo,.strip) .btn:not(.o){background-color:#f2f2f0;color:#0a0a0a;background-image:radial-gradient(circle var(--r) at var(--bx,50%) var(--by,50%),#bcbcba,#bcbcba00)}
+[data-tema=light] .btn.o{color:#0a0a0a}[data-tema=light] :is(.gig,.seguir) .btn.o{color:#f2f2f0}
+[data-tema=light] .show{background:#fff}[data-tema=light] .on .show{background:#0a0a0a;color:#f2f2f0}[data-tema=light] .on .show .s{color:#c8c8c6}
+[data-tema=light] :is(.contacto .mail,.foot nav a,.sigue a,.sigue svg,.red){color:#0a0a0a}
+[data-tema=light] :is(.campo input,.campo textarea,.f-abre,.aforo .react-aria-Radio){background:#fff;color:#0a0a0a;border-color:#0a0a0a59}
+[data-tema=light] :is(.campo input,.campo textarea):is(:hover,:focus),[data-tema=light] .f-abre:is(:hover,[aria-expanded=true]),[data-tema=light] .aforo .react-aria-Radio[data-hovered]{border-color:#0a0a0a;background:#fff}
+[data-tema=light] .campo :is(input,textarea)::placeholder,[data-tema=light] .f-abre.vacio{color:#6b6b69}[data-tema=light] .f-abre svg{stroke:#0a0a0a}
+[data-tema=light] .aforo .react-aria-Radio[data-selected]{background:#0a0a0a;color:#f2f2f0;border-color:#0a0a0a}
+[data-tema=light] :is(.f-abre,.aforo .react-aria-Radio)[data-focus-visible]{outline-color:#0a0a0a}
+[data-tema=light] .campo[data-invalid] :is(input,textarea),[data-tema=light] .mal .f-abre{border-color:#b3221b}[data-tema=light] :is(.error,.react-aria-FieldError){color:#b3221b}
+[data-tema=light] :is(.aviso,.nota){color:#454543}[data-tema=light] #reserva .estado{color:#454543}
+[data-tema=light] :is(.globo,.cajon) :focus-visible{outline-color:#fff}
+@media(min-width:801px){[data-tema=light] .top nav>a,[data-tema=light] .top .tema{color:#0a0a0ab8}[data-tema=light] .top nav>a:is(:hover,[aria-current]),[data-tema=light] .top .tema:hover{color:#0a0a0a}[data-tema=light] .top nav .lang{color:#0a0a0a99}[data-tema=light] .top nav .lang[aria-pressed=true]{color:#0a0a0a}[data-tema=light] .top nav>a.btn{color:#f2f2f0;background-color:#0a0a0a}
+ [data-tema=light] .foco{background:linear-gradient(90deg,#0000,#0a0a0a 25%,#0a0a0a 75%,#0000)}}
+/* pagina de links */
+[data-tema=light] .tapa-l h1{fill:#0a0a0a}[data-tema=light] .redes-l a,[data-tema=light] .lk:not(.sonando){background:#fff;color:#0a0a0a}[data-tema=light] .lk:not(.sonando) small{color:#555553}
+[data-tema=light] .lk.sonando{background:#0a0a0a;color:#f2f2f0}[data-tema=light] .lk.sonando small{color:#c8c8c6}[data-tema=light] .lk.sonando::after{background:#fff}
+[data-tema=light] .fecha-l{background:#0a0a0a;color:#f2f2f0}[data-tema=light] .fecha-l small{color:#c8c8c6}[data-tema=light] .fecha-l .d{background:#fff;color:#0a0a0a;border-color:#0a0a0a}
+[data-tema=light] .promo-l{color:#555553}[data-tema=light] .promo-l a{color:#0a0a0a}[data-tema=light] .idioma button{color:#0a0a0a99}[data-tema=light] .idioma :is([aria-pressed=true],.tema){color:#0a0a0a}
+@media(hover:hover){[data-tema=light] .redes-l a:hover,[data-tema=light] .lk:not(.sonando):hover{background:#dededb}[data-tema=light] .fecha-l:hover{background:#262626}}
+
+/* ===== menu del celular: la puerta del templo ===== */
+@media(max-width:800px){
+ .top nav{--mf:#080808;--mt:#f2f2f0;align-items:center;gap:0;padding:calc(54px + 34px) 0 calc(20px + env(safe-area-inset-bottom));color:var(--mt)}
+ [data-tema=light] .top nav{--mf:#f2f2f0;--mt:#0a0a0a}
+ .top nav::before,.top nav::after{background:var(--mf)}
+ [data-tema=light] .top nav.open .luces{opacity:.9}
+ /* marcos uno dentro del otro: dos pilares y un dintel, se abren desde la rendija de luz del medio */
+ .marcos{position:absolute;z-index:1;inset:54px 0 0;pointer-events:none}
+ .marcos i{position:absolute;inset:calc(6px + var(--k)*7px) calc(6px + var(--k)*7px) -4px;border:solid var(--mt);border-width:calc(3.5px - var(--k)*.7px);opacity:0;transform:scaleX(0);transition:transform .3s ease-in,opacity .2s}
+ .marcos b{position:absolute;inset:27px 27px 0;background:linear-gradient(90deg,#0000,var(--mt) 50%,#0000);opacity:0;transform:scaleX(0);transition:opacity .2s}
+ .open .marcos i{opacity:calc(1 - var(--k)*.24);transform:none;transition:transform 1s var(--e) calc(.42s + (3 - var(--k))*.09s),opacity .2s calc(.42s + (3 - var(--k))*.09s)}
+ .open .marcos b{animation:rendija 1.3s var(--e) .36s both}@keyframes rendija{0%{opacity:0;transform:scaleX(.004)}22%{opacity:1;transform:scaleX(.012)}45%{opacity:.5}100%{opacity:.07;transform:none}}
+ .top nav>a,.top nav>a.btn{color:var(--mt);text-transform:uppercase;font-weight:860;line-height:1.2;letter-spacing:-.02em;padding:0 .34em}
+ .top nav .l{font-stretch:108%}
+ .top nav a[aria-current]::before{display:none}
+ /* la pagina actual queda entre los pilares, igual que el cursor */
+ .top nav>a::after{content:"";position:absolute;inset:.12em 0;border:solid var(--mt);border-width:0 3px;-webkit-mask:none;opacity:0;transform:scaleX(1.25);transition:opacity .25s,transform .5s var(--e)}
+ .top nav.open>a:is([aria-current],:active,:focus-visible)::after{opacity:1;transform:none}.top nav.open>a[aria-current]::after{transition-delay:.95s}
+ .top nav>a:not(.btn):focus-visible{outline:0}
+ .top nav>a.btn,[data-tema=light] .top nav>a.btn{order:0;width:calc(100% - 92px);max-width:420px;margin-top:14px;height:auto;min-height:58px;padding:0;display:grid;place-items:center;border-radius:0;font-size:22px;letter-spacing:0;background:var(--mt);color:var(--mf);clip-path:inset(0 50%);transition:clip-path .3s}
+ .top nav.open>a.btn{clip-path:inset(0);transition:clip-path .9s var(--e) .75s}.top nav>a.btn::after{display:none}
+ .m-extra{position:relative;z-index:2;width:calc(100% - 92px);max-width:420px;margin-top:auto;opacity:0;translate:0 14px;transition:opacity .2s,translate .2s}.open .m-extra{opacity:1;translate:none;transition:opacity .6s .95s,translate .8s var(--e) .95s}
+ .top nav .m-extra a{font-size:16px;line-height:1.25;color:var(--mt)}
+ .top nav .m-gig{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--mt) 35%,#0000);font-weight:500}.m-gig>b{font-size:34px;font-weight:860;line-height:.9;text-align:center}.m-gig>b small{display:block;font-size:13px;font-weight:750;text-transform:uppercase;line-height:1.2}.m-gig span strong{display:block;font-size:18px;font-weight:780}
+ .m-red{display:flex;justify-content:space-between;border-top:1px solid color-mix(in srgb,var(--mt) 35%,#0000);margin:0 0 2px;padding-top:4px}.top nav .m-red a{display:grid;place-items:center;width:48px;height:48px}.m-red svg{fill:currentColor}
+ .top nav .idi{width:calc(100% - 92px);max-width:420px;margin:0;gap:4px;align-items:center;opacity:0;transition:opacity .2s}.top nav.open .idi{opacity:1;transition:opacity .6s 1.05s}
+ .top nav .idi .lang{color:var(--mt);width:44px;font-size:17px;margin:0}.top nav .idi .lang:first-child{margin-left:-8px}.top nav .idi .tema{margin-left:auto;color:var(--mt);font-size:16px}
+}
+@media(max-width:800px) and (max-height:480px){.m-extra{display:none}.top nav{padding-top:76px}.top nav>a.btn{min-height:46px;margin-top:4px}.top nav .idi{margin-top:auto}}
+@media(max-width:800px) and (prefers-reduced-motion:reduce){.marcos i,.marcos b,.top nav *,.top nav::before,.top nav::after{transition-duration:.01s!important;transition-delay:0s!important;animation-duration:.01s!important;animation-delay:0s!important}}
+@media(max-width:800px){.top nav>a:first-of-type{margin-top:auto}}
+[data-tema=light] .flo{color:#0a0a0a}[data-tema=light] :is(.globo,.cajon) :is(.nota,.aviso){color:#c8c8c6}
+/* en el celular, GATE pasa por delante de las remeras: se invierte segun lo que tiene atras */
+[data-tema=light] .cartel .frente{fill:#f2f2f0;mix-blend-mode:difference}
+[data-tema=light] .cartel{z-index:auto}
+@media(max-width:800px),(max-aspect-ratio:1/1){[data-tema=light] .duo:not(.brillo){-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}[data-tema=light] .fade{top:70%}}
