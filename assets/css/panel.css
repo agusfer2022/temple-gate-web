@@ -49,3 +49,7 @@ dialog{border:0;padding:0;color:inherit;background:#111}dialog::backdrop{backgro
 .copia{display:grid;gap:10px;margin-top:18px}.copia input{font-size:15px}
 .gira::before{content:"";width:18px;height:18px;border:2.5px solid currentColor;border-right-color:#0000;border-radius:50%;animation:g .8s linear infinite}@keyframes g{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grupo{margin-top:40px;padding-top:22px;border-top:1px solid var(--li)}.grupo h2{margin:0 0 4px}.grupo>p{color:#c8c8c6}.grupo .puertas{margin-top:16px}.grupo .mas{margin-top:4px}
+.ve-en{margin-top:12px;color:#c8c8c6}.ve-en b{color:#0a0a0a;background:#f2f2f0;padding:2px 8px;font-weight:700;white-space:nowrap}
+@media(min-width:720px){.puertas{grid-template-columns:repeat(3,1fr)}.puertas.una{grid-template-columns:1fr}.puertas.una button{min-height:104px}.puertas b{font-size:22px}}
+.lista{grid-auto-rows:1fr}
