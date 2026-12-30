@@ -10,3 +10,6 @@ Antes de pasarlo al dominio real: quitar la etiqueta `robots` de cada página y 
 
 ## Banner de promo y "Lo último"
 Se cambian en `assets/js/datos.js`: `promo` (se ve el primero de la lista que siga vigente) y `ultimo` (qué set o audio mostrar, y en qué orden).
+
+## Música del sitio
+Subir un MP3 corto (1 o 2 minutos, con permiso) a `assets/audio` y poner su nombre en `sonido` dentro de `assets/js/datos.js`. Aparecen solos el botón de música y la pregunta al entrar. Sin archivo, el sitio funciona igual, sin música.

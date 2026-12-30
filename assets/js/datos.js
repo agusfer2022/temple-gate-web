@@ -11,6 +11,9 @@ const DATOS={
   2024:['Metropolitano, Rosario, con Miss Monique','Metropolitano, Rosario, con Mathame','Garden Rituals, Posadas','JET Sunset, Buenos Aires, con Yulia Niko','Go for More, Córdoba, con 8Kays','La Biblioteca, Buenos Aires','Basia, Bariloche','Mandarine Park, con Miss Monique','Das Leben, Rosario','Mode, Miami','The Hall, Miami','The Bow, con Einmusik','Koi Club, Mendoza, con Mahmut Orhan','Bower, OldSkull Park'],
   2023:['The Bow, Año Nuevo, con Guy Mantzur','Be Alive, Punta del Este','The Bow, con Agents of Time']
  },
+ // MÚSICA DEL SITIO: subí un MP3 de 1 o 2 minutos a assets/audio y poné acá su nombre, por ejemplo 'set.mp3'.
+ // Vacío = sin botón de música y sin la pregunta al entrar.
+ sonido:{archivo:''},
  // BANNER DE PROMO en el inicio: se muestra el primero de la lista que siga vigente.
  // fecha: el día de un show de la lista de arriba; toma sus datos solo y se va cuando pasa.
  // Para otra cosa (disco, set): titulo, texto, botón y link. "hasta": último día que se muestra; vacío = siempre.

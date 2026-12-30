@@ -21,7 +21,7 @@ let suena=null;
 const setDe=c=>DATOS.sets[c.dataset.s],tarjeta=(s,i)=>`<article class="set" data-s="${i}">${tapa(s)}<div class="tx">${texto(s)}</div></article>`;
 const pista=a=>`<a class="pista" href="${a.link}"><span class="play"></span><span><h3>${a.titulo}</h3><span class="s">${t(a.es,a.en)}</span></span></a>`;
 // Cada set se reproduce en su propia tarjeta; al tocar otro, el anterior se cierra
-const tocar=c=>{if(suena){suena.classList.remove('suena');suena.firstChild.outerHTML=tapa(setDe(suena))}
+const tocar=c=>{window.TGsonido?.pausa();if(suena){suena.classList.remove('suena');suena.firstChild.outerHTML=tapa(setDe(suena))}
  suena=c;const s=setDe(c);c.classList.add('suena');c.firstChild.outerHTML=`<div class="tapa"><iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&rel=0" title="${nom(s)}, ${s.lugar}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
  window.TGfotos?.();c.scrollIntoView({block:'nearest',behavior:calmo?'auto':'smooth'})};
 const draw=()=>{
@@ -32,7 +32,7 @@ const draw=()=>{
  const falta=f=>{const n=Math.round((new Date(f.dia+'T12:00')-new Date(hoy+'T12:00'))/864e5);return n==0?t('Es hoy','Today'):n==1?t('Es mañana','Tomorrow'):t('Faltan '+n+' días','In '+n+' days')};
  put('gigs',()=>prox.map(f=>{const x=dm(f.dia);return`<article class="gig"><div class="d"><b>${x.a}</b><i>${x.m}</i><small>${x.y}</small></div><div class="q"><span class="falta">${falta(f)}</span><h3>${f.lugar}</h3><p>${f.ciudad}</p>${f.con?`<p class="s">${con(f.con)}</p>`:''}</div><div class="act">${f.entradas?`<a class="btn w" href="${f.entradas}">${t('Entradas','Tickets')}</a>`:''}<a class="btn o" download="temple-gate-${f.dia}.ics" href="${ics(f)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3v5M15.5 3v5M12 12.8v5M9.5 15.3h5"/></svg>${t('Agendar','Add to calendar')}</a></div></article>`}).join('')||`<p>${t('No hay fechas anunciadas por ahora.','No dates announced right now.')} <a href="booking.html">${t('Llevalos a tu ciudad','Bring them to your city')}</a></p>`);
  const h={...DATOS.historial};DATOS.fechas.filter(f=>f.dia<hoy).forEach(f=>{const y=f.dia.slice(0,4);h[y]=[f.lugar+', '+f.ciudad+(f.con?', con '+f.con:''),...(h[y]||[])]});
- const ys=Object.keys(h).sort().reverse(),yr=a=>a.map(y=>`<div class="anio"><h3>${y}</h3><div class="shows" tabindex="0" role="group" aria-label="${y}">${h[y].map(s=>{const[a,c]=s.split(/, con /),[l,...z]=a.split(', ');return`<article class="show"><h4>${l}</h4>${z.length?`<p>${swap(z.join(', '))}</p>`:''}${c?`<p class="s">${con(c)}</p>`:''}</article>`}).join('')}</div></div>`).join('');put('past',()=>yr(ys.slice(0,2)));put('past2',()=>yr(ys.slice(2)));
+ const ys=Object.keys(h).sort().reverse(),yr=a=>a.map(y=>`<div class="anio"><h3>${y}</h3><div class="shows" tabindex="0" role="group" aria-label="${y}">${h[y].map(s=>{const[a,c]=s.split(/, con /),[l,...z]=a.split(', ');return`<article class="show"><h4>${l}</h4>${z.length?`<p>${swap(z.join(', '))}</p>`:''}${c?`<p class="s">${con(c)}</p>`:''}</article>`}).join('')}</div></div>`).join('');put('past',()=>yr(ys));
  put('rels',()=>DATOS.musica.map((r,i)=>`<a class="disco" href="${r.link}"><span class="cara c${i%4}"><h3>${r.titulo}</h3></span><span class="s">${t(r.es,r.en)}</span><u>${t('Escuchar en ','Listen on ')+r.boton}</u></a>`).join(''));
  put('audio',()=>DATOS.audio.map(pista).join(''));
  put('promo',()=>{for(const p of DATOS.promo){const f=p.fecha&&prox.find(f=>f.dia==p.fecha);if(p.fecha?!f:!p.titulo||p.hasta&&p.hasta<hoy)continue;const x=f&&dm(f.dia);
@@ -100,6 +100,22 @@ if(ct&&!calmo){let x=.8,y=.3,tx=x,ty=y,px=0,py=0,raton=0,id=0;const he=ct.parent
   x+=(tx-x)*.07;y+=(ty-y)*.07;px+=((.5-x)*2-px)*.1;py+=((.5-y)*2-py)*.1;
   he.style.setProperty('--x',(x*100).toFixed(1)+'%');he.style.setProperty('--y',(y*100).toFixed(1)+'%');he.style.setProperty('--px',px.toFixed(3));he.style.setProperty('--py',py.toFixed(3))};
  new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting)id=requestAnimationFrame(mover)}).observe(he)}
+// Portada: al bajar, la foto se achica hasta quedar como un cuadro y el nombre entra por los costados
+const tramo=document.querySelector('.tramo');
+if(tramo&&!calmo){const he=tramo.firstElementChild;let q=-1;
+ const f=()=>{const n=Math.min(1,Math.max(0,scrollY/(innerHeight*1.05)));if(n==q)return;q=n;he.style.setProperty('--q',(n*n*(3-2*n)).toFixed(4));he.classList.toggle('cuadro',n>.35)};
+ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+// Historial: el año queda fijo y sus numeros giran; el año que miras se enciende
+if($('rueda')&&$('past')){const ru=$('rueda');ru.innerHTML='<span><i>'+[0,1,2,3,4,5,6,7,8,9].join('</i><i>')+'</i></span>';ru.innerHTML=ru.innerHTML.repeat(4);
+ let act='';const f=()=>{const gs=[...$('past').children],y=innerHeight*(chico.matches?.42:.5);let g=gs[0];for(const e of gs)if(e.getBoundingClientRect().top<y)g=e;
+  gs.forEach(e=>e.classList.toggle('on',e==g));const a=g?.querySelector('h3').textContent.trim().slice(-4);if(a&&a!=act){act=a;[...ru.children].forEach((c,i)=>c.style.setProperty('--d',a[i]))}};
+ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',f));f()}
+// Bajada suave con la rueda, solo en computadora
+if(!calmo&&matchMedia('(hover:hover) and (pointer:fine)').matches){let meta=0,y=0,id=0,t0=0,ult=-1;
+ const paso=n=>{const dt=Math.min(50,n-t0||16);t0=n;if(ult>=0&&Math.abs(scrollY-ult)>2){id=0;ult=-1;return}
+  y+=(meta-y)*(1-Math.exp(-dt/115));const fin=Math.abs(meta-y)<.6;scrollTo({top:fin?meta:y,behavior:'instant'});ult=scrollY;if(fin){id=0;ult=-1}else id=requestAnimationFrame(paso)};
+ addEventListener('wheel',e=>{if(e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest?.('textarea,select')||document.documentElement.classList.contains('entrar')||document.body.style.overflow=='hidden')return;
+  e.preventDefault();if(!id){y=meta=scrollY;ult=-1}meta=Math.min(document.documentElement.scrollHeight-innerHeight,Math.max(0,meta+e.deltaY*(e.deltaMode==1?32:e.deltaMode==2?innerHeight*.9:1)));if(!id){t0=performance.now();id=requestAnimationFrame(paso)}},{passive:false})}
 // Desenfoque momentaneo: aparece con el scroll rapido y se va solo al frenar.
 if(!calmo){
  const DESDE=1.1,TOPE=4.5,FUERZA=innerWidth<800?3:5;  // velocidad en px por milisegundo; fuerza en px
