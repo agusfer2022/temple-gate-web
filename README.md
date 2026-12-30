@@ -23,3 +23,7 @@ Está hecho con React y vive en `formulario/formulario.jsx`. El sitio usa el arc
 ## Música sin cortes
 
 `assets/js/pasar.js` cambia el contenido sin recargar la página, así el reproductor sigue sonando. En `site.js` y `animar.js` los oyentes globales se agregan con `oye(...)`, que los suelta solos al cambiar de página.
+
+## Página de links
+
+`links.html` reemplaza al Linktree. El orden se cambia en `links`, dentro de `assets/js/datos.js`; los títulos, fotos y links salen de las mismas listas del sitio, así se cargan una sola vez.

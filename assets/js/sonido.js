@@ -11,7 +11,7 @@ if(lista.length){
  const pl=b.querySelector('.pl'),sig=b.querySelector('.sig'),tit=b.querySelector('.tit b'),sub=b.querySelector('small'),img=b.querySelector('img');
  let on=false,carga=false,fallo=false,latido=0,n=(+mem('tg-idx')||0)%lista.length,saltar=+mem('tg-seg')||0,empezo=!!saltar;
  let w,listo,marco,quiere=false,avisar=null,cargado=-1,ult=0;
- const pintar=()=>{const a=lista[n],i=DATOS.pistas.indexOf(a);b.classList.toggle('on',on);b.classList.toggle('carga',carga);b.setAttribute('aria-label',tt('Música','Music'));pl.setAttribute('aria-pressed',on);pl.setAttribute('aria-label',(on?tt('Pausar: ','Pause: '):tt('Reproducir: ','Play: '))+a.titulo);sig.setAttribute('aria-label',tt('Siguiente set','Next set'));
+ const pintar=()=>{const a=lista[n],i=DATOS.pistas.indexOf(a);b.classList.toggle('on',on);b.classList.toggle('carga',carga);b.classList.toggle('uso',empezo||fallo);b.setAttribute('aria-label',tt('Música','Music'));pl.setAttribute('aria-pressed',on);pl.setAttribute('aria-label',(on?tt('Pausar: ','Pause: '):tt('Reproducir: ','Play: '))+a.titulo);sig.setAttribute('aria-label',tt('Siguiente set','Next set'));
   tit.firstChild.textContent=a.titulo;sub.textContent=fallo?tt('No se pudo cargar. Tocá para reintentar','Could not load. Tap to retry'):carga?tt('Cargando','Loading'):on||empezo?tt(a.es,a.en):tt('Escuchá mientras mirás','Listen while you browse');
   const x=tit.firstChild.offsetWidth-tit.clientWidth;tit.classList.toggle('corre',on&&x>4);tit.style.setProperty('--mx',-x-8+'px');
   document.querySelectorAll('[data-a]').forEach(c=>{const yo=+c.dataset.a==i;c.classList.toggle('sonando',yo&&on);c.classList.toggle('carga',yo&&carga);if(!yo)c.style.setProperty('--p',0);c.querySelector('button').setAttribute('aria-pressed',yo&&on)});

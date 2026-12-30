@@ -7,7 +7,7 @@ if(window.gsap&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMe
  const TOCA='a,button,summary,label,[role=button],[data-a],[data-s] .tapa',R={w:20,h:26};
  let mx=0,my=0,x=0,y=0,w=0,h=R.h,giro=0,vivo=false,obj=null,modo='',apretado=false;
  const cartel=e=>{
-  if(e.closest('.pista'))return'';
+  if(e.closest('.pista,.lk'))return'';
   const c=e.closest('[data-a]');if(c)return c.matches('.sonando')?t('Pausa','Pause'):t('Escuchar','Play');
   if(e.closest('.set'))return e.closest('.tapa')?t('Ver set','Watch set'):'';
   if(e.closest('.disco'))return e.closest('[data-sp]')?t('Escuchar','Listen'):t('Abrir','Open');

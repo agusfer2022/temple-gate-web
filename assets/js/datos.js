@@ -11,9 +11,6 @@ const DATOS={
   2024:['Metropolitano, Rosario, con Miss Monique','La Costa Festival, Quilmes','JET x Be Alive, Buenos Aires','Teatrino, Salta, con WhoMadeWho','Almas, Paraná','Metropolitano, Rosario, con Mathame','Garden Rituals, Posadas','JET Sunset, Buenos Aires, con Yulia Niko','Go for More, Córdoba, con 8Kays','La Biblioteca, Buenos Aires','Basia, Bariloche','Mandarine Park, con Miss Monique','Das Leben, Rosario','Mode, Miami','The Hall, Miami','The Bow, con Einmusik','Koi Club, Mendoza, con Mahmut Orhan','Bower, OldSkull Park'],
   2023:['The Bow, Año Nuevo, con Guy Mantzur','Be Alive, Punta del Este','The Bow, con Agents of Time']
  },
- // MÚSICA DEL SITIO: subí un MP3 de 1 o 2 minutos a assets/audio y poné acá su nombre, por ejemplo 'set.mp3'.
- // Vacío = sin botón de música y sin la pregunta al entrar.
- 
  // BANNER DE PROMO en el inicio: se muestra el primero de la lista que siga vigente.
  // fecha: el día de un show de la lista de arriba; toma sus datos solo y se va cuando pasa.
  // Para otra cosa (disco, set): titulo, texto, botón y link. "hasta": último día que se muestra; vacío = siempre.
@@ -23,6 +20,12 @@ const DATOS={
  ],
  // LO ÚLTIMO en el inicio, del más nuevo al más viejo. set:N o audio:N es la posición en las listas de abajo (la primera es 0)
  ultimo:[{audio:0},{set:0},{audio:1}],
+ // PÁGINA DE LINKS (links.html), en este orden. set:N, audio:N o musica:N es la posición en las listas de abajo (la primera es 0).
+ // gratis:true agrega "Descarga gratis". Para un link suelto: titulo, es, en, foto y link.
+ links:{
+  sets:[{audio:0},{set:0},{audio:1},{set:1},{set:2},{set:3},{audio:2}],
+  musica:[{musica:0},{musica:1},{musica:2,gratis:true},{musica:3,gratis:true}]
+ },
  // "yt": lo que va después de v= en el link de YouTube. "foto": archivo en assets/img
  sets:[
   {yt:'hbY6bHFj4MQ',foto:'aot.webp',lugar:'Metropolitano, Rosario',con:'Agents of Time',cuando:'2025',dura:'1 h 51'},
@@ -34,18 +37,18 @@ const DATOS={
   {yt:'9DcWqotpsj0',foto:'molosh.webp',lugar:'The Bow, Buenos Aires',con:'Dmitry Molosh',cuando:'2022',dura:'3 h 30'}
  ],
  audio:[
-  {titulo:'Autódromo de Rosario',es:'Con ARTBAT, enero de 2026',en:'With ARTBAT, January 2026',sc:'https://soundcloud.com/templegate/temple-gate-live-autodromo-rosario-lado-b-w-artbat'},
-  {titulo:'Resistance, Ultra Buenos Aires',es:'Abril de 2025',en:'April 2025',sc:'https://soundcloud.com/templegate/ultra-music-festival'},
-  {titulo:'Morro de São Paulo',es:'Con Hernán Cattaneo, enero de 2023',en:'With Hernán Cattaneo, January 2023',sc:'https://soundcloud.com/templegate/temple-gate-warm-hernan-cattaneo-brazil'},
+  {titulo:'Autódromo de Rosario',foto:'t-autodromo.webp',es:'Con ARTBAT, enero de 2026',en:'With ARTBAT, January 2026',sc:'https://soundcloud.com/templegate/temple-gate-live-autodromo-rosario-lado-b-w-artbat'},
+  {titulo:'Resistance, Ultra Buenos Aires',foto:'t-resistance.webp',es:'Abril de 2025',en:'April 2025',sc:'https://soundcloud.com/templegate/ultra-music-festival'},
+  {titulo:'Morro de São Paulo',foto:'t-morro.webp',es:'Con Hernán Cattaneo, enero de 2023',en:'With Hernán Cattaneo, January 2023',sc:'https://soundcloud.com/templegate/temple-gate-warm-hernan-cattaneo-brazil'},
   {titulo:'Primitive 24, Mendoza',es:'Con Giorgia Angiuli, noviembre de 2023',en:'With Giorgia Angiuli, November 2023',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-101123-mendoza-w-giorgia-angiuli'},
   {titulo:'Primitive 22, RUNA',es:'Buenos Aires, abril de 2023',en:'Buenos Aires, April 2023',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-22-live-runa'},
   {titulo:'Mandarine Tent',es:'Con Nicolas Rada y Marcelo Vasami, octubre de 2021',en:'With Nicolas Rada and Marcelo Vasami, October 2021',sc:'https://soundcloud.com/templegate/temple-gate-pres-primitive-live-02102021-mandarine-tent-by-the-bow'}
  ],
  musica:[
-  {titulo:'Pure Distance EP',es:'Warung Recordings, 2025. Con remix de Zankee Gulati',en:'Warung Recordings, 2025. With a Zankee Gulati remix',boton:'Spotify',sp:'artist/7je5H8RIDzvzzJrpFsU6Cc',link:'https://www.beatport.com/release/pure-distance-ep/5095514'},
-  {titulo:'Shimmer EP',es:'The Soundgarden',en:'The Soundgarden',boton:'Spotify',sp:'album/0oEjgYQ3pzJQwFyOil9bGB',link:'https://open.spotify.com/album/0oEjgYQ3pzJQwFyOil9bGB'},
-  {titulo:'The Greatest',es:'Billie Eilish, remix no oficial con Maezbi',en:'Billie Eilish, unofficial remix with Maezbi',boton:'SoundCloud',link:'https://on.soundcloud.com/NiUfjh5FE69xZxm15m'},
-  {titulo:'No Time To Die',es:'Billie Eilish, remix no oficial',en:'Billie Eilish, unofficial remix',sc:'https://soundcloud.com/templegate/billie-eilish-no-time-to-die-temple-gate-unofficial-remixfree-download',link:'https://hypeddit.com/billieeilish/no-time-to-die-temple-gate-remix'}
+  {titulo:'Pure Distance EP',foto:'silla.webp',es:'Warung Recordings, 2025. Con remix de Zankee Gulati',en:'Warung Recordings, 2025. With a Zankee Gulati remix',boton:'Spotify',sp:'artist/7je5H8RIDzvzzJrpFsU6Cc',link:'https://www.beatport.com/release/pure-distance-ep/5095514'},
+  {titulo:'Shimmer EP',foto:'retrato.webp',es:'The Soundgarden',en:'The Soundgarden',boton:'Spotify',sp:'album/0oEjgYQ3pzJQwFyOil9bGB',link:'https://open.spotify.com/album/0oEjgYQ3pzJQwFyOil9bGB'},
+  {titulo:'The Greatest',foto:'t-greatest.webp',es:'Billie Eilish, remix no oficial con Maezbi',en:'Billie Eilish, unofficial remix with Maezbi',boton:'SoundCloud',link:'https://on.soundcloud.com/NiUfjh5FE69xZxm15m'},
+  {titulo:'No Time To Die',foto:'t-notime.webp',es:'Billie Eilish, remix no oficial',en:'Billie Eilish, unofficial remix',sc:'https://soundcloud.com/templegate/billie-eilish-no-time-to-die-temple-gate-unofficial-remixfree-download',link:'https://hypeddit.com/billieeilish/no-time-to-die-temple-gate-remix'}
  ],
  apoyo:[
   {yt:'1FTJx7epcig',foto:'cattaneo.webp',quien:'Hernán Cattaneo',es:'Tocando su remix de "The Greatest", en Buenos Aires',en:'Playing their "The Greatest" remix in Buenos Aires'},
