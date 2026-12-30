@@ -533,3 +533,4 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}input[type=date]::
 @media(max-width:800px){.mini .ecu{display:none}.sonido.mini{width:196px}}
 @media(hover:hover){.sonando.pista .s,.pista:hover .s{color:#c8c8c6}}
 .js .trio a.ve>:is(h3,p){opacity:1;transform:none}.js .trio a.fin>:is(h3,p){transition:none}
+html,body{overflow-x:clip}main>section,.foot{overflow-x:clip}
