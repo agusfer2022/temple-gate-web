@@ -562,8 +562,9 @@ html,body{overflow-x:clip}main>section,.foot{overflow-x:clip}
 @media(max-width:800px){#reserva{min-height:760px}.aforo>div{grid-template-columns:1fr 1fr}.f-cal td>div{width:100%;height:48px}}
 @media(prefers-reduced-motion:reduce){.globo,.velo,.cajon{transition:none}}
 /* contacto: aro mas bajo y texto centrado adentro */
-.llamado{height:min(70vw,980px)}.aro{top:clamp(70px,8vw,130px)}.centro{top:clamp(300px,32vw,480px)}.llamado .centro .btn{margin:0}
-@media(max-width:800px){.llamado{height:calc(75vw + 330px)}.aro{top:96px}.centro{top:calc(96px + 75vw);translate:-50% -50%}}
+/* Medio disco: el centro del aro cae justo en el borde de abajo, y el texto va centrado en la mitad que se ve */
+.llamado{--d:clamp(900px,94vw,1240px);--aire:clamp(56px,6vw,96px);height:calc(var(--aire) + var(--d)/2);min-height:0}.aro{width:var(--d);top:var(--aire)}.centro{top:auto;bottom:calc(var(--d)*.128);translate:-50% 50%}.llamado .centro .btn{margin:0}
+@media(max-width:800px){.llamado{--d:clamp(700px,190vw,900px);--aire:44px;height:calc(var(--aire) + var(--d)/2)}.aro{width:var(--d);top:var(--aire)}.centro{top:auto;bottom:calc(var(--d)*.138);width:min(84vw,300px)}}
 /* ===== pasar de pagina sin recargar ===== */
 main,.foot{transition:opacity .35s}.pasando :is(main,.foot){opacity:0;transition:opacity .22s}main:focus{outline:none}.ya-entro .top .lg g{animation:none}
 /* ===== agendar ===== */
@@ -571,3 +572,4 @@ main,.foot{transition:opacity .35s}.pasando :is(main,.foot){opacity:0;transition
 .agenda a{display:flex;align-items:center;min-height:50px;padding:0 18px;color:#f2f2f0;font-weight:600;font-size:16px;text-decoration:none}.agenda a+a{border-top:1px solid #ffffff1f}.agenda a:is(:hover,:focus-visible){background:#2b2b2b}
 .gig .act>*{flex:1}.seguir:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:26px}.seguir p{font-size:17px;max-width:46ch}.seguir .btn{gap:10px}
 .seguir .btn.o{background:#0a0a0a;border-color:#0a0a0a;color:#f2f2f0}
+@media(max-width:800px){.centro h2{max-width:7.9em}}
