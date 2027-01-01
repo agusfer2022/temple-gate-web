@@ -12,7 +12,7 @@ window.TGimg=f=>`src="${/^https:/.test(f||'')?f:'assets/img/'+(f||'icon.png')}" 
 const FONDO={cabezas:'.c0::before,.tapa.c1::before',silla:'.c2::before,.tapa.c3::before',pista:'.promo::before'};
 const buena=u=>typeof u=='string'&&u.startsWith(B.url+'/storage/v1/object/public/fotos/')&&/^[\w./:-]+$/.test(u)?u:'';
 window.TGfotosFijas=(f=DATOS.fotos||{})=>{
- document.querySelectorAll('img[data-fija],img[src^="assets/img/"]').forEach(e=>{const k=e.dataset.fija||e.getAttribute('src').match(/^assets\/img\/(duo|cabezas|silla|cabina|azul|sala-roja)\.webp$/)?.[1];if(!k)return;const o='assets/img/'+k+'.webp',n=buena(f[k])||o;e.dataset.fija=k;if(e.getAttribute('src')==n)return;
+ document.querySelectorAll('img[data-fija],img[src^="assets/img/"]').forEach(e=>{const k=e.dataset.fija||e.getAttribute('src').match(/^assets\/img\/(duo|cabezas|silla|cabina|azul|sala-roja|enc-escuchar|enc-duo|enc-booking)\.webp$/)?.[1];if(!k)return;const o='assets/img/'+k+'.webp',n=buena(f[k])||o;e.dataset.fija=k;if(e.getAttribute('src')==n)return;
   if(n!=o){e.crossOrigin='anonymous';e.onerror=()=>{e.onerror=null;e.src=o}}e.src=n});
  let s=document.getElementById('tg-fotos');const c=Object.entries(FONDO).filter(([k])=>buena(f[k])).map(([k,q])=>`${q}{background-image:url("${f[k]}")!important}`).join('');if(c||s){s||=document.head.appendChild(Object.assign(document.createElement('style'),{id:'tg-fotos'}));s.textContent=c}};
 const guardado=ver?null:leer('tg-publicado');

@@ -6,7 +6,7 @@ Propuesta no oficial para templegatemusic.com. Sitio estático, sin compilación
 - **Textos de cada página:** en su archivo `.html`. La versión en inglés está en el atributo `data-en`.
 - **Estilo:** `assets/css/site.css`.
 
-Antes de pasarlo al dominio real: quitar la etiqueta `robots` de cada página y el aviso del pie, y confirmar permiso de las fotos.
+Para pasarlo al dominio real: `node dominio.mjs ../para-subir` arma la copia lista (Google habilitado, direcciones reales, sitemap y sin el aviso del pie). Antes, confirmar permiso de las fotos.
 
 ## Panel
 
@@ -29,6 +29,10 @@ Se cambian en `assets/js/datos.js`: `promo` (se ve el primero de la lista que si
 
 El reproductor flotante y los audios suenan desde SoundCloud. La lista es `audio` en `assets/js/datos.js`: `sc` lleva el link completo del set (el que empieza con soundcloud.com/templegate). El primero de la lista es el que aparece en el reproductor.
 
+
+## Consultas y visitas
+
+El formulario guarda cada consulta en la base y el equipo la ve en el panel, en "Consultas de booking". Todavía no manda aviso por mail. `assets/js/contar.js` suma visitas por día, sin cookies ni datos de las personas.
 
 ## Formulario de booking
 

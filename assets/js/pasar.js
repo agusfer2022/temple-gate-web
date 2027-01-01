@@ -1,7 +1,7 @@
 // Pasar de pagina sin recargar: se cambia el contenido y el reproductor flotante queda intacto, asi la musica no se corta.
 // Si algo falla, el enlace funciona como siempre. Los scripts de FIJOS corren una sola vez; los demas, en cada pagina.
 {
-const FIJOS=/(gsap|ScrollTrigger|lottie_light)\.min\.js|(datos|sonido|cursor|pasar|tema|contenido)\.js/,raiz=document.documentElement;
+const FIJOS=/(gsap|ScrollTrigger|lottie_light)\.min\.js|(datos|sonido|cursor|pasar|tema|contenido|contar)\.js/,raiz=document.documentElement;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,espera=ms=>new Promise(r=>setTimeout(r,ms));
 const limpia=u=>{u=new URL(u,location.href);return u.origin+u.pathname.replace(/index\.html$/,'')};
 const guardadas=new Map(),traer=u=>{const k=limpia(u);if(!guardadas.has(k)){const p=fetch(k).then(r=>{if(!r.ok)throw Error(r.status);return r.text()});p.catch(()=>guardadas.delete(k));guardadas.set(k,p)}return guardadas.get(k)};

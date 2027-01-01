@@ -612,3 +612,8 @@ main,.foot{transition:opacity .35s}.pasando :is(main,.foot){opacity:0;transition
 .cinta{display:block;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis}.cinta>span{display:inline}
 .corre{text-overflow:clip!important;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 22px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 22px),#0000)}
 @media(prefers-reduced-motion:no-preference){:is(.tit,.c-hoy,.cola li.actual) .corre>span,.cola li button:is(:hover,:focus-visible) .corre>span{display:inline-block;padding-right:44px;animation:cinta var(--d) linear 1.6s infinite}:is(.tit,.c-hoy,.cola li.actual) .corre>span::after,.cola li button:is(:hover,:focus-visible) .corre>span::after{content:attr(data-t);position:absolute;left:100%;top:0}.corre>span{position:relative}}@keyframes cinta{to{transform:translateX(calc(var(--w)*-1 - 44px))}}
+
+/* consulta enviada */
+.trampa{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.enviada h2{font-size:clamp(38px,5vw,64px);outline:none;margin-bottom:22px}.enviada p{margin:0 0 10px;font-size:18px;overflow-wrap:anywhere}.enviada .cta{margin-top:28px}
+#reserva .uso{margin:0;color:#a5a5a2;font-size:15px}[data-tema=light] #reserva .uso{color:#555553}

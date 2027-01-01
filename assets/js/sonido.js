@@ -55,7 +55,7 @@ if(lista.length){
   dispatchEvent(new CustomEvent('tg-sonido',{detail:on}))};
  // SoundCloud no deja medir el sonido: las luces laten a 122 golpes por minuto mientras suena
  const latir=t=>{latido=requestAnimationFrame(latir);window.TGb=.8*Math.exp(-((t*122/6e4)%1)*4.5)};
- const estado=v=>{on=v;carga=false;cancelAnimationFrame(latido);window.TGb=0;if(v){empezo=true;if(!quieto)latido=requestAnimationFrame(latir)}pintar()};
+ const estado=v=>{on=v;carga=false;cancelAnimationFrame(latido);window.TGb=0;if(v){empezo=true;window.TGsuena?.(lista[n].titulo);if(!quieto)latido=requestAnimationFrame(latir)}pintar()};
  const avance=p=>{b.style.setProperty('--p',p);asa.style.setProperty('--p',p);document.querySelectorAll(`[data-a="${DATOS.pistas.indexOf(lista[n])}"]`).forEach(e=>e.style.setProperty('--p',p));if(!moviendo){pos.value=p*1e3;pos.style.setProperty('--x',p*100+'%');q('.c-t span').textContent=hora(p*total);pos.setAttribute('aria-valuetext',hora(p*total))}q('.c-t span+span').textContent=total?hora(total):'';pos.disabled=!total};
  pos.oninput=()=>{moviendo=true;pos.style.setProperty('--x',pos.value/10+'%');q('.c-t span').textContent=hora(pos.value/1e3*total)};pos.onchange=()=>{const s=pos.value/1e3*total;moviendo=false;if(!total)return;mem('tg-seg',s);if(on)w.seekTo(s*1e3);else{saltar=s;prender()}};
  // El reproductor de SoundCloud se carga recien con el primer toque

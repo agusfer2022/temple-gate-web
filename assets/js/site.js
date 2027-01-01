@@ -14,6 +14,8 @@ const dm=d=>{const[y,m,a]=d.split('-');return{a:+a,m:MES[L][m-1],y}};
 const put=(id,h)=>{if($(id))$(id).innerHTML=h()};
 // Titulo del set: primero con quien tocaron, que es lo que los distingue
 const nom=s=>s.con?t('Con ','With ')+s.con:s.lugar;
+// ---- Para Google: las proximas fechas, en el formato que usa para mostrar eventos ----
+{document.getElementById('ld-fechas')?.remove();if(prox.length){const s=document.createElement('script');s.type='application/ld+json';s.id='ld-fechas';s.textContent=JSON.stringify(prox.map(f=>({'@context':'https://schema.org','@type':'MusicEvent',name:'Temple Gate, '+f.lugar,startDate:f.dia,eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'Place',name:f.lugar,address:f.ciudad},performer:[{'@type':'MusicGroup',name:'Temple Gate'},...(f.con?f.con.split(/,\s*/).map(n=>({'@type':'MusicGroup',name:n})):[])],...(f.entradas?{offers:{'@type':'Offer',url:f.entradas}}:{})})));document.head.append(s)}}
 // ---- Agendar: iPhone abre su calendario, Android abre Google Calendar, y en la computadora se elige ----
 const ua=navigator.userAgent,iphone=/iPad|iPhone|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
 const dia2=d=>{const e=new Date(d+'T12:00Z');e.setUTCDate(e.getUTCDate()+1);return e.toISOString().slice(0,10)},url=(b,o)=>b+'?'+new URLSearchParams(o),ical=n=>DATOS.vivo?TGbase.url+'/functions/v1/calendario/'+n+'.ics':new URL('calendario/'+n+'.ics',location.href).href;
@@ -42,7 +44,7 @@ const subida=a=>/^https:/.test(a.foto||''),cara=(a,i)=>subida(a)?'cara propia':'
 const pista=(a,i)=>`<article class="pista" data-a="${i}"><button class="play" type="button" aria-label="${oir(a)}"${a.foto?` style="background-image:url('${encodeURI(subida(a)?a.foto:IMG+a.foto).replace(/'/g,'%27')}')"`:''}></button><div><h3>${a.titulo}</h3><span class="s">${t(a.es,a.en)}</span></div><span class="ecu" aria-hidden="true"></span></article>`;
 // Cada set se reproduce en su propia tarjeta; al tocar otro, el anterior se cierra
 const tocar=c=>{window.TGsonido?.pausa();if(suena){suena.classList.remove('suena');suena.firstChild.outerHTML=tapa(setDe(suena))}
- suena=c;const s=setDe(c);c.classList.add('suena');c.firstChild.outerHTML=`<div class="tapa"><iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&rel=0" title="${nom(s)}, ${s.lugar}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+ suena=c;const s=setDe(c);window.TGsuena?.(s.con?'Con '+s.con:s.lugar);c.classList.add('suena');c.firstChild.outerHTML=`<div class="tapa"><iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&rel=0" title="${nom(s)}, ${s.lugar}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
  window.TGfotos?.();c.scrollIntoView({block:'nearest',behavior:calmo?'auto':'smooth'})};
 // Los discos de Spotify se abren en el reproductor de Spotify de la misma pagina
 oye(document,'click',e=>{const a=e.target.closest?.('[data-sp]'),f=$('spotify');if(!a||!f||e.metaKey||e.ctrlKey)return;e.preventDefault();window.TGsonido?.pausa();const u='https://open.spotify.com/embed/'+a.dataset.sp+'?theme=0';if(f.src!=u)f.src=u;f.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'});f.classList.remove('late');f.offsetWidth;f.classList.add('late')});
